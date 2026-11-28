@@ -1,0 +1,35 @@
+# B1 analytics handoff
+
+`app/services/analytics.py` defines the internal Python interface and the JSON shape used by the B1 fixtures. This is the proposed starting point for integrating the data scientist's engine. The established [frontend API contract](API_CONTRACT.md) still sends the three-string card with `title`, `summary` and `evidence`. The backend route continues to serve its own demo fixture.
+
+## Interface
+
+```python
+class AnalyticsProvider(Protocol):
+    def analyze(self, request: AnalyticsRequest) -> AnalyticsResult: ...
+```
+
+- `AnalyticsRequest` carries one `user_id` and a list of `logs`. Each log has a local calendar `date` in `YYYY-MM-DD` form and a `measurements` map keyed by named metric identifiers. Values may be numbers, category strings, booleans or `null`. Preserve zero, explicit null and absent keys through the handoff. Neither a missing day nor a missing measurement contributes an invented value.
+- `AnalyticsResult` echoes the requested `user_id`, identifies its `source` as `mock` or `engine`, and contains `findings` and run-level `limitations`. An empty findings list is a valid result. Use limitations to communicate a reported reason when one is available.
+- Each finding carries a `factor`, `outcome`, `lag_days`, `evidence` and finding-specific `limitations`. Lag is measured in calendar days from factor to outcome, with zero meaning same-day. The provider supplies the method identifier, sample size and named effect estimate. Supply a unit when applicable. Unavailable sample sizes or estimates are represented as `null`. Sample size counts the observations used by the method and may differ from the number of input logs.
+
+Use `model_validate_json` for JSON input and `model_dump(mode="json")` for JSON-ready output. The models reject unknown fields and non-finite numbers. Measurement ranges, eligibility rules and statistical methods belong to the data scientist's engine. B1 carries reported values and limitations without computing evidence, confidence or causal claims.
+
+## Files and fixture coverage
+
+| File | Purpose |
+| --- | --- |
+| `app/services/analytics.py` | Request, provider, result and evidence models |
+| `app/services/__init__.py` | Services package description |
+| `tests/fixtures/analytics_with_finding.json` | Fictional request and mock finding with zero, explicit null and an absent measurement |
+| `tests/fixtures/analytics_no_findings.json` | Fictional request and an empty result with a limitation |
+| `tests/test_analytics_contract.py` | Mock provider call, contract round trips, missing-value preservation and invalid estimate validation |
+| `README.md` | Link to this contract |
+
+From `backend/`, run `python -m pytest` with the existing dependencies installed.
+
+## B2 integration requirements
+
+Agree with the data scientist on the engine callable, metric identifiers and units, how its methods define observation counts, and how it reports insufficient data and engine failures. The metric keys in the fixtures illustrate the interface. Decide the mapping from the storage layer's rows with the developer who owns that layer. The engine adapter should preserve the requested profile ID and reported limitations. Review any additional evidence fields needed by the engine before mapping them.
+
+B1 covers a synchronous provider boundary and the core evidence needed by the fixtures. Confidence calibration, presentation, chart JSON and experiment suggestions remain later work. The fixtures live in tests and no application startup code loads them.

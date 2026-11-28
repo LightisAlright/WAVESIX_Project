@@ -1,1 +1,1 @@
-"""Reserved for analytics, insights, AI explanations and visualisation data."""
+"""Analytics and insight service code."""
