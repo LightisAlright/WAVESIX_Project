@@ -53,6 +53,17 @@ Current demo payload for `U06`:
 
 Pass the user ID used for the request as the hook's first argument. Apply a response only while the requested profile is still selected, or re-request when it is selected again. If multiple requests for one profile overlap, discard superseded responses. Handle 204 before parsing JSON. A failed or empty response can fall back to the built-in view on a fresh page. The hook has no clear operation, so a card already installed for that user remains until full page reload or replacement. Agree on a clear operation with the frontend developer if in-session invalidation is needed for the demo.
 
+### `POST /users/{user_id}/insight/refresh`
+
+Send the selected profile ID in the URL. The refresh request needs no body.
+It returns the same card shape and 200, 204, or 404 responses as GET. During
+A4 the source is the deterministic synthetic fixture, so repeated requests
+return the same result. Both routes work without an imported database.
+
+Pass a successful response to the V8 `setInsight(userId, data)` hook for the
+requested profile. Handle 204 before parsing JSON. If requests overlap,
+discard superseded responses.
+
 ### Next integration changes
 
 1. With frontend approval, wire the existing hook on initial load and profile changes.

@@ -1,4 +1,4 @@
-"""Read-only insight cards for the fictional demo profiles."""
+"""Discover endpoints for the fictional demo profiles."""
 
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
@@ -17,13 +17,21 @@ class InsightErrorResponse(BaseModel):
     detail: str
 
 
+DEMO_RESPONSES = {
+    204: {"description": "Known profile with no insight"},
+    404: {"description": "Unknown demo profile", "model": InsightErrorResponse},
+}
+
+
+@router.post(
+    "/users/{user_id}/insight/refresh",
+    response_model=InsightResponse,
+    responses=DEMO_RESPONSES,
+)
 @router.get(
     "/users/{user_id}/insight",
     response_model=InsightResponse,
-    responses={
-        204: {"description": "Known profile with no insight"},
-        404: {"description": "Unknown demo profile", "model": InsightErrorResponse},
-    },
+    responses=DEMO_RESPONSES,
 )
 def get_insight(user_id: str) -> InsightResponse | Response:
     """Return the example card for the selected demo profile."""
