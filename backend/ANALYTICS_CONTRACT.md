@@ -28,9 +28,31 @@ Use `model_validate_json` for JSON input and `model_dump(mode="json")` for JSON-
 
 From `backend/`, run `python -m pytest` with the existing dependencies installed.
 
-## B2 integration requirements
+## B2 engine report adapter
 
-Agree with the data scientist on the engine callable, metric identifiers and units, how its methods define observation counts, and how it reports insufficient data and engine failures. The metric keys in the fixtures illustrate the interface. Decide the mapping from the storage layer's rows with the developer who owns that layer. The engine adapter should preserve the requested profile ID and reported limitations. Review any additional evidence fields needed by the engine before mapping them.
+The v1 statistics engine (`../wavesix_insights_v1.py`) runs as an offline Excel-to-JSON job. It needs pandas, numpy and openpyxl in the batch environment. From the repository root, run:
+
+```sh
+python wavesix_insights_v1.py "/path/to/WAVESIX - Dataset.xlsx" "/path/to/report.json"
+```
+
+The committed `../wavesix_insights.json` is a synthetic demo snapshot. From `backend/`, the adapter can load it with only the existing backend dependencies:
+
+```python
+from app.services.engine_report import EngineReport
+from app.services.insight_templates import render_insight_cards
+
+report = EngineReport.from_json_file("../wavesix_insights.json")
+profile = report.for_profile("U06")
+result = profile.to_analytics_result()
+cards = render_insight_cards(profile.user_id, result)
+```
+
+Load the report once for the snapshot you intend to serve. `report.meta.generated_at` identifies when the snapshot was produced. `EngineReport.model_validate` also accepts the dict returned by the engine's `build` function. Duplicate IDs and malformed pattern data raise validation errors. An ID absent from the snapshot raises `KeyError`. A known profile without published patterns yields an empty findings list regardless of how many tests ran.
+
+The adapter maps the chart input and outcome IDs, its timing label and the reported sample size and correlation into B1. It preserves provider order. `profile.patterns` retains the original trust label and text, evidence text, chart metadata and detailed statistics, including the adjusted q-value. The B1 result stays compatible with B3 and does not repeat those fields. Later stages can decide how to present them. First-week and community data remain outside this adapter's personal-pattern scope.
+
+The adapter reads precomputed results by profile ID. A change to a profile's logs requires a fresh engine export to appear in this snapshot workflow. Running the engine on live SQLite logs would require a separate input mapping and a refresh policy. The data scientist's script, database, REST routes and frontend require no changes for this adapter. B2 adds `app/services/engine_report.py` and `tests/test_engine_report.py`.
 
 B1 covers a synchronous provider boundary and the core evidence needed by the fixtures. Confidence calibration, presentation, chart JSON and experiment suggestions remain later work. The fixtures live in tests and no application startup code loads them.
 
