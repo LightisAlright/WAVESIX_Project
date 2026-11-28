@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
@@ -41,3 +42,15 @@ def test_openapi_documents_not_found_body() -> None:
     assert error_schema["required"] == ["detail"]
     assert error_schema["properties"]["detail"]["type"] == "string"
     assert "content" not in responses["204"]
+
+
+@pytest.mark.parametrize(("user_id", "expected_status"), [("U06", 200), ("U01", 204), ("U99", 404)])
+def test_refresh_matches_existing_card_contract(user_id, expected_status):
+    with TestClient(app) as client:
+        path = f"/users/{user_id}/insight"
+        original = client.get(path)
+        refresh = client.post(f"{path}/refresh")
+        repeated = client.post(f"{path}/refresh")
+
+    assert refresh.status_code == repeated.status_code == original.status_code == expected_status
+    assert refresh.content == repeated.content == original.content
