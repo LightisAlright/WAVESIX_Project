@@ -1,0 +1,22 @@
+{
+  "chart_id": "mock-outside-mood:pattern-frequency",
+  "insight_id": "mock-outside-mood",
+  "chart_type": "bar",
+  "title": "How often the pattern appeared",
+  "description": "Synthetic mock. Share of observations where mood was above its average across the paired logs. The comparison group is included in all paired observations.",
+  "x_axis": {"label": "Observation group", "unit": null},
+  "y_axis": {"label": "Share of observations", "unit": "%"},
+  "points": [
+    {"key": "comparison_group", "label": "Comparison group", "value": 75.0, "sample_size": null},
+    {"key": "all_paired_observations", "label": "All paired observations", "value": 42.0, "sample_size": 24}
+  ],
+  "sample_size": 24,
+  "analysis_start": null,
+  "analysis_end": null,
+  "missing_observations": null,
+  "data_coverage": null,
+  "limitations": [
+    "This finding does not establish cause.",
+    "The engine does not provide a structured count for the comparison group."
+  ]
+}

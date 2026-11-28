@@ -91,3 +91,22 @@ These levels are display labels for the engine's assessments. B4 sets no statist
 The structured payload preserves the signed correlation, observation count, observed frequency, baseline frequency, permutation p-value, adjusted q-value, consistency, mean group difference, threshold and lag as distinct fields. In v1 both frequencies are based on valid paired observations. The first applies to the engine-defined comparison group and the second applies across the paired observations. The report omits the pattern-specific analysis dates, missing counts and coverage denominator, so those fields are `null`. Profile-wide date ranges and logging counts cannot substitute for the paired data. The evidence explanation acknowledges coincidence and limits causal interpretation. For weather findings it surfaces the v1 weather caveat where the engine reports it.
 
 `tests/test_insight_evidence.py` covers rendering, engine label mapping, missing and conflicting inputs, profile matching, finite output and compatibility with the current card response. The B4 code can be reviewed independently of B2 through a typed profile interface. Serving processed cards through the existing endpoint requires coordination with Person A and the frontend developer.
+
+## B5 chart-ready insight data
+
+`app/services/chart_data.py` adds `attach_insight_charts`. Pass the B4 profile result and serialise the returned model:
+
+```python
+from app.services.chart_data import attach_insight_charts
+
+charted = attach_insight_charts(processed)
+payload = charted.model_dump(mode="json")
+```
+
+Each eligible v1 pattern has one primary `bar` chart. It compares the reported pattern frequency in the engine-defined comparison group with the reported frequency across all paired observations. Those sets overlap. The two bar values are percentages on a 0–100 scale. They are unit conversions of the reported rates. The all-pairs bar uses the exact paired sample size. The structured export omits the comparison-group count, so its `sample_size` is `null`. Missing dates and coverage stay `null`. The parent insight carries the original B4 evidence, threshold, lag, confidence and caveats.
+
+The chart is `null` when the finding is unsupported, insufficient or inconsistent, or when the displayed rates tie. `chart_unavailable_reason` identifies the condition. The original insight and its text-card projection remain usable. An insufficient profile still has an empty insight list.
+
+The v1 report supplies a group mean difference and chart hints but omits both group means, exact paired rows and a dated trend result. B5 uses the frequency comparison supported by the report and the frontend's existing bar format. A future scatter or line chart needs verified observations from the same analysis snapshot and agreed units. Reconstructing pairs from the current history could mix a new log snapshot with old evidence.
+
+See [the synthetic frequency bar fixture](tests/fixtures/chart_pattern_frequency.json) for the chart object. `tests/test_chart_data.py` checks the committed engine report, nulls, exact sample sizes, zero values, evidence validation and unchanged B4 output.
