@@ -32,6 +32,8 @@ Invalid CORS entries, including origins with trailing slashes, stop startup with
 
 See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md) for the internal handoff to the statistics provider and synthetic B1 fixtures.
 
+See [AI_EXPLANATIONS.md](AI_EXPLANATIONS.md) for optional B7 configuration and the async handoff for fictional data.
+
 ## Start and test
 
 With the virtual environment active, from `backend/`:
