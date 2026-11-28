@@ -53,6 +53,12 @@ Current demo payload for `U06`:
 
 B4's structured evidence, confidence and limitations are available internally. Its card projection uses the same `title`, `summary` and `evidence` fields. The demo route still serves the payload above. See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md#b4-confidence-and-evidence) for the internal shape.
 
+### B5 internal chart handoff
+
+The internal insight object adds `chart` and `chart_unavailable_reason`. The documented mock shows a [frequency bar chart](tests/fixtures/chart_pattern_frequency.json). Render each `points` entry using its `label` and `value` on a 0–100 percentage scale. A point's `sample_size` may be `null`. The comparison group is part of the all-pairs baseline. The parent insight supplies supporting evidence and confidence. When `chart` is `null`, the text card remains available.
+
+The current GET and refresh responses retain their three text fields. Person A and the frontend developer should agree where to expose the richer payload and how Discover or a detail view will render its percentage bars, sample counts and chart-unavailable state. See [the B5 service interface](ANALYTICS_CONTRACT.md#b5-chart-ready-insight-data).
+
 Pass the user ID used for the request as the hook's first argument. Apply a response only while the requested profile is still selected, or re-request when it is selected again. If multiple requests for one profile overlap, discard superseded responses. Handle 204 before parsing JSON. A failed or empty response can fall back to the built-in view on a fresh page. The hook has no clear operation, so a card already installed for that user remains until full page reload or replacement. Agree on a clear operation with the frontend developer if in-session invalidation is needed for the demo.
 
 ### `POST /users/{user_id}/insight/refresh`
