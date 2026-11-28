@@ -1,0 +1,1 @@
+"""WAVESIX backend application."""
