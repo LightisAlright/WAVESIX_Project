@@ -1,0 +1,2475 @@
+{
+  "meta": {
+    "generated_at": "2026-11-28T15:56:36+00:00",
+    "source": "WAVESIX_-_Dataset.xlsx",
+    "users": 20,
+    "disclaimer": "Patterns worth noticing, not medical conclusions. They show what tends to come before good and bad days, not what causes them.",
+    "method": {
+      "pattern_test": "correlation with a 5000-shuffle permutation test, Benjamini–Hochberg adjusted per user",
+      "timing": "same day and day before (sleep is already the night before)",
+      "strong": "20+ paired days, shuffle p < 0.01, q < 0.05, holds in both halves of the period, beats the user's usual rate",
+      "early_hint": "10+ paired days, shuffle p < 0.05, q < 0.25, not contradicted over time, beats the user's usual rate",
+      "weather": "weather patterns are re-checked without the heat-wave and cold-snap weeks"
+    }
+  },
+  "community": {
+    "top_links": [
+      {
+        "input": "gluten_dairy",
+        "outcome": "bloating",
+        "lag": 0,
+        "users": 5,
+        "days": 96,
+        "correlation": 0.76
+      },
+      {
+        "input": "sleep_h",
+        "outcome": "energy",
+        "lag": 0,
+        "users": 16,
+        "days": 405,
+        "correlation": 0.51
+      },
+      {
+        "input": "relax_min",
+        "outcome": "pain",
+        "lag": 1,
+        "users": 6,
+        "days": 91,
+        "correlation": -0.48
+      },
+      {
+        "input": "sleep_q",
+        "outcome": "energy",
+        "lag": 0,
+        "users": 16,
+        "days": 405,
+        "correlation": 0.37
+      },
+      {
+        "input": "people",
+        "outcome": "bloating",
+        "lag": 0,
+        "users": 4,
+        "days": 57,
+        "correlation": -0.37
+      },
+      {
+        "input": "sleep_h",
+        "outcome": "mood",
+        "lag": 0,
+        "users": 16,
+        "days": 405,
+        "correlation": 0.33
+      },
+      {
+        "input": "sleep_q",
+        "outcome": "mood",
+        "lag": 0,
+        "users": 16,
+        "days": 405,
+        "correlation": 0.33
+      },
+      {
+        "input": "relax_min",
+        "outcome": "bloating",
+        "lag": 1,
+        "users": 5,
+        "days": 62,
+        "correlation": -0.33
+      },
+      {
+        "input": "meat",
+        "outcome": "bloating",
+        "lag": 1,
+        "users": 4,
+        "days": 36,
+        "correlation": 0.32
+      },
+      {
+        "input": "outside",
+        "outcome": "bloating",
+        "lag": 1,
+        "users": 4,
+        "days": 53,
+        "correlation": 0.31
+      },
+      {
+        "input": "steps",
+        "outcome": "mood",
+        "lag": 0,
+        "users": 9,
+        "days": 136,
+        "correlation": 0.3
+      },
+      {
+        "input": "walk_min",
+        "outcome": "mood",
+        "lag": 0,
+        "users": 11,
+        "days": 179,
+        "correlation": 0.29
+      },
+      {
+        "input": "stress",
+        "outcome": "energy",
+        "lag": 0,
+        "users": 17,
+        "days": 527,
+        "correlation": -0.29
+      },
+      {
+        "input": "stress",
+        "outcome": "energy",
+        "lag": 1,
+        "users": 10,
+        "days": 281,
+        "correlation": -0.27
+      },
+      {
+        "input": "stress",
+        "outcome": "pain",
+        "lag": 1,
+        "users": 7,
+        "days": 122,
+        "correlation": 0.27
+      }
+    ],
+    "weather_events": [
+      {
+        "kind": "heat wave",
+        "start": "2026-08-10",
+        "end": "2026-08-16",
+        "avg_temp_c": 26.3,
+        "change_vs_usual": {
+          "mood": -0.23,
+          "energy": -0.3,
+          "stress": 0.04,
+          "pain": 1.68
+        }
+      },
+      {
+        "kind": "cold snap",
+        "start": "2026-10-05",
+        "end": "2026-10-11",
+        "avg_temp_c": 3.9,
+        "change_vs_usual": {
+          "mood": -0.13,
+          "energy": -0.03,
+          "stress": 0.04,
+          "pain": -0.35
+        }
+      }
+    ]
+  },
+  "users": [
+    {
+      "user_id": "U01",
+      "profile": {
+        "age_band": "18-24",
+        "device": "Android",
+        "main_goal": "Gut health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-16",
+        "last_log_date": "2026-08-22",
+        "days_logged": 6,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 5,
+          "caffeine": 4,
+          "exercise_min": 3,
+          "relax_min": 4,
+          "people": 2,
+          "mood": 4,
+          "energy": 4,
+          "stress": 4,
+          "pain": 2,
+          "bloating": 4
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, eating gluten or dairy tends to go with higher bloating. Keep logging gluten or dairy and bloating, and we'll check whether that's true for you.",
+          "based_on": "5 WAVESIX users, 96 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging gluten or dairy and bloating, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "gluten_dairy",
+              "bloating"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Wednesday: mood 5, energy 5. That day: 7–8 hours of Great sleep and seeing 5 to 10 people.",
+          "date": "2026-08-19"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Monday): 5–6 hours of Bad sleep, seeing 2 to 4 people, 10 minutes of relaxation and 4 caffeine drinks. On your best day (Wednesday): 7–8 hours of Great sleep and seeing 5 to 10 people. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U02",
+      "profile": {
+        "age_band": "35-44",
+        "device": "Android",
+        "main_goal": "Gut health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-13",
+        "last_log_date": "2026-10-21",
+        "days_logged": 39,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 28,
+          "caffeine": 26,
+          "exercise_min": 25,
+          "relax_min": 16,
+          "people": 13,
+          "mood": 27,
+          "energy": 27,
+          "stress": 27,
+          "pain": 7,
+          "bloating": 27
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, eating gluten or dairy tends to go with higher bloating. Keep logging gluten or dairy and bloating, and we'll check whether that's true for you.",
+          "based_on": "5 WAVESIX users, 96 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging gluten or dairy and bloating, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "gluten_dairy",
+              "bloating"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 4. That day: 8–9 hours of Great sleep, seeing 2 to 4 people and 20 minutes of relaxation.",
+          "date": "2026-08-17"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 5,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Friday): 6–7 hours of OK sleep and 3 caffeine drinks. On your best day (Monday): 8–9 hours of Great sleep, seeing 2 to 4 people and 20 minutes of relaxation. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Eating gluten or dairy and your bloating",
+          "pattern": "On days when you ate gluten or dairy, your bloating tended to be higher than your average.",
+          "evidence": "Higher than average on 6 of 6 of those days (100%), compared with 35% of all your logged days. Based on 20 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "Worth noticing: keep an eye on how your bloating feels on days when you ate gluten or dairy.",
+          "chart": {
+            "input": "gluten_dairy",
+            "outcome": "bloating",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 20,
+            "correlation": 0.77,
+            "avg_difference": 1.93,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.35,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0084,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Warmer weather and your stress",
+          "pattern": "On days when it was warmer than 14°C, your stress tended to be lower than your average.",
+          "evidence": "Lower than average on 6 of 8 of those days (75%), compared with 53% of all your logged days. Based on 17 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more. Weather is shared by everyone nearby, and this holds outside the heat-wave and cold-snap weeks.",
+          "something_to_try": "Nothing to change here, but it may help to plan gentler days when this happens.",
+          "chart": {
+            "input": "temp",
+            "outcome": "stress",
+            "timing": "same day",
+            "threshold": 14
+          },
+          "stats": {
+            "days": 17,
+            "correlation": -0.68,
+            "avg_difference": -0.54,
+            "hold_rate": 0.75,
+            "baseline_rate": 0.53,
+            "shuffle_p": 0.003,
+            "q_value": 0.063,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your mood",
+          "pattern": "After nights when you slept more than 7 hours, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 5 of 12 of those days (42%), compared with 28% of all your logged days. Based on 18 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 18,
+            "correlation": 0.6,
+            "avg_difference": 0.67,
+            "hold_rate": 0.42,
+            "baseline_rate": 0.28,
+            "shuffle_p": 0.0146,
+            "q_value": 0.2044,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Better-quality sleep and your mood",
+          "pattern": "After nights when your sleep felt Good or Great, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 5 of 8 of those days (62%), compared with 28% of all your logged days. Based on 18 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a calm wind-down before bed on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_q",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 18,
+            "correlation": 0.57,
+            "avg_difference": 0.85,
+            "hold_rate": 0.62,
+            "baseline_rate": 0.28,
+            "shuffle_p": 0.0224,
+            "q_value": 0.2302,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 7 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 5 of 12 of those days (42%), compared with 39% of all your logged days. Based on 18 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 18,
+            "correlation": 0.52,
+            "avg_difference": 0.83,
+            "hold_rate": 0.42,
+            "baseline_rate": 0.39,
+            "shuffle_p": 0.0274,
+            "q_value": 0.2302,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 42
+    },
+    {
+      "user_id": "U03",
+      "profile": {
+        "age_band": "18-24",
+        "device": "Android",
+        "main_goal": "Pain management",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-09",
+        "last_log_date": "2026-10-15",
+        "days_logged": 23,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 19,
+          "caffeine": 14,
+          "exercise_min": 13,
+          "relax_min": 12,
+          "people": 10,
+          "mood": 15,
+          "energy": 15,
+          "stress": 15,
+          "pain": 15,
+          "bloating": 4
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging relaxation and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "relax_min",
+              "pain"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Sunday: mood 3, energy 5. That day: 6–7 hours of Bad sleep and seeing 5 to 10 people.",
+          "date": "2026-08-09"
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 2,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 4,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Monday): 6–7 hours of OK sleep and seeing 5 to 10 people. On your best day (Sunday): 6–7 hours of Bad sleep and seeing 5 to 10 people. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 8
+    },
+    {
+      "user_id": "U04",
+      "profile": {
+        "age_band": "45-54",
+        "device": "iPhone",
+        "main_goal": "Pain management",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-03",
+        "last_log_date": "2026-10-11",
+        "days_logged": 35,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 22,
+          "caffeine": 25,
+          "exercise_min": 21,
+          "relax_min": 6,
+          "people": 16,
+          "mood": 18,
+          "energy": 18,
+          "stress": 18,
+          "pain": 18,
+          "bloating": 2
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_q",
+              "pain"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 6,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 5, energy 3. That day: 6–7 hours of Bad sleep, seeing 2 to 4 people and 75 minutes of exercise.",
+          "date": "2026-08-03"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 7,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Saturday): 6–7 hours of Bad sleep. On your best day (Monday): 6–7 hours of Bad sleep, seeing 2 to 4 people and 75 minutes of exercise. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 38
+    },
+    {
+      "user_id": "U05",
+      "profile": {
+        "age_band": "25-34",
+        "device": "Android",
+        "main_goal": "Women's health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-14",
+        "last_log_date": "2026-10-22",
+        "days_logged": 28,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 20,
+          "caffeine": 18,
+          "exercise_min": 20,
+          "relax_min": 12,
+          "people": 8,
+          "mood": 17,
+          "energy": 17,
+          "stress": 17,
+          "pain": 3,
+          "bloating": 0
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Saturday: mood 4, energy 3. That day: 5–6 hours of OK sleep, seeing 5 to 10 people and 10 minutes of relaxation.",
+          "date": "2026-08-15"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 4,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Friday): 7–8 hours of Great sleep, seeing 2 to 4 people and 20 minutes of relaxation. On your best day (Saturday): 5–6 hours of OK sleep, seeing 5 to 10 people and 10 minutes of relaxation. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 12
+    },
+    {
+      "user_id": "U06",
+      "profile": {
+        "age_band": "25-34",
+        "device": "Android",
+        "main_goal": "Gut health",
+        "usual_diet": "Vegetarian",
+        "has_step_counter": true,
+        "join_date": "2026-08-03",
+        "last_log_date": "2026-10-25",
+        "days_logged": 69,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 58,
+          "caffeine": 55,
+          "exercise_min": 49,
+          "relax_min": 44,
+          "people": 38,
+          "mood": 56,
+          "energy": 56,
+          "stress": 56,
+          "pain": 21,
+          "bloating": 56
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, eating gluten or dairy tends to go with higher bloating. Keep logging gluten or dairy and bloating, and we'll check whether that's true for you.",
+          "based_on": "5 WAVESIX users, 96 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "5 more days of logging gluten or dairy and bloating, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "gluten_dairy",
+              "bloating"
+            ],
+            "days_so_far": 5,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Wednesday: mood 4, energy 5. That day: 8–9 hours of Great sleep and seeing 2 to 4 people.",
+          "date": "2026-08-05"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Tuesday): 6–7 hours of OK sleep, 45 minutes of exercise, 30 minutes of relaxation and 5 caffeine drinks. On your best day (Wednesday): 8–9 hours of Great sleep and seeing 2 to 4 people. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 6 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 17 of 33 of those days (52%), compared with 36% of all your logged days. Based on 50 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 6 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 6
+          },
+          "stats": {
+            "days": 50,
+            "correlation": 0.57,
+            "avg_difference": 1.02,
+            "hold_rate": 0.52,
+            "baseline_rate": 0.36,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0065,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Better-quality sleep and your energy",
+          "pattern": "After nights when your sleep felt Good or Great, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 10 of 18 of those days (56%), compared with 36% of all your logged days. Based on 50 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try a calm wind-down before bed on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_q",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 50,
+            "correlation": 0.53,
+            "avg_difference": 0.89,
+            "hold_rate": 0.56,
+            "baseline_rate": 0.36,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0065,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Eating gluten or dairy and your bloating",
+          "pattern": "On days when you ate gluten or dairy, your bloating tended to be higher than your average.",
+          "evidence": "Higher than average on 11 of 11 of those days (100%), compared with 52% of all your logged days. Based on 46 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "Worth noticing: keep an eye on how your bloating feels on days when you ate gluten or dairy.",
+          "chart": {
+            "input": "gluten_dairy",
+            "outcome": "bloating",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 46,
+            "correlation": 0.76,
+            "avg_difference": 2.57,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.52,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0065,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "More exercise and your energy",
+          "pattern": "On days when you exercised for more than 20 minutes, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 10 of 19 of those days (53%), compared with 37% of all your logged days. Based on 38 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try a little more movement on a few days, at a pace that suits you, and see how your energy compares.",
+          "chart": {
+            "input": "exercise_min",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 20
+          },
+          "stats": {
+            "days": 38,
+            "correlation": 0.5,
+            "avg_difference": 0.89,
+            "hold_rate": 0.53,
+            "baseline_rate": 0.37,
+            "shuffle_p": 0.0012,
+            "q_value": 0.0274,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Eating gluten or dairy and your mood",
+          "pattern": "On days when you ate gluten or dairy, your mood tended to be lower than your average.",
+          "evidence": "Lower than average on 11 of 11 of those days (100%), compared with 61% of all your logged days. Based on 46 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "Worth noticing: keep an eye on how your mood feels on days when you ate gluten or dairy.",
+          "chart": {
+            "input": "gluten_dairy",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 46,
+            "correlation": -0.5,
+            "avg_difference": -1.04,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.61,
+            "shuffle_p": 0.0014,
+            "q_value": 0.0274,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 98
+    },
+    {
+      "user_id": "U07",
+      "profile": {
+        "age_band": "45-54",
+        "device": "iPhone",
+        "main_goal": "Women's health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": false,
+        "join_date": "2026-08-10",
+        "last_log_date": "2026-11-01",
+        "days_logged": 43,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 33,
+          "caffeine": 34,
+          "exercise_min": 29,
+          "relax_min": 19,
+          "people": 20,
+          "mood": 32,
+          "energy": 32,
+          "stress": 32,
+          "pain": 9,
+          "bloating": 3
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "9 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 1,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 4,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 2. That day: 30 minutes of exercise.",
+          "date": "2026-08-10"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 5,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Thursday): 10 minutes of relaxation. On your best day (Monday): 30 minutes of exercise. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Higher stress and your energy",
+          "pattern": "On days after your stress was high (4-5), your energy tended to be lower than your average.",
+          "evidence": "Lower than average on 5 of 5 of those days (100%), compared with 47% of all your logged days. Based on 17 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "Worth noticing: keep an eye on how your energy feels on days when your stress was high (4-5).",
+          "chart": {
+            "input": "stress",
+            "outcome": "energy",
+            "timing": "day before",
+            "threshold": null
+          },
+          "stats": {
+            "days": 17,
+            "correlation": -0.7,
+            "avg_difference": -1.6,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.47,
+            "shuffle_p": 0.0034,
+            "q_value": 0.1403,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 7 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 12 of 14 of those days (86%), compared with 59% of all your logged days. Based on 27 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 27,
+            "correlation": 0.54,
+            "avg_difference": 0.99,
+            "hold_rate": 0.86,
+            "baseline_rate": 0.59,
+            "shuffle_p": 0.0046,
+            "q_value": 0.1403,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 61
+    },
+    {
+      "user_id": "U08",
+      "profile": {
+        "age_band": "25-34",
+        "device": "iPhone",
+        "main_goal": "Pain management",
+        "usual_diet": "Vegetarian",
+        "has_step_counter": true,
+        "join_date": "2026-08-16",
+        "last_log_date": "2026-11-07",
+        "days_logged": 76,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 61,
+          "caffeine": 55,
+          "exercise_min": 56,
+          "relax_min": 47,
+          "people": 44,
+          "mood": 68,
+          "energy": 68,
+          "stress": 68,
+          "pain": 68,
+          "bloating": 4
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging relaxation and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "relax_min",
+              "pain"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 4. That day: 6–7 hours of Bad sleep, seeing 5 to 10 people and 60 minutes of exercise.",
+          "date": "2026-08-17"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Thursday): 3–4 hours of Very bad sleep and 45 minutes of exercise. On your best day (Monday): 6–7 hours of Bad sleep, seeing 5 to 10 people and 60 minutes of exercise. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 6 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 24 of 32 of those days (75%), compared with 59% of all your logged days. Based on 56 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 6 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 6
+          },
+          "stats": {
+            "days": 56,
+            "correlation": 0.49,
+            "avg_difference": 0.86,
+            "hold_rate": 0.75,
+            "baseline_rate": 0.59,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0204,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "More relaxation and your pain",
+          "pattern": "On days after you relaxed for more than 12 minutes, your pain tended to be lower than your average.",
+          "evidence": "Lower than average on 12 of 19 of those days (63%), compared with 53% of all your logged days. Based on 38 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try relaxing for more than 12 minutes on a few days, and see how your pain compares.",
+          "chart": {
+            "input": "relax_min",
+            "outcome": "pain",
+            "timing": "day before",
+            "threshold": 12
+          },
+          "stats": {
+            "days": 38,
+            "correlation": -0.56,
+            "avg_difference": -1.05,
+            "hold_rate": 0.63,
+            "baseline_rate": 0.53,
+            "shuffle_p": 0.0004,
+            "q_value": 0.0204,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your mood",
+          "pattern": "After nights when you slept more than 6 hours, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 26 of 32 of those days (81%), compared with 70% of all your logged days. Based on 56 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 6 hours' sleep on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 6
+          },
+          "stats": {
+            "days": 56,
+            "correlation": 0.42,
+            "avg_difference": 0.49,
+            "hold_rate": 0.81,
+            "baseline_rate": 0.7,
+            "shuffle_p": 0.002,
+            "q_value": 0.0561,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "More walking and your mood",
+          "pattern": "On days when you walked more than 60 minutes, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 4 of 6 of those days (67%), compared with 28% of all your logged days. Based on 18 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a slightly longer walk on a few days, and see how your mood compares.",
+          "chart": {
+            "input": "walk_min",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 60
+          },
+          "stats": {
+            "days": 18,
+            "correlation": 0.7,
+            "avg_difference": 0.92,
+            "hold_rate": 0.67,
+            "baseline_rate": 0.28,
+            "shuffle_p": 0.0022,
+            "q_value": 0.0561,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Higher stress and your pain",
+          "pattern": "On days when your stress was high (4-5), your pain tended to be higher than your average.",
+          "evidence": "Higher than average on 6 of 6 of those days (100%), compared with 44% of all your logged days. Based on 68 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "Worth noticing: keep an eye on how your pain feels on days when your stress was high (4-5).",
+          "chart": {
+            "input": "stress",
+            "outcome": "pain",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 68,
+            "correlation": 0.34,
+            "avg_difference": 1.49,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.44,
+            "shuffle_p": 0.0032,
+            "q_value": 0.0653,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 102
+    },
+    {
+      "user_id": "U09",
+      "profile": {
+        "age_band": "65+",
+        "device": "Android",
+        "main_goal": "Stress and mood",
+        "usual_diet": "Vegetarian",
+        "has_step_counter": false,
+        "join_date": "2026-08-10",
+        "last_log_date": "2026-10-19",
+        "days_logged": 21,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 17,
+          "caffeine": 14,
+          "exercise_min": 10,
+          "relax_min": 7,
+          "people": 8,
+          "mood": 12,
+          "energy": 12,
+          "stress": 12,
+          "pain": 3,
+          "bloating": 1
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher mood. Keep logging your sleep and mood, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and mood, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "mood"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Wednesday: mood 4, energy 4. That day: 5–6 hours of Bad sleep, seeing 5 to 10 people, 20 minutes of exercise and 4 caffeine drinks.",
+          "date": "2026-08-12"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 4,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Monday): 4–5 hours of Bad sleep. On your best day (Wednesday): 5–6 hours of Bad sleep, seeing 5 to 10 people, 20 minutes of exercise and 4 caffeine drinks. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U10",
+      "profile": {
+        "age_band": "25-34",
+        "device": "iPhone",
+        "main_goal": "Pain management",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-09",
+        "last_log_date": "2026-10-26",
+        "days_logged": 22,
+        "days_logged_first_week": 4,
+        "days_logged_by_item": {
+          "sleep_h": 14,
+          "caffeine": 12,
+          "exercise_min": 9,
+          "relax_min": 11,
+          "people": 10,
+          "mood": 14,
+          "energy": 14,
+          "stress": 14,
+          "pain": 14,
+          "bloating": 3
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "8 more days of logging relaxation and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "relax_min",
+              "pain"
+            ],
+            "days_so_far": 2,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Thursday: mood 5, energy 3. That day: 8–9 hours of Good sleep and 15 minutes of relaxation.",
+          "date": "2026-08-13"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 4,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Saturday): 7–8 hours of Good sleep and 10 minutes of relaxation. On your best day (Thursday): 8–9 hours of Good sleep and 15 minutes of relaxation. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "More time outside and your stress",
+          "pattern": "On days when you spent more than 90 minutes outside, your stress tended to be higher than your average.",
+          "evidence": "Higher than average on 4 of 5 of those days (80%), compared with 67% of all your logged days. Based on 12 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "Worth noticing: keep an eye on how your stress feels on days when you spent more than 90 minutes outside.",
+          "chart": {
+            "input": "outside",
+            "outcome": "stress",
+            "timing": "same day",
+            "threshold": 90
+          },
+          "stats": {
+            "days": 12,
+            "correlation": 0.67,
+            "avg_difference": 0.83,
+            "hold_rate": 0.8,
+            "baseline_rate": 0.67,
+            "shuffle_p": 0.0228,
+            "q_value": 0.1292,
+            "consistency": "not enough to split"
+          }
+        }
+      ],
+      "tests_run": 17
+    },
+    {
+      "user_id": "U11",
+      "profile": {
+        "age_band": "45-54",
+        "device": "iPhone",
+        "main_goal": "Women's health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-09",
+        "last_log_date": "2026-10-31",
+        "days_logged": 69,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 53,
+          "caffeine": 54,
+          "exercise_min": 48,
+          "relax_min": 41,
+          "people": 41,
+          "mood": 59,
+          "energy": 59,
+          "stress": 59,
+          "pain": 22,
+          "bloating": 7
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 3. That day: 6–7 hours of Bad sleep, seeing 5 to 10 people, 20 minutes of relaxation and 3 caffeine drinks.",
+          "date": "2026-08-10"
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 2,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Tuesday): 6–7 hours of OK sleep, seeing 5 to 10 people and 10 minutes of relaxation. On your best day (Monday): 6–7 hours of Bad sleep, seeing 5 to 10 people, 20 minutes of relaxation and 3 caffeine drinks. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your mood",
+          "pattern": "After nights when you slept more than 7 hours, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 21 of 22 of those days (95%), compared with 64% of all your logged days. Based on 44 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 44,
+            "correlation": 0.63,
+            "avg_difference": 1.14,
+            "hold_rate": 0.95,
+            "baseline_rate": 0.64,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0056,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 7 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 14 of 22 of those days (64%), compared with 36% of all your logged days. Based on 44 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 44,
+            "correlation": 0.63,
+            "avg_difference": 1.14,
+            "hold_rate": 0.64,
+            "baseline_rate": 0.36,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0056,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Better-quality sleep and your mood",
+          "pattern": "After nights when your sleep felt Good or Great, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 13 of 14 of those days (93%), compared with 64% of all your logged days. Based on 44 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try a calm wind-down before bed on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_q",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 44,
+            "correlation": 0.6,
+            "avg_difference": 0.88,
+            "hold_rate": 0.93,
+            "baseline_rate": 0.64,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0056,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Better-quality sleep and your energy",
+          "pattern": "After nights when your sleep felt Good or Great, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 8 of 14 of those days (57%), compared with 36% of all your logged days. Based on 44 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a calm wind-down before bed on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_q",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 44,
+            "correlation": 0.4,
+            "avg_difference": 0.5,
+            "hold_rate": 0.57,
+            "baseline_rate": 0.36,
+            "shuffle_p": 0.0068,
+            "q_value": 0.1428,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 84
+    },
+    {
+      "user_id": "U12",
+      "profile": {
+        "age_band": "18-24",
+        "device": "iPhone",
+        "main_goal": "Stress and mood",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-03",
+        "last_log_date": "2026-10-24",
+        "days_logged": 25,
+        "days_logged_first_week": 5,
+        "days_logged_by_item": {
+          "sleep_h": 15,
+          "caffeine": 14,
+          "exercise_min": 15,
+          "relax_min": 8,
+          "people": 12,
+          "mood": 17,
+          "energy": 17,
+          "stress": 17,
+          "pain": 1,
+          "bloating": 3
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher mood. Keep logging your sleep and mood, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and mood, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "mood"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 4. That day: seeing 2 to 4 people.",
+          "date": "2026-08-03"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 8
+    },
+    {
+      "user_id": "U13",
+      "profile": {
+        "age_band": "35-44",
+        "device": "iPhone",
+        "main_goal": "Pain management",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-11",
+        "last_log_date": "2026-10-28",
+        "days_logged": 24,
+        "days_logged_first_week": 4,
+        "days_logged_by_item": {
+          "sleep_h": 10,
+          "caffeine": 13,
+          "exercise_min": 10,
+          "relax_min": 13,
+          "people": 16,
+          "mood": 13,
+          "energy": 13,
+          "stress": 13,
+          "pain": 13,
+          "bloating": 2
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "9 more days of logging relaxation and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "relax_min",
+              "pain"
+            ],
+            "days_so_far": 1,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Tuesday: mood 4, energy 2. That day: 5–6 hours of Bad sleep and seeing 2 to 4 people.",
+          "date": "2026-08-11"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U14",
+      "profile": {
+        "age_band": "45-54",
+        "device": "Android",
+        "main_goal": "Better sleep",
+        "usual_diet": "Vegetarian",
+        "has_step_counter": true,
+        "join_date": "2026-08-03",
+        "last_log_date": "2026-10-25",
+        "days_logged": 70,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 53,
+          "caffeine": 55,
+          "exercise_min": 51,
+          "relax_min": 49,
+          "people": 43,
+          "mood": 54,
+          "energy": 54,
+          "stress": 54,
+          "pain": 24,
+          "bloating": 7
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "9 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 1,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Tuesday: mood 5, energy 4. That day: 45 minutes of exercise and 3 caffeine drinks.",
+          "date": "2026-08-04"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Warmer weather and your stress",
+          "pattern": "On days after it was warmer than 17°C, your stress tended to be lower than your average.",
+          "evidence": "Lower than average on 10 of 10 of those days (100%), compared with 59% of all your logged days. Based on 27 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more. Weather is shared by everyone nearby, and this holds outside the heat-wave and cold-snap weeks.",
+          "something_to_try": "Nothing to change here, but it may help to plan gentler days when this happens.",
+          "chart": {
+            "input": "temp",
+            "outcome": "stress",
+            "timing": "day before",
+            "threshold": 17
+          },
+          "stats": {
+            "days": 27,
+            "correlation": -0.56,
+            "avg_difference": -0.88,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.59,
+            "shuffle_p": 0.003,
+            "q_value": 0.2378,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "More exercise and your mood",
+          "pattern": "On days when you exercised for more than 30 minutes, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 12 of 12 of those days (100%), compared with 75% of all your logged days. Based on 36 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a little more movement on a few days, at a pace that suits you, and see how your mood compares.",
+          "chart": {
+            "input": "exercise_min",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 30
+          },
+          "stats": {
+            "days": 36,
+            "correlation": 0.44,
+            "avg_difference": 0.62,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.75,
+            "shuffle_p": 0.0058,
+            "q_value": 0.2378,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 82
+    },
+    {
+      "user_id": "U15",
+      "profile": {
+        "age_band": "65+",
+        "device": "iPhone",
+        "main_goal": "Better sleep",
+        "usual_diet": "Eats meat",
+        "has_step_counter": false,
+        "join_date": "2026-08-10",
+        "last_log_date": "2026-08-16",
+        "days_logged": 7,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 5,
+          "caffeine": 2,
+          "exercise_min": 4,
+          "relax_min": 4,
+          "people": 5,
+          "mood": 4,
+          "energy": 4,
+          "stress": 4,
+          "pain": 1,
+          "bloating": 0
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Monday: mood 4, energy 5. That day: seeing 5 to 10 people.",
+          "date": "2026-08-10"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Wednesday): 6–7 hours of Bad sleep, seeing 2 to 4 people, 30 minutes of exercise and 15 minutes of relaxation. On your best day (Monday): seeing 5 to 10 people. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U16",
+      "profile": {
+        "age_band": "18-24",
+        "device": "iPhone",
+        "main_goal": "Gut health",
+        "usual_diet": "Vegetarian",
+        "has_step_counter": true,
+        "join_date": "2026-08-17",
+        "last_log_date": "2026-08-23",
+        "days_logged": 5,
+        "days_logged_first_week": 5,
+        "days_logged_by_item": {
+          "sleep_h": 4,
+          "caffeine": 3,
+          "exercise_min": 2,
+          "relax_min": 3,
+          "people": 2,
+          "mood": 4,
+          "energy": 4,
+          "stress": 4,
+          "pain": 1,
+          "bloating": 4
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, eating gluten or dairy tends to go with higher bloating. Keep logging gluten or dairy and bloating, and we'll check whether that's true for you.",
+          "based_on": "5 WAVESIX users, 96 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "8 more days of logging gluten or dairy and bloating, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "gluten_dairy",
+              "bloating"
+            ],
+            "days_so_far": 2,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Saturday: mood 4, energy 4. That day: 6–7 hours of Bad sleep.",
+          "date": "2026-08-22"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Thursday): 5–6 hours of Very bad sleep, seeing 2 to 4 people and 15 minutes of relaxation. On your best day (Saturday): 6–7 hours of Bad sleep. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U17",
+      "profile": {
+        "age_band": "55-64",
+        "device": "iPhone",
+        "main_goal": "Better sleep",
+        "usual_diet": "Eats meat",
+        "has_step_counter": false,
+        "join_date": "2026-08-15",
+        "last_log_date": "2026-11-05",
+        "days_logged": 75,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 58,
+          "caffeine": 55,
+          "exercise_min": 64,
+          "relax_min": 47,
+          "people": 50,
+          "mood": 64,
+          "energy": 64,
+          "stress": 64,
+          "pain": 17,
+          "bloating": 9
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "5 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 5,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Thursday: mood 4, energy 3. That day: 7–8 hours of Great sleep and 45 minutes of exercise.",
+          "date": "2026-08-20"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 5,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Monday): 7–8 hours of OK sleep. On your best day (Thursday): 7–8 hours of Great sleep and 45 minutes of exercise. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 7 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 22 of 29 of those days (76%), compared with 61% of all your logged days. Based on 49 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 49,
+            "correlation": 0.61,
+            "avg_difference": 0.73,
+            "hold_rate": 0.76,
+            "baseline_rate": 0.61,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0156,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "More time outside and your mood",
+          "pattern": "On days when you spent more than 90 minutes outside, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 12 of 14 of those days (86%), compared with 73% of all your logged days. Based on 33 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try a bit more time outside on a few days, and see how your mood compares.",
+          "chart": {
+            "input": "outside",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 90
+          },
+          "stats": {
+            "days": 33,
+            "correlation": 0.55,
+            "avg_difference": 0.73,
+            "hold_rate": 0.86,
+            "baseline_rate": 0.73,
+            "shuffle_p": 0.0008,
+            "q_value": 0.0312,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Better-quality sleep and your energy",
+          "pattern": "After nights when your sleep felt Good or Great, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 16 of 22 of those days (73%), compared with 61% of all your logged days. Based on 49 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a calm wind-down before bed on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_q",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 49,
+            "correlation": 0.44,
+            "avg_difference": 0.56,
+            "hold_rate": 0.73,
+            "baseline_rate": 0.61,
+            "shuffle_p": 0.0024,
+            "q_value": 0.0546,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Eating gluten or dairy and your energy",
+          "pattern": "On days when you ate gluten or dairy, your energy tended to be lower than your average.",
+          "evidence": "Lower than average on 8 of 14 of those days (57%), compared with 32% of all your logged days. Based on 47 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "Worth noticing: keep an eye on how your energy feels on days when you ate gluten or dairy.",
+          "chart": {
+            "input": "gluten_dairy",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 47,
+            "correlation": -0.45,
+            "avg_difference": -0.81,
+            "hold_rate": 0.57,
+            "baseline_rate": 0.32,
+            "shuffle_p": 0.0028,
+            "q_value": 0.0546,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "More relaxation and your energy",
+          "pattern": "On days after you relaxed for more than 0 minutes, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 12 of 18 of those days (67%), compared with 62% of all your logged days. Based on 37 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try relaxing for more than 0 minutes on a few days, and see how your energy compares.",
+          "chart": {
+            "input": "relax_min",
+            "outcome": "energy",
+            "timing": "day before",
+            "threshold": 0
+          },
+          "stats": {
+            "days": 37,
+            "correlation": 0.4,
+            "avg_difference": 0.48,
+            "hold_rate": 0.67,
+            "baseline_rate": 0.62,
+            "shuffle_p": 0.0142,
+            "q_value": 0.2215,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 78
+    },
+    {
+      "user_id": "U18",
+      "profile": {
+        "age_band": "55-64",
+        "device": "Android",
+        "main_goal": "Pain management",
+        "usual_diet": "Eats meat",
+        "has_step_counter": false,
+        "join_date": "2026-08-11",
+        "last_log_date": "2026-08-17",
+        "days_logged": 7,
+        "days_logged_first_week": 7,
+        "days_logged_by_item": {
+          "sleep_h": 4,
+          "caffeine": 5,
+          "exercise_min": 5,
+          "relax_min": 5,
+          "people": 2,
+          "mood": 5,
+          "energy": 5,
+          "stress": 5,
+          "pain": 5,
+          "bloating": 0
+        }
+      },
+      "status": "not_enough_yet",
+      "status_text": "Not enough days to say yet. Keep logging and your patterns will appear here.",
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, more relaxation tends to go with lower pain the next day. Keep logging relaxation and pain, and we'll check whether that's true for you.",
+          "based_on": "6 WAVESIX users, 91 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "7 more days of logging relaxation and pain, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "relax_min",
+              "pain"
+            ],
+            "days_so_far": 3,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 3,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Saturday: mood 4, energy 4. That day: 5–6 hours of Very bad sleep, 30 minutes of exercise and 4 caffeine drinks.",
+          "date": "2026-08-15"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 5,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Sunday): 6–7 hours of Bad sleep and seeing 5 to 10 people. On your best day (Saturday): 5–6 hours of Very bad sleep, 30 minutes of exercise and 4 caffeine drinks. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [],
+      "tests_run": 0
+    },
+    {
+      "user_id": "U19",
+      "profile": {
+        "age_band": "35-44",
+        "device": "iPhone",
+        "main_goal": "Gut health",
+        "usual_diet": "Eats meat",
+        "has_step_counter": true,
+        "join_date": "2026-08-10",
+        "last_log_date": "2026-10-28",
+        "days_logged": 42,
+        "days_logged_first_week": 6,
+        "days_logged_by_item": {
+          "sleep_h": 32,
+          "caffeine": 28,
+          "exercise_min": 21,
+          "relax_min": 21,
+          "people": 23,
+          "mood": 29,
+          "energy": 29,
+          "stress": 29,
+          "pain": 3,
+          "bloating": 29
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, eating gluten or dairy tends to go with higher bloating. Keep logging gluten or dairy and bloating, and we'll check whether that's true for you.",
+          "based_on": "5 WAVESIX users, 96 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "6 more days of logging gluten or dairy and bloating, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "gluten_dairy",
+              "bloating"
+            ],
+            "days_so_far": 4,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "shared_context",
+          "available_from_log": 1,
+          "title": "You're not the only one",
+          "text": "It's been the hottest week of the summer. Lots of people logged lower energy this week, so be kind to yourself."
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Sunday: mood 4, energy 4. That day: seeing 5 to 10 people and 3 caffeine drinks.",
+          "date": "2026-08-16"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Friday): 5–6 hours of Bad sleep. On your best day (Sunday): seeing 5 to 10 people and 3 caffeine drinks. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Eating gluten or dairy and your bloating",
+          "pattern": "On days when you ate gluten or dairy, your bloating tended to be higher than your average.",
+          "evidence": "Higher than average on 10 of 10 of those days (100%), compared with 55% of all your logged days. Based on 20 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "Worth noticing: keep an eye on how your bloating feels on days when you ate gluten or dairy.",
+          "chart": {
+            "input": "gluten_dairy",
+            "outcome": "bloating",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 20,
+            "correlation": 0.9,
+            "avg_difference": 3.2,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.55,
+            "shuffle_p": 0.0002,
+            "q_value": 0.013,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Seeing more people and your bloating",
+          "pattern": "On days when you saw more than 3 people face to face, your bloating tended to be lower than your average.",
+          "evidence": "Lower than average on 5 of 7 of those days (71%), compared with 33% of all your logged days. Based on 15 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try a few days when you saw more than 3 people face to face, and see how your bloating compares.",
+          "chart": {
+            "input": "people",
+            "outcome": "bloating",
+            "timing": "same day",
+            "threshold": 3
+          },
+          "stats": {
+            "days": 15,
+            "correlation": -0.71,
+            "avg_difference": -2.68,
+            "hold_rate": 0.71,
+            "baseline_rate": 0.33,
+            "shuffle_p": 0.003,
+            "q_value": 0.0975,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 65
+    },
+    {
+      "user_id": "U20",
+      "profile": {
+        "age_band": "55-64",
+        "device": "iPhone",
+        "main_goal": "More energy",
+        "usual_diet": "Eats meat",
+        "has_step_counter": false,
+        "join_date": "2026-08-03",
+        "last_log_date": "2026-10-25",
+        "days_logged": 36,
+        "days_logged_first_week": 4,
+        "days_logged_by_item": {
+          "sleep_h": 27,
+          "caffeine": 27,
+          "exercise_min": 19,
+          "relax_min": 23,
+          "people": 27,
+          "mood": 27,
+          "energy": 27,
+          "stress": 27,
+          "pain": 11,
+          "bloating": 4
+        }
+      },
+      "status": "patterns_ready",
+      "status_text": null,
+      "first_week": [
+        {
+          "type": "community",
+          "available_from_log": 1,
+          "title": "What others have found",
+          "text": "Across WAVESIX users, longer sleep tends to go with higher energy. Keep logging your sleep and energy, and we'll check whether that's true for you.",
+          "based_on": "16 WAVESIX users, 405 logged days"
+        },
+        {
+          "type": "progress",
+          "available_from_log": 1,
+          "title": "Your first pattern is on its way",
+          "text": "6 more days of logging your sleep and energy, and we can check your first personal pattern.",
+          "progress": {
+            "items": [
+              "sleep_h",
+              "energy"
+            ],
+            "days_so_far": 4,
+            "days_needed": 10,
+            "as_of": "end of first week"
+          }
+        },
+        {
+          "type": "best_day",
+          "available_from_log": 2,
+          "title": "Your best day so far",
+          "text": "Your best day so far was Tuesday: mood 3, energy 4. That day: 7–8 hours of Good sleep and 15 minutes of relaxation.",
+          "date": "2026-08-04"
+        },
+        {
+          "type": "noticed",
+          "available_from_log": 3,
+          "title": "Something we noticed",
+          "text": "On your lowest day so far (Thursday): 7–8 hours of Great sleep. On your best day (Tuesday): 7–8 hours of Good sleep and 15 minutes of relaxation. This is just one comparison, so we'll keep watching.",
+          "note": "single observation, not a pattern"
+        }
+      ],
+      "patterns": [
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Higher stress and your mood",
+          "pattern": "On days when your stress was high (4-5), your mood tended to be lower than your average.",
+          "evidence": "Lower than average on 5 of 5 of those days (100%), compared with 59% of all your logged days. Based on 27 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "Worth noticing: keep an eye on how your mood feels on days when your stress was high (4-5).",
+          "chart": {
+            "input": "stress",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": null
+          },
+          "stats": {
+            "days": 27,
+            "correlation": -0.67,
+            "avg_difference": -1.25,
+            "hold_rate": 1.0,
+            "baseline_rate": 0.59,
+            "shuffle_p": 0.0002,
+            "q_value": 0.0092,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "strong",
+          "title": "Longer sleep and your energy",
+          "pattern": "After nights when you slept more than 7 hours, your energy tended to be higher than your average.",
+          "evidence": "Higher than average on 12 of 16 of those days (75%), compared with 65% of all your logged days. Based on 20 days where you logged both.",
+          "trust_text": "Strong pattern: it has held up over the whole period and is unlikely to be chance.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your energy compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "energy",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 20,
+            "correlation": 0.75,
+            "avg_difference": 1.06,
+            "hold_rate": 0.75,
+            "baseline_rate": 0.65,
+            "shuffle_p": 0.0004,
+            "q_value": 0.0092,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your mood",
+          "pattern": "After nights when you slept more than 7 hours, your mood tended to be higher than your average.",
+          "evidence": "Higher than average on 6 of 16 of those days (38%), compared with 35% of all your logged days. Based on 20 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your mood compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "mood",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 20,
+            "correlation": 0.57,
+            "avg_difference": 0.12,
+            "hold_rate": 0.38,
+            "baseline_rate": 0.35,
+            "shuffle_p": 0.0128,
+            "q_value": 0.1963,
+            "consistency": "holds in both halves"
+          }
+        },
+        {
+          "type": "pattern",
+          "trust": "early hint",
+          "title": "Longer sleep and your stress",
+          "pattern": "After nights when you slept more than 7 hours, your stress tended to be lower than your average.",
+          "evidence": "Lower than average on 9 of 16 of those days (56%), compared with 50% of all your logged days. Based on 20 days where you logged both.",
+          "trust_text": "Early hint: worth watching. A few more weeks of logging will tell us more.",
+          "something_to_try": "If you'd like, try aiming for more than 7 hours' sleep on a few nights, and see how your stress compares.",
+          "chart": {
+            "input": "sleep_h",
+            "outcome": "stress",
+            "timing": "same day",
+            "threshold": 7
+          },
+          "stats": {
+            "days": 20,
+            "correlation": -0.54,
+            "avg_difference": -0.62,
+            "hold_rate": 0.56,
+            "baseline_rate": 0.5,
+            "shuffle_p": 0.019,
+            "q_value": 0.2185,
+            "consistency": "holds in both halves"
+          }
+        }
+      ],
+      "tests_run": 46
+    }
+  ]
+}
