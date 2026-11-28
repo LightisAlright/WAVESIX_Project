@@ -13,7 +13,7 @@ class AnalyticsProvider(Protocol):
 - `AnalyticsResult` echoes the requested `user_id`, identifies its `source` as `mock` or `engine`, and contains `findings` and run-level `limitations`. An empty findings list is a valid result. Use limitations to communicate a reported reason when one is available.
 - Each finding carries a `factor`, `outcome`, `lag_days`, `evidence` and finding-specific `limitations`. Lag is measured in calendar days from factor to outcome, with zero meaning same-day. The provider supplies the method identifier, sample size and named effect estimate. Supply a unit when applicable. Unavailable sample sizes or estimates are represented as `null`. Sample size counts the observations used by the method and may differ from the number of input logs.
 
-Use `model_validate_json` for JSON input and `model_dump(mode="json")` for JSON-ready output. The models reject unknown fields and non-finite numbers. Measurement ranges, eligibility rules and statistical methods belong to the data scientist's engine. B1 carries reported values and limitations without computing evidence, confidence or causal claims.
+Use `model_validate_json` for JSON input and `model_dump(mode="json")` for JSON-ready output. The models reject unknown fields, non-finite numbers and blank identifiers. Submit at most one log per calendar date for the requested profile. The request rejects duplicate dates so the caller can resolve conflicting entries before analysis. Measurement ranges, eligibility rules and statistical methods belong to the data scientist's engine. B1 carries reported values and limitations without computing evidence, confidence or causal claims.
 
 ## Files and fixture coverage
 

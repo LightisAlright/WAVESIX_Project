@@ -54,3 +54,41 @@ def test_result_rejects_non_finite_estimates() -> None:
 
     with pytest.raises(ValidationError, match="finite number"):
         AnalyticsResult.model_validate_json(json.dumps(payload["result"]))
+
+
+@pytest.mark.parametrize("identifier", ["", "   ", "\t"])
+def test_request_rejects_blank_identifiers(identifier: str) -> None:
+    log = {"date": "2026-08-01", "measurements": {identifier: 0}}
+
+    with pytest.raises(ValidationError, match="non-whitespace"):
+        AnalyticsRequest.model_validate_json(json.dumps({"user_id": "U06", "logs": [log]}))
+    with pytest.raises(ValidationError, match="non-whitespace"):
+        AnalyticsRequest.model_validate_json(json.dumps({"user_id": identifier, "logs": []}))
+
+
+@pytest.mark.parametrize("field", ["factor", "outcome", "method", "name"])
+def test_result_rejects_blank_finding_identifiers(field: str) -> None:
+    payload = json.loads(
+        (FIXTURES / "analytics_with_finding.json").read_text(encoding="utf-8")
+    )
+    finding = payload["result"]["findings"][0]
+    target = {
+        "factor": finding,
+        "outcome": finding,
+        "method": finding["evidence"],
+        "name": finding["evidence"]["estimate"],
+    }[field]
+    target[field] = " "
+
+    with pytest.raises(ValidationError, match="non-whitespace"):
+        AnalyticsResult.model_validate_json(json.dumps(payload["result"]))
+
+
+def test_request_rejects_duplicate_dates() -> None:
+    payload = json.loads(
+        (FIXTURES / "analytics_with_finding.json").read_text(encoding="utf-8")
+    )["request"]
+    payload["logs"].append({"date": "2026-08-01", "measurements": {"mood": 5}})
+
+    with pytest.raises(ValidationError, match="Duplicate log date: 2026-08-01"):
+        AnalyticsRequest.model_validate_json(json.dumps(payload))
