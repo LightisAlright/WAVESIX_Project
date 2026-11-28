@@ -1,0 +1,17 @@
+{
+  "request": {
+    "user_id": "fixture-no-pairs",
+    "logs": [
+      {
+        "date": "2026-08-01",
+        "measurements": {"outdoor_minutes": 0, "mood": null}
+      }
+    ]
+  },
+  "result": {
+    "user_id": "fixture-no-pairs",
+    "source": "mock",
+    "findings": [],
+    "limitations": ["No paired observations in this synthetic fixture."]
+  }
+}

@@ -28,6 +28,8 @@ Set `WAVESIX_CORS_ORIGINS` to the comma-separated browser preview origins, inclu
 
 See [API_CONTRACT.md](API_CONTRACT.md) for the frontend compatibility map, browser connection steps and integration test plan.
 
+See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md) for the internal handoff to the statistics provider and synthetic B1 fixtures.
+
 ## Start and test
 
 With the virtual environment active, from `backend/`:
@@ -55,7 +57,7 @@ The cloud workspace is separate from your laptop's local network. Use your lapto
 
 - `app/main.py` wires the FastAPI app and its middleware. `app/config.py` reads the local configuration.
 - `app/api/health.py` defines the health route and Pydantic response model. The health response is independent of the dataset and external services.
-- `app/db/` reserves space for SQLite and SQLAlchemy. `app/services/` reserves space for analytics results, insights, AI explanations and numerical data for mobile visualisations. Future-stage dependencies can be added alongside their implementation.
+- `app/db/` reserves space for SQLite and SQLAlchemy. `app/services/analytics.py` defines the internal analytics handoff.
 - `tests/test_health.py` verifies the health response using FastAPI's test client.
 - `app/api/insights.py` serves the fictional card and `tests/test_insights.py` checks its three response cases.
 

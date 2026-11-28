@@ -1,0 +1,44 @@
+{
+  "request": {
+    "user_id": "fixture-profile",
+    "logs": [
+      {
+        "date": "2026-08-01",
+        "measurements": {"outdoor_minutes": 0, "mood": 2, "sleep_quality": "OK"}
+      },
+      {
+        "date": "2026-08-02",
+        "measurements": {"outdoor_minutes": 10, "mood": 3, "sleep_quality": null}
+      },
+      {
+        "date": "2026-08-03",
+        "measurements": {"outdoor_minutes": 20, "mood": 4}
+      },
+      {
+        "date": "2026-08-04",
+        "measurements": {"outdoor_minutes": 30, "mood": null}
+      }
+    ]
+  },
+  "result": {
+    "user_id": "fixture-profile",
+    "source": "mock",
+    "findings": [
+      {
+        "factor": "outdoor_minutes",
+        "outcome": "mood",
+        "lag_days": 0,
+        "evidence": {
+          "method": "pearson_correlation",
+          "sample_size": 3,
+          "estimate": {"name": "r", "value": 1.0, "unit": null}
+        },
+        "limitations": [
+          "Synthetic fixture only.",
+          "The fixture illustrates three paired observations and incomplete logging."
+        ]
+      }
+    ],
+    "limitations": []
+  }
+}
