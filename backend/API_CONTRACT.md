@@ -20,6 +20,8 @@ Later log integration needs an explicit mapping for missing values versus zero, 
 
 ## HTTP interface
 
+For API integration, see the [B8 service contract](ANALYTICS_CONTRACT.md#b8-unified-intelligence-service). In Discover, project a selected insight through `insight.to_card()` for the existing three text fields. Person A can map `suggestions` to the proposed suggestions endpoint. Coordinate any rich evidence, chart or provenance fields with the frontend developer before exposing them. A known profile with an empty insight list can use the existing 204 response, an unknown profile can use 404, and an unavailable or invalid snapshot can use 503. Keep unexpected internal errors separate. The live routes retain their existing behavior in B8.
+
 ### Live `GET /health`
 
 HTTP 200, `application/json`.

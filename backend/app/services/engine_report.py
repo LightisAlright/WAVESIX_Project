@@ -30,6 +30,7 @@ class _ReportModel(BaseModel):
 
 class EngineReportMetadata(_ReportModel):
     generated_at: NonBlank
+    schema_version: Literal[1, 2] | None = None
 
 
 class EnginePatternStats(_ReportModel):

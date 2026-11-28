@@ -9,7 +9,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from .insight_evidence import ProcessedInsight, ProcessedInsights
 
 ChartUnavailableReason = Literal[
-    "unsupported_finding", "insufficient_evidence", "inconsistent_evidence", "no_reported_difference"
+    "unsupported_finding", "insufficient_evidence", "inconsistent_evidence",
+    "no_reported_difference", "chart_generation_failed",
 ]
 
 

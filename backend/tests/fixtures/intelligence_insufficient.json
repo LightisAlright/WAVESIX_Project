@@ -1,0 +1,11 @@
+{
+  "user_id": "U01",
+  "data_sufficiency": "insufficient_evidence",
+  "insights": [],
+  "limitations": [
+    "The engine report did not publish a personal pattern for this profile."
+  ],
+  "suggestions": [],
+  "report_generated_at": "2026-11-28T16:51:02+00:00",
+  "component_failures": []
+}

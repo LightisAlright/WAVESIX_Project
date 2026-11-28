@@ -1,0 +1,605 @@
+{
+  "user_id": "U07",
+  "data_sufficiency": "sufficient",
+  "insights": [
+    {
+      "insight_id": "93ffc1600e5102164288ab752497dfbfbc47a40fced156ce819dbdd7357e947f",
+      "title": "Stress and energy",
+      "summary": "The finding compares stress with energy measured 1 calendar day later. Higher values of one measure tended to go with lower values of the other.",
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 17,
+        "estimate": {
+          "name": "r",
+          "value": -0.7,
+          "unit": null
+        },
+        "factor": "stress",
+        "outcome": "energy",
+        "lag_days": 1,
+        "direction": "negative",
+        "paired_observations": 17,
+        "correlation": -0.7,
+        "average_difference": -1.6,
+        "pattern_frequency": 1.0,
+        "baseline_frequency": 0.47,
+        "shuffle_p_value": 0.0034,
+        "adjusted_q_value": 0.1403,
+        "consistency": "holds in both halves",
+        "comparison_threshold": null,
+        "comparison_group_sample_size": 5,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons."
+      ],
+      "data_sufficiency": "sufficient",
+      "evidence_text": "Reported method: pearson correlation. Reported sample size: 17. Reported estimate: r = -0.7. This finding does not establish cause. The reported outcome pattern appeared in 100% of the comparison group and 47% across all paired observations. The engine rated this as an early hint. More paired logs could help clarify it. The report does not give a complete analysis window or a coverage denominator. Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+      "chart": {
+        "chart_id": "93ffc1600e5102164288ab752497dfbfbc47a40fced156ce819dbdd7357e947f:pattern-frequency",
+        "insight_id": "93ffc1600e5102164288ab752497dfbfbc47a40fced156ce819dbdd7357e947f",
+        "chart_type": "bar",
+        "title": "How often the pattern appeared",
+        "description": "Share of observations where energy was below its average across the paired logs. The comparison group is included in all paired observations.",
+        "x_axis": {
+          "label": "Observation group",
+          "unit": null
+        },
+        "y_axis": {
+          "label": "Share of observations",
+          "unit": "%"
+        },
+        "points": [
+          {
+            "key": "comparison_group",
+            "label": "Comparison group",
+            "value": 100.0,
+            "sample_size": 5
+          },
+          {
+            "key": "all_paired_observations",
+            "label": "All paired observations",
+            "value": 47.0,
+            "sample_size": 17
+          }
+        ],
+        "sample_size": 17,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null,
+        "limitations": [
+          "This finding does not establish cause.",
+          "The report does not give a complete analysis window or a coverage denominator.",
+          "Chance or other factors can still influence the result after adjustment for multiple comparisons."
+        ]
+      },
+      "chart_unavailable_reason": null,
+      "engine_metadata": {
+        "id": "p:stress:energy:1",
+        "tone": "worth_noticing",
+        "outcome": "energy",
+        "chart": {
+          "input": "stress",
+          "outcome": "energy",
+          "timing": "day before",
+          "threshold": null,
+          "scale_max": 5,
+          "timeline": [
+            {
+              "date": "2026-08-14",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-08-18",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-19",
+              "high": false,
+              "value": 5.0
+            },
+            {
+              "date": "2026-08-24",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-29",
+              "high": true,
+              "value": 2.0
+            },
+            {
+              "date": "2026-08-30",
+              "high": true,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-02",
+              "high": true,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-03",
+              "high": true,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-04",
+              "high": true,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-05",
+              "high": false,
+              "value": 4.0
+            },
+            {
+              "date": "2026-10-06",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-07",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-13",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-18",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-19",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-20",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-29",
+              "high": false,
+              "value": 3.0
+            }
+          ],
+          "average": 2.53,
+          "groups": [
+            {
+              "label": "Days after your stress was high (4-5)",
+              "average": 1.4,
+              "days": 5
+            },
+            {
+              "label": "Other days",
+              "average": 3.0,
+              "days": 12
+            }
+          ]
+        }
+      },
+      "explanation_source": "template"
+    },
+    {
+      "insight_id": "593d9dee9af52149a5f4bc1fb0333dc99d02e9e2a33aad3c894a9c1c901035dc",
+      "title": "Sleep h and energy",
+      "summary": "The finding compares sleep h with energy measured on the same calendar day. Higher values tended to go together in the paired logs.",
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 27,
+        "estimate": {
+          "name": "r",
+          "value": 0.54,
+          "unit": null
+        },
+        "factor": "sleep_h",
+        "outcome": "energy",
+        "lag_days": 0,
+        "direction": "positive",
+        "paired_observations": 27,
+        "correlation": 0.54,
+        "average_difference": 0.99,
+        "pattern_frequency": 0.86,
+        "baseline_frequency": 0.59,
+        "shuffle_p_value": 0.0046,
+        "adjusted_q_value": 0.1403,
+        "consistency": "holds in both halves",
+        "comparison_threshold": 7,
+        "comparison_group_sample_size": 14,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons."
+      ],
+      "data_sufficiency": "sufficient",
+      "evidence_text": "Reported method: pearson correlation. Reported sample size: 27. Reported estimate: r = 0.54. This finding does not establish cause. The reported outcome pattern appeared in 86% of the comparison group and 59% across all paired observations. The engine rated this as an early hint. More paired logs could help clarify it. The report does not give a complete analysis window or a coverage denominator. Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+      "chart": {
+        "chart_id": "593d9dee9af52149a5f4bc1fb0333dc99d02e9e2a33aad3c894a9c1c901035dc:pattern-frequency",
+        "insight_id": "593d9dee9af52149a5f4bc1fb0333dc99d02e9e2a33aad3c894a9c1c901035dc",
+        "chart_type": "bar",
+        "title": "How often the pattern appeared",
+        "description": "Share of observations where energy was above its average across the paired logs. The comparison group is included in all paired observations.",
+        "x_axis": {
+          "label": "Observation group",
+          "unit": null
+        },
+        "y_axis": {
+          "label": "Share of observations",
+          "unit": "%"
+        },
+        "points": [
+          {
+            "key": "comparison_group",
+            "label": "Comparison group",
+            "value": 86.0,
+            "sample_size": 14
+          },
+          {
+            "key": "all_paired_observations",
+            "label": "All paired observations",
+            "value": 59.0,
+            "sample_size": 27
+          }
+        ],
+        "sample_size": 27,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null,
+        "limitations": [
+          "This finding does not establish cause.",
+          "The report does not give a complete analysis window or a coverage denominator.",
+          "Chance or other factors can still influence the result after adjustment for multiple comparisons."
+        ]
+      },
+      "chart_unavailable_reason": null,
+      "engine_metadata": {
+        "id": "p:sleep_h:energy:0",
+        "tone": "encouraging",
+        "outcome": "energy",
+        "chart": {
+          "input": "sleep_h",
+          "outcome": "energy",
+          "timing": "same day",
+          "threshold": 7,
+          "scale_max": 5,
+          "timeline": [
+            {
+              "date": "2026-08-14",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-08-17",
+              "high": true,
+              "value": 4.0
+            },
+            {
+              "date": "2026-08-18",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-19",
+              "high": true,
+              "value": 5.0
+            },
+            {
+              "date": "2026-08-21",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-24",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-28",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-08-29",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-08-30",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-09-29",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-01",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-02",
+              "high": false,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-03",
+              "high": false,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-04",
+              "high": true,
+              "value": 1.0
+            },
+            {
+              "date": "2026-10-05",
+              "high": true,
+              "value": 4.0
+            },
+            {
+              "date": "2026-10-06",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-07",
+              "high": true,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-12",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-13",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-15",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-17",
+              "high": true,
+              "value": 4.0
+            },
+            {
+              "date": "2026-10-18",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-19",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-20",
+              "high": false,
+              "value": 2.0
+            },
+            {
+              "date": "2026-10-28",
+              "high": false,
+              "value": 3.0
+            },
+            {
+              "date": "2026-10-29",
+              "high": true,
+              "value": 3.0
+            },
+            {
+              "date": "2026-11-01",
+              "high": true,
+              "value": 3.0
+            }
+          ],
+          "average": 2.67,
+          "groups": [
+            {
+              "label": "After nights when you slept more than 7 hours",
+              "average": 3.1,
+              "days": 14
+            },
+            {
+              "label": "Other days",
+              "average": 2.2,
+              "days": 13
+            }
+          ]
+        }
+      },
+      "explanation_source": "template"
+    }
+  ],
+  "limitations": [],
+  "suggestions": [
+    {
+      "suggestion_id": "593d9dee9af52149a5f4bc1fb0333dc99d02e9e2a33aad3c894a9c1c901035dc:observe",
+      "insight_id": "593d9dee9af52149a5f4bc1fb0333dc99d02e9e2a33aad3c894a9c1c901035dc",
+      "status": "suggested",
+      "title": "Observe sleep duration and energy",
+      "description": "An optional seven-day observation using your usual daily logs.",
+      "action": "For seven days, keep your usual routine and record sleep duration and energy in your daily log. Log the previous night's sleep and the daytime outcome under the same date. Skip anything you would rather leave unlogged. You can stop at any time.",
+      "category": "sleep",
+      "objective": "Explore whether sleep duration and energy show a similar pattern in new logs.",
+      "reason": "Your earlier paired logs showed an association between these measures.",
+      "hypothesis": "Check whether the two measures still tend to vary in the same direction.",
+      "duration_days": 7,
+      "tracked_metrics": [
+        {
+          "metric_id": "sleep_h",
+          "log_field": "Sleep: duration",
+          "label": "sleep duration",
+          "unit": "duration category",
+          "category": "sleep",
+          "simulated_wearable_available": true
+        },
+        {
+          "metric_id": "energy",
+          "log_field": "Self: energy (1-5)",
+          "label": "energy",
+          "unit": "rating (1–5)",
+          "category": "self",
+          "simulated_wearable_available": false
+        }
+      ],
+      "observation_frequency": "daily",
+      "completion_criteria": {
+        "period_end": "The observation period ends after seven days. Missed entries are allowed.",
+        "data_sufficiency": "Evaluation uses only correctly timed pairs with both values recorded.",
+        "outcome": "Evaluation may later describe whether the new observations were consistent with the earlier pattern."
+      },
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 27,
+        "estimate": {
+          "name": "r",
+          "value": 0.54,
+          "unit": null
+        },
+        "factor": "sleep_h",
+        "outcome": "energy",
+        "lag_days": 0,
+        "direction": "positive",
+        "paired_observations": 27,
+        "correlation": 0.54,
+        "average_difference": 0.99,
+        "pattern_frequency": 0.86,
+        "baseline_frequency": 0.59,
+        "shuffle_p_value": 0.0046,
+        "adjusted_q_value": 0.1403,
+        "consistency": "holds in both halves",
+        "comparison_threshold": 7,
+        "comparison_group_sample_size": 14,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+        "A short observation can leave too few paired entries to evaluate the pattern."
+      ]
+    },
+    {
+      "suggestion_id": "93ffc1600e5102164288ab752497dfbfbc47a40fced156ce819dbdd7357e947f:observe",
+      "insight_id": "93ffc1600e5102164288ab752497dfbfbc47a40fced156ce819dbdd7357e947f",
+      "status": "suggested",
+      "title": "Observe stress and energy",
+      "description": "An optional seven-day observation using your usual daily logs.",
+      "action": "For seven days, keep your usual routine and record stress and energy in your daily log. Pair each day's first entry with the outcome on the following calendar day. Skip anything you would rather leave unlogged. You can stop at any time.",
+      "category": "self",
+      "objective": "Explore whether stress and energy show a similar pattern in new logs.",
+      "reason": "Your earlier paired logs showed an association between these measures.",
+      "hypothesis": "Check whether the two measures still tend to vary in the opposite direction.",
+      "duration_days": 7,
+      "tracked_metrics": [
+        {
+          "metric_id": "stress",
+          "log_field": "Self: stress (1-5)",
+          "label": "stress",
+          "unit": "rating (1–5)",
+          "category": "self",
+          "simulated_wearable_available": false
+        },
+        {
+          "metric_id": "energy",
+          "log_field": "Self: energy (1-5)",
+          "label": "energy",
+          "unit": "rating (1–5)",
+          "category": "self",
+          "simulated_wearable_available": false
+        }
+      ],
+      "observation_frequency": "daily",
+      "completion_criteria": {
+        "period_end": "The observation period ends after seven days. Missed entries are allowed.",
+        "data_sufficiency": "Evaluation uses only correctly timed pairs with both values recorded.",
+        "outcome": "Evaluation may later describe whether the new observations were consistent with the earlier pattern."
+      },
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 17,
+        "estimate": {
+          "name": "r",
+          "value": -0.7,
+          "unit": null
+        },
+        "factor": "stress",
+        "outcome": "energy",
+        "lag_days": 1,
+        "direction": "negative",
+        "paired_observations": 17,
+        "correlation": -0.7,
+        "average_difference": -1.6,
+        "pattern_frequency": 1.0,
+        "baseline_frequency": 0.47,
+        "shuffle_p_value": 0.0034,
+        "adjusted_q_value": 0.1403,
+        "consistency": "holds in both halves",
+        "comparison_threshold": null,
+        "comparison_group_sample_size": 5,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+        "A short observation can leave too few paired entries to evaluate the pattern."
+      ]
+    }
+  ],
+  "report_generated_at": "2026-11-28T16:51:02+00:00",
+  "component_failures": []
+}

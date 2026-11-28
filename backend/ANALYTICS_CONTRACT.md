@@ -4,6 +4,40 @@
 
 See [EXPERIMENT_SUGGESTIONS.md](EXPERIMENT_SUGGESTIONS.md) for the B6 service and examples.
 
+## B8 unified intelligence service
+
+From `backend/`, run this minimal example with the backend virtual environment active:
+
+```python
+import asyncio
+from app.services.engine_report import EngineReport
+from app.services.intelligence import generate_intelligence
+
+report = EngineReport.from_json_file("../wavesix_insights.json")
+result = asyncio.run(generate_intelligence("U07", report))
+print(result.model_dump_json(indent=2))
+```
+
+In async API handlers, use `await generate_intelligence(user_id, report, ...)`. The function accepts an exact profile ID and a validated `EngineReport` or trusted path. Load the report once per snapshot and pass the object to reuse it. A supplied path is read and validated off the event loop. Optional inputs are `has_active_experiment`, `available_metric_ids`, `synthetic_data`, `ai_settings` and an injectable async `ai_provider`. Caller-owned settings and the report path should come from trusted backend configuration. The response is an `IntelligenceResponse`. Use `model_dump(mode="json")` for a dictionary or `model_dump_json()` for JSON.
+
+B2 selects one profile and passes its findings through B3/B4, B5 and B6. B7 can then choose approved text for a fictional snapshot. The returned insight retains B4 evidence and confidence, the B5 chart, B2 pattern metadata and wording provenance. V2 group counts and timeline excerpts remain available. The full analysis window and coverage remain unknown. V1 snapshots expose unavailable fields as null. Legacy unversioned reports are validated by shape. A declared `meta.schema_version` accepts 1 or 2.
+
+| Condition | Service behavior |
+| --- | --- |
+| Known profile with insufficient evidence | `data_sufficiency="insufficient_evidence"`, empty insights and suggestions, and a limitation |
+| Profile absent from an otherwise valid report | `KeyError` |
+| Unreadable or missing report | Filesystem error |
+| Invalid report data or unsupported declared version | Pydantic validation error. Duplicate comparisons also raise a validation exception (`ValueError`). |
+| Optional chart, suggestion or unexpected AI component error | Preserve usable insights and record the component in `component_failures`. Affected charts are null, suggestions may be empty, and wording falls back to templates. |
+| Ordinary Ollama failure, disabled model or invalid wording | Existing B7 fallback with `explanation_source="template"`. No hosted request is made. |
+| Unexpected core processing failure | Error propagates for the API layer to handle. |
+
+For the optional local model, see [AI_EXPLANATIONS.md](AI_EXPLANATIONS.md). Set `synthetic_data=True` only for the reviewed fictional snapshot and enable local Ollama in the backend settings. Evidence, chart values and experiment parameters are produced by the deterministic stages.
+
+Generated fictional examples include [v2 with two insights and suggestions](tests/fixtures/intelligence_v2.json), [insufficient evidence and no suggestions](tests/fixtures/intelligence_insufficient.json), and [v1 with unavailable chart metadata](tests/fixtures/intelligence_v1.json). Their template wording is also the response when local AI is unavailable. To run the suite, use `python -m pytest -q -W error` and `python -m pip check` from `backend/`.
+
+Person A supplies the trusted report and experiment state and maps the result to the existing API contracts. Keep snapshot generation and refresh decisions with Person A and the data scientist. Saved logs leave the current report unchanged. To update insights, regenerate and validate a new report and replace the loaded snapshot. Agree on refresh timing, invalidation and API exposure before connecting the frontend.
+
 ## Interface
 
 ```python
