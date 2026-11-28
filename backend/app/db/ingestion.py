@@ -7,6 +7,8 @@ from datetime import date, datetime
 
 from openpyxl import load_workbook
 
+from .user_reads import historical_measurements
+
 
 def rows(sheet, required):
     source = sheet.values
@@ -72,10 +74,13 @@ def import_workbook(workbook_path, database_path):
 def historical_logs(database_path, user_id):
     """Return the analytics request shape with original workbook measurement labels."""
     with closing(sqlite3.connect(database_path)) as db:
-        if db.execute("SELECT 1 FROM users WHERE user_id=?", (user_id,)).fetchone() is None:
-            raise KeyError(user_id)
-        records = db.execute("SELECT date, measurements FROM daily_logs WHERE user_id=? ORDER BY date", (user_id,))
-        return {"user_id": user_id, "logs": [{"date": day, "measurements": json.loads(data)} for day, data in records]}
+        return {
+            "user_id": user_id,
+            "logs": [
+                {"date": day, "measurements": values}
+                for day, values in historical_measurements(db, user_id)
+            ],
+        }
 
 
 if __name__ == "__main__":

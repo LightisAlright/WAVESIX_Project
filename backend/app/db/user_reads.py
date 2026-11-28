@@ -60,3 +60,13 @@ def log_rows(db, uid, start, end):
         values = json.loads(payload)
         rows.append(format_log(log_id, uid, day, values))
     return rows
+
+
+def historical_measurements(db, uid):
+    """Read the stored measurements for an existing profile in date order."""
+    if db.execute("SELECT 1 FROM users WHERE user_id=?", (uid,)).fetchone() is None:
+        raise KeyError(uid)
+    records = db.execute(
+        "SELECT date, measurements FROM daily_logs WHERE user_id=? ORDER BY date", (uid,)
+    )
+    return [(day, json.loads(data)) for day, data in records]
