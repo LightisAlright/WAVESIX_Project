@@ -153,3 +153,23 @@ request returns HTTP 200 with the saved V6 row, including its stable log ID.
 New dates appear in A2 history and Home summaries. Unknown users return 404,
 invalid dates or measurements return 422, and an unavailable database returns
 503. Use the same writable database file for A1, A2 and A3.
+
+## A5 personal experiments
+
+Routes below use the prefix `/users/{user_id}/experiments`. They use the same
+SQLite file as the daily logs. The first experiment creates its storage in
+an existing imported database.
+
+| Method and path | Request and result |
+| --- | --- |
+| POST at the prefix | Start an experiment with `title` and `action`. Repeating the same request while it is active returns it. |
+| GET /active | Return the active experiment, or 204 when the profile has none. |
+| GET /{experiment_id} | Read an experiment, including after it is completed or stopped. |
+| PUT /{experiment_id}/check-ins/{day} | Save or replace that day's check-in with `did` (Yes or No) and integer `mood` (1–5). Day indexes run from 0 through 6, as in V8. |
+| PATCH /{experiment_id} | Set `status` to `completed` or `stopped`. The saved check-ins remain readable. |
+
+Successful requests return 200 with `id`, `title`, `action`, `status` and
+`days`. The `days` object keys are the saved day indexes as strings. A
+profile can have one active experiment. Starting a different one while active,
+editing a closed experiment's check-ins, or changing its final status returns
+409. Unknown users and experiments return 404. Invalid request fields return 422.

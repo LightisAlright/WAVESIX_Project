@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .api.experiments import router as experiments_router
 from .api.health import router as health_router
 from .api.users import router as users_router
 from .api.insights import router as insights_router
@@ -15,10 +16,11 @@ if origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
-        allow_methods=["GET", "PATCH", "POST"],
+        allow_methods=["GET", "PATCH", "POST", "PUT"],
         allow_headers=["Content-Type"],
     )
 
 app.include_router(health_router)
 app.include_router(insights_router)
 app.include_router(users_router)
+app.include_router(experiments_router)
