@@ -191,3 +191,14 @@ Editing a synced measurement through the daily log endpoint records the manual
 source. Editing or clearing sleep duration clears the exact watch minutes.
 
 History and Home read the same daily log. The demo uses fixed sample data.
+
+## A8 integrated V9 demo
+
+Open `/demo` on the backend's origin. V9 loads profiles, Home summaries,
+calendar history and active experiments from the API. Check-ins and simulated
+watch sync write to the same SQLite history used by Discover. The UI uses the
+three-text-field insight card and retains its browser-based exploratory
+calculations for the other Discover views. Active experiments and check-ins
+persist across reloads. Profile goal preferences remain browser-local.
+
+See [the demo startup and device check](README.md#run-the-integrated-v9-demo).

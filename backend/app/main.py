@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from .api.demo import router as demo_router
 from .api.experiments import router as experiments_router
 from .api.health import router as health_router
 from .api.users import router as users_router
@@ -24,3 +25,4 @@ app.include_router(health_router)
 app.include_router(insights_router)
 app.include_router(users_router)
 app.include_router(experiments_router)
+app.include_router(demo_router)
