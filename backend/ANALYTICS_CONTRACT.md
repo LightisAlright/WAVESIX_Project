@@ -33,3 +33,11 @@ From `backend/`, run `python -m pytest` with the existing dependencies installed
 Agree with the data scientist on the engine callable, metric identifiers and units, how its methods define observation counts, and how it reports insufficient data and engine failures. The metric keys in the fixtures illustrate the interface. Decide the mapping from the storage layer's rows with the developer who owns that layer. The engine adapter should preserve the requested profile ID and reported limitations. Review any additional evidence fields needed by the engine before mapping them.
 
 B1 covers a synchronous provider boundary and the core evidence needed by the fixtures. Confidence calibration, presentation, chart JSON and experiment suggestions remain later work. The fixtures live in tests and no application startup code loads them.
+
+## B3 deterministic insight cards
+
+`app/services/insight_templates.py` adds `render_insight_cards(user_id, result)`. Pass the requested profile ID and one validated `AnalyticsResult`. A mismatched ID raises `ValueError`. An empty findings list yields an empty card list. Each finding yields a JSON-ready card with `title`, `summary` and `evidence`, in provider order. The caller keeps the profile ID alongside the cards and controls which card, if any, reaches the existing single-card endpoint.
+
+The wording uses the finding's factor, outcome and calendar lag. It labels mock findings as synthetic and displays the provider's method, observation count and estimate when supplied. Missing counts and estimates are described as unavailable. The template adds a general caution about cause. Provider limitations remain in the input result for B4, which will decide how to present them and handle confidence. The service performs no statistical calculations and uses no external AI.
+
+`tests/test_insight_templates.py` exercises the B1 fixtures, the current frontend card shape, profile mismatch, provider order, lag phrasing and missing evidence. B3 precedes B2 so the team can review wording with synthetic findings while the real engine is being developed. The existing demo endpoint continues to serve its fixture.
