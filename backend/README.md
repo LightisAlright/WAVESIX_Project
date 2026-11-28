@@ -28,6 +28,8 @@ Set `WAVESIX_CORS_ORIGINS` to the comma-separated browser preview origins, inclu
 
 See [API_CONTRACT.md](API_CONTRACT.md) for the frontend compatibility map, browser connection steps and integration test plan.
 
+Invalid CORS entries, including origins with trailing slashes, stop startup with a configuration error.
+
 See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md) for the internal handoff to the statistics provider and synthetic B1 fixtures.
 
 ## Start and test

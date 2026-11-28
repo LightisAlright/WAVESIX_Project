@@ -13,12 +13,16 @@ class InsightResponse(BaseModel):
     evidence: str = Field(min_length=1)
 
 
+class InsightErrorResponse(BaseModel):
+    detail: str
+
+
 @router.get(
     "/users/{user_id}/insight",
     response_model=InsightResponse,
     responses={
         204: {"description": "Known profile with no insight"},
-        404: {"description": "Unknown demo profile"},
+        404: {"description": "Unknown demo profile", "model": InsightErrorResponse},
     },
 )
 def get_insight(user_id: str) -> InsightResponse | Response:
