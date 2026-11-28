@@ -1,0 +1,190 @@
+{
+  "user_id": "U10",
+  "data_sufficiency": "sufficient",
+  "insights": [
+    {
+      "insight_id": "4d550448d9994c91d514d1c4d81f126f0c9dc2244ad727f446fc75963aee23ad",
+      "title": "Outside and stress",
+      "summary": "The finding compares outside with stress measured on the same calendar day. Higher values tended to go together in the paired logs.",
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 12,
+        "estimate": {
+          "name": "r",
+          "value": 0.67,
+          "unit": null
+        },
+        "factor": "outside",
+        "outcome": "stress",
+        "lag_days": 0,
+        "direction": "positive",
+        "paired_observations": 12,
+        "correlation": 0.67,
+        "average_difference": 0.83,
+        "pattern_frequency": 0.8,
+        "baseline_frequency": 0.67,
+        "shuffle_p_value": 0.0228,
+        "adjusted_q_value": 0.1292,
+        "consistency": "not enough to split",
+        "comparison_threshold": 90,
+        "comparison_group_sample_size": null,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+        "The engine had too few observations to check the pattern across two periods."
+      ],
+      "data_sufficiency": "sufficient",
+      "evidence_text": "Reported method: pearson correlation. Reported sample size: 12. Reported estimate: r = 0.67. This finding does not establish cause. The reported outcome pattern appeared in 80% of the comparison group and 67% across all paired observations. The engine rated this as an early hint. More paired logs could help clarify it. The report does not give a complete analysis window or a coverage denominator. Chance or other factors can still influence the result after adjustment for multiple comparisons. The engine had too few observations to check the pattern across two periods.",
+      "chart": {
+        "chart_id": "4d550448d9994c91d514d1c4d81f126f0c9dc2244ad727f446fc75963aee23ad:pattern-frequency",
+        "insight_id": "4d550448d9994c91d514d1c4d81f126f0c9dc2244ad727f446fc75963aee23ad",
+        "chart_type": "bar",
+        "title": "How often the pattern appeared",
+        "description": "Share of observations where stress was above its average across the paired logs. The comparison group is included in all paired observations.",
+        "x_axis": {
+          "label": "Observation group",
+          "unit": null
+        },
+        "y_axis": {
+          "label": "Share of observations",
+          "unit": "%"
+        },
+        "points": [
+          {
+            "key": "comparison_group",
+            "label": "Comparison group",
+            "value": 80.0,
+            "sample_size": null
+          },
+          {
+            "key": "all_paired_observations",
+            "label": "All paired observations",
+            "value": 67.0,
+            "sample_size": 12
+          }
+        ],
+        "sample_size": 12,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null,
+        "limitations": [
+          "This finding does not establish cause.",
+          "The report does not give a complete analysis window or a coverage denominator.",
+          "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+          "The engine had too few observations to check the pattern across two periods.",
+          "The engine does not provide a structured count for the comparison group."
+        ]
+      },
+      "chart_unavailable_reason": null,
+      "engine_metadata": {
+        "id": null,
+        "tone": null,
+        "outcome": null,
+        "chart": {
+          "input": "outside",
+          "outcome": "stress",
+          "timing": "same day",
+          "threshold": 90,
+          "scale_max": null,
+          "timeline": null,
+          "average": null,
+          "groups": null
+        }
+      },
+      "explanation_source": "template"
+    }
+  ],
+  "limitations": [],
+  "suggestions": [
+    {
+      "suggestion_id": "4d550448d9994c91d514d1c4d81f126f0c9dc2244ad727f446fc75963aee23ad:observe",
+      "insight_id": "4d550448d9994c91d514d1c4d81f126f0c9dc2244ad727f446fc75963aee23ad",
+      "status": "suggested",
+      "title": "Observe time outside and stress",
+      "description": "An optional seven-day observation using your usual daily logs.",
+      "action": "For seven days, keep your usual routine and record time outside and stress in your daily log. Use both entries from the same calendar day. Skip anything you would rather leave unlogged. You can stop at any time.",
+      "category": "movement",
+      "objective": "Explore whether time outside and stress show a similar pattern in new logs.",
+      "reason": "Your earlier paired logs showed an association between these measures.",
+      "hypothesis": "Check whether the two measures still tend to vary in the same direction.",
+      "duration_days": 7,
+      "tracked_metrics": [
+        {
+          "metric_id": "outside",
+          "log_field": "Weather: minutes spent outside",
+          "label": "time outside",
+          "unit": "minutes",
+          "category": "movement",
+          "simulated_wearable_available": false
+        },
+        {
+          "metric_id": "stress",
+          "log_field": "Self: stress (1-5)",
+          "label": "stress",
+          "unit": "rating (1–5)",
+          "category": "self",
+          "simulated_wearable_available": false
+        }
+      ],
+      "observation_frequency": "daily",
+      "completion_criteria": {
+        "period_end": "The observation period ends after seven days. Missed entries are allowed.",
+        "data_sufficiency": "Evaluation uses only correctly timed pairs with both values recorded.",
+        "outcome": "Evaluation may later describe whether the new observations were consistent with the earlier pattern."
+      },
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 12,
+        "estimate": {
+          "name": "r",
+          "value": 0.67,
+          "unit": null
+        },
+        "factor": "outside",
+        "outcome": "stress",
+        "lag_days": 0,
+        "direction": "positive",
+        "paired_observations": 12,
+        "correlation": 0.67,
+        "average_difference": 0.83,
+        "pattern_frequency": 0.8,
+        "baseline_frequency": 0.67,
+        "shuffle_p_value": 0.0228,
+        "adjusted_q_value": 0.1292,
+        "consistency": "not enough to split",
+        "comparison_threshold": 90,
+        "comparison_group_sample_size": null,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give a complete analysis window or a coverage denominator.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+        "The engine had too few observations to check the pattern across two periods.",
+        "A short observation can leave too few paired entries to evaluate the pattern."
+      ]
+    }
+  ],
+  "report_generated_at": "2026-11-28T15:56:36+00:00",
+  "component_failures": []
+}
