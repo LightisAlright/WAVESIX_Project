@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api.health import router as health_router
+from .api.insights import router as insights_router
 from .config import get_cors_origins
 
 app = FastAPI(title="WAVESIX Backend", version="0.1.0")
@@ -17,3 +18,4 @@ if origins:
     )
 
 app.include_router(health_router)
+app.include_router(insights_router)
