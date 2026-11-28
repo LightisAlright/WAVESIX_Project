@@ -5,7 +5,9 @@ from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from unittest.mock import AsyncMock
 
+import httpx2
 import pytest
+from pydantic import ValidationError
 
 from app import config
 from app.api.insights import InsightResponse
@@ -24,7 +26,7 @@ REPORT = Path(__file__).resolve().parents[2] / "wavesix_insights.json"
 
 @pytest.fixture
 def settings() -> AISettings:
-    return AISettings(enabled=True, api_key="test-placeholder")
+    return AISettings(enabled=True, provider="openai", api_key="test-placeholder")
 
 
 @pytest.fixture
@@ -225,7 +227,7 @@ def test_openai_uses_strict_schema_no_storage_and_no_sdk_retries(settings, mock_
     assert schema["schema"]["properties"]["summaries"]["properties"]["item_0"]["enum"] == [
         "first", "second",
     ]
-    assert request["model"] == settings.model
+    assert request["model"] == settings.model_name
     assert request["max_output_tokens"] == settings.max_output_tokens
     assert record.options["max_retries"] == 0
 
@@ -244,3 +246,101 @@ def test_openai_errors_fall_back_retrying_only_transient_statuses(
     ))
     assert result.source == "template" and result.insight is insight
     assert record.responses.await_count == expected_attempts
+
+
+def _mock_ollama(monkeypatch, handler):
+    original = httpx2.AsyncClient
+
+    def client(**kwargs):
+        assert kwargs["trust_env"] is False
+        assert kwargs["follow_redirects"] is False
+        return original(transport=httpx2.MockTransport(handler), **kwargs)
+
+    monkeypatch.setattr(httpx2, "AsyncClient", client)
+
+
+def test_default_ollama_selects_local_choices_without_credentials(insight, monkeypatch) -> None:
+    received = []
+
+    def reply(request):
+        assert str(request.url) == "http://127.0.0.1:11434/api/chat"
+        assert "authorization" not in request.headers
+        body = json.loads(request.content)
+        received.append(body)
+        return httpx2.Response(200, json={
+            "done": True,
+            "message": {"content": '{"item_0":"B","item_1":"A"}'},
+        })
+
+    _mock_ollama(monkeypatch, reply)
+    settings = AISettings(enabled=True)
+    results = asyncio.run(enhance_insight_explanations(
+        [insight, insight], settings=settings, synthetic_data=True,
+    ))
+
+    assert len(received) == 1
+    body = received[0]
+    assert body["model"] == "qwen2.5:0.5b" and not body["stream"]
+    assert body["options"]["num_predict"] == 64
+    assert body["format"]["properties"]["item_0"]["enum"] == ["A", "B"]
+    choices = json.loads(body["messages"][1]["content"])
+    assert [item.source for item in results] == ["ai", "ai"]
+    assert results[0].insight.summary == choices["item_0"]["B"]
+    assert results[1].insight.summary == choices["item_1"]["A"]
+    for result in results:
+        assert result.insight.model_dump(exclude={"summary"}) == insight.model_dump(exclude={"summary"})
+
+
+@pytest.mark.parametrize("content", [
+    "not JSON",
+    '{"item_0":"Medical advice"}',
+    '{"item_0":"A","extra":"B"}',
+    '{"item_0":1}',
+])
+def test_ollama_rejects_invalid_output(insight, monkeypatch, content) -> None:
+    _mock_ollama(monkeypatch, lambda request: httpx2.Response(
+        200, json={"done": True, "message": {"content": content}},
+    ))
+    result, = asyncio.run(enhance_insight_explanations(
+        [insight], settings=AISettings(enabled=True), synthetic_data=True,
+    ))
+    assert result.source == "template" and result.insight is insight
+
+
+@pytest.mark.parametrize(
+    ("status", "expected_attempts"), [(None, 2), (404, 1), (429, 2), (503, 2)],
+)
+def test_ollama_failures_are_bounded(insight, monkeypatch, status, expected_attempts) -> None:
+    attempts = []
+
+    def reply(request):
+        attempts.append(request)
+        if status is None:
+            raise httpx2.ConnectError("No local daemon", request=request)
+        return httpx2.Response(status, json={"error": "unavailable"})
+
+    _mock_ollama(monkeypatch, reply)
+    result, = asyncio.run(enhance_insight_explanations(
+        [insight], settings=AISettings(enabled=True, max_requests=2, max_retries=1),
+        synthetic_data=True,
+    ))
+    assert result.source == "template" and result.insight is insight
+    assert len(attempts) == expected_attempts
+
+
+@pytest.mark.parametrize("url", [
+    "https://example.com", "http://127.0.0.1:11434/api", "http://user@localhost",
+    "http://localhost?redirect=example.com",
+])
+def test_ollama_requires_a_loopback_origin(url) -> None:
+    with pytest.raises(ValidationError, match="loopback"):
+        AISettings(ollama_url=url)
+
+
+def test_provider_defaults_and_loopback_normalisation() -> None:
+    assert AISettings(provider="openai").model_name == "gpt-4.1-mini"
+    assert AISettings(provider="openai").attempt_timeout == 3
+    assert AISettings().attempt_timeout == 5
+    assert AISettings(timeout_seconds=2).attempt_timeout == 2
+    assert AISettings(ollama_url="http://[::1]:11434/").ollama_url == "http://[::1]:11434"
+    assert AISettings(model="local-custom").model_name == "local-custom"
