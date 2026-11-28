@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict
 
-from ..db.log_writes import save_log
+from ..db.log_writes import save_log, sync_watch, watch_status
 
 from ..db.user_reads import get_profile, log_rows, profile
 
@@ -75,3 +75,20 @@ def home(user_id: str, db=Depends(database)):
         "SELECT COUNT(*), MAX(date) FROM daily_logs WHERE user_id=?", (user_id,)
     ).fetchone()
     return {"user": person, "logged_days": count, "last_log_date": latest}
+
+
+@router.post("/{user_id}/wearables/apple-watch/{day}/sync")
+def sync_apple_watch(user_id: str, day: date, db=Depends(writable_database)):
+    try:
+        return sync_watch(db, user_id, day.isoformat())
+    except KeyError as exc:
+        raise HTTPException(404, "Unknown user") from exc
+
+
+@router.get("/{user_id}/wearables/apple-watch/{day}")
+def apple_watch_status(user_id: str, day: date, db=Depends(database)):
+    user(user_id, db)
+    result = watch_status(db, user_id, day.isoformat())
+    if result is None:
+        raise HTTPException(404, "No log for this date")
+    return result

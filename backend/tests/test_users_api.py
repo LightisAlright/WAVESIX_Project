@@ -44,3 +44,11 @@ def test_user_reads(tmp_path, monkeypatch):
     assert response.json()[20] == 5
     assert client.get("/users/U02/logs").json() == [response.json()]
     assert client.get("/users/U02/home").json()["last_log_date"] == "2026-08-04"
+
+    watch = "/users/U02/wearables/apple-watch/2026-08-05"
+    assert client.get(watch).status_code == 404
+    synced = client.post(f"{watch}/sync")
+    assert synced.status_code == 200
+    assert client.get(watch).json() == synced.json()
+    assert client.post(f"{watch}/sync").json() == synced.json()
+    assert client.get("/users/U02/logs?start=2026-08-05").json() == [synced.json()["log"]]
