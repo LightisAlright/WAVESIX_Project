@@ -51,6 +51,8 @@ Current demo payload for `U06`:
 }
 ```
 
+B4's structured evidence, confidence and limitations are available internally. Its card projection uses the same `title`, `summary` and `evidence` fields. The demo route still serves the payload above. See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md#b4-confidence-and-evidence) for the internal shape.
+
 Pass the user ID used for the request as the hook's first argument. Apply a response only while the requested profile is still selected, or re-request when it is selected again. If multiple requests for one profile overlap, discard superseded responses. Handle 204 before parsing JSON. A failed or empty response can fall back to the built-in view on a fresh page. The hook has no clear operation, so a card already installed for that user remains until full page reload or replacement. Agree on a clear operation with the frontend developer if in-session invalidation is needed for the demo.
 
 ### Next integration changes
