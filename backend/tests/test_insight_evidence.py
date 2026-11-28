@@ -39,7 +39,8 @@ def _profile(
         consistency=consistency,
     )
     pattern = SimpleNamespace(
-        trust=trust, trust_text=trust_text, stats=stats, chart=SimpleNamespace(threshold=30),
+        trust=trust, trust_text=trust_text, stats=stats,
+        chart=SimpleNamespace(threshold=30, comparison_group_sample_size=None),
         to_finding=lambda: finding,
     )
     result = AnalyticsResult(user_id="U06", source="engine", findings=[finding])
@@ -63,6 +64,7 @@ def test_strong_result_preserves_evidence_and_frontend_shape() -> None:
         "average_difference": 1.25, "pattern_frequency": 0.75, "baseline_frequency": 0.42,
         "shuffle_p_value": 0.006, "adjusted_q_value": 0.03,
         "consistency": "holds in both halves", "comparison_threshold": 30,
+        "comparison_group_sample_size": None,
         "analysis_start": None, "analysis_end": None, "missing_observations": None,
         "data_coverage": None,
     }

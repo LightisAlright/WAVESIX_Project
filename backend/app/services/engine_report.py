@@ -1,9 +1,10 @@
-"""Adapt the v1 batch engine's JSON report to the B1 analytics contract."""
+"""Adapt batch-engine reports to the B1 analytics contract."""
 
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
 from .analytics import (
     AnalyticalFinding,
@@ -14,6 +15,12 @@ from .analytics import (
 
 NonBlank = Annotated[str, StringConstraints(pattern=r"\S")]
 Probability = Annotated[float, Field(ge=0, le=1)]
+
+
+def _iso_date(value: str) -> str:
+    if date.fromisoformat(value).isoformat() != value:
+        raise ValueError("Timeline date must use YYYY-MM-DD")
+    return value
 
 
 class _ReportModel(BaseModel):
@@ -36,11 +43,47 @@ class EnginePatternStats(_ReportModel):
     consistency: NonBlank
 
 
+class EngineTimelinePoint(_ReportModel):
+    date: Annotated[str, AfterValidator(_iso_date)]
+    high: bool
+    value: float = Field(ge=0)
+
+
+class EngineChartGroup(_ReportModel):
+    label: NonBlank
+    average: float = Field(ge=0)
+    days: int = Field(ge=1)
+
+
 class EnginePatternChart(_ReportModel):
     input: NonBlank
     outcome: NonBlank
     timing: Literal["same day", "day before"]
     threshold: int | None
+    scale_max: int | None = Field(default=None, gt=0)
+    timeline: list[EngineTimelinePoint] | None = None
+    average: float | None = Field(default=None, ge=0)
+    groups: list[EngineChartGroup] | None = Field(default=None, min_length=2, max_length=2)
+
+    @property
+    def comparison_group_sample_size(self) -> int | None:
+        return self.groups[0].days if self.groups else None
+
+    @model_validator(mode="after")
+    def validate_chart_values(self) -> Self:
+        if self.timeline:
+            dates = [point.date for point in self.timeline]
+            if dates != sorted(set(dates)):
+                raise ValueError("Timeline dates must be unique and chronological")
+
+        if self.scale_max is not None:
+            values = [point.value for point in self.timeline or []]
+            values.extend(group.average for group in self.groups or [])
+            if self.average is not None:
+                values.append(self.average)
+            if any(value > self.scale_max for value in values):
+                raise ValueError("Chart values must fit the reported outcome scale")
+        return self
 
 
 class EnginePattern(_ReportModel):
@@ -52,6 +95,19 @@ class EnginePattern(_ReportModel):
     trust_text: NonBlank
     chart: EnginePatternChart
     stats: EnginePatternStats
+    id: NonBlank | None = None
+    tone: Literal["neutral", "encouraging", "worth_noticing"] | None = None
+    outcome: NonBlank | None = None
+
+    @model_validator(mode="after")
+    def validate_reported_chart(self) -> Self:
+        if self.outcome is not None and self.outcome != self.chart.outcome:
+            raise ValueError("Pattern outcome does not match the chart outcome")
+        if self.chart.groups and sum(group.days for group in self.chart.groups) != self.stats.days:
+            raise ValueError("Chart group counts must add up to the reported paired days")
+        if self.chart.timeline is not None and len(self.chart.timeline) > self.stats.days:
+            raise ValueError("Chart timeline exceeds the reported paired days")
+        return self
 
     def to_finding(self) -> AnalyticalFinding:
         return AnalyticalFinding(

@@ -55,7 +55,7 @@ B4's structured evidence, confidence and limitations are available internally. I
 
 ### B5 internal chart handoff
 
-The internal insight object adds `chart` and `chart_unavailable_reason`. The documented mock shows a [frequency bar chart](tests/fixtures/chart_pattern_frequency.json). Render each `points` entry using its `label` and `value` on a 0–100 percentage scale. A point's `sample_size` may be `null`. The comparison group is part of the all-pairs baseline. The parent insight supplies supporting evidence and confidence. When `chart` is `null`, the text card remains available.
+The internal insight object adds `chart` and `chart_unavailable_reason`. The documented mock shows a [frequency bar chart](tests/fixtures/chart_pattern_frequency.json). Render each `points` entry using its `label` and `value` on a 0–100 percentage scale. V2 reports the sample size for each point. The comparison group's `sample_size` may be `null` in an older report. The comparison group is part of the all-pairs baseline. The parent insight supplies supporting evidence and confidence. When `chart` is `null`, the text card remains available.
 
 The current GET and refresh responses retain their three text fields. Person A and the frontend developer should agree where to expose the richer payload and how Discover or a detail view will render its percentage bars, sample counts and chart-unavailable state. See [the B5 service interface](ANALYTICS_CONTRACT.md#b5-chart-ready-insight-data).
 

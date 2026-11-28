@@ -76,6 +76,7 @@ def _frequency_chart(
     insight: ProcessedInsight, data_sufficiency: Literal["sufficient", "insufficient_evidence"]
 ) -> tuple[PatternFrequencyChart | None, ChartUnavailableReason | None]:
     evidence = insight.evidence
+    comparison_size = evidence.comparison_group_sample_size
     if data_sufficiency == "insufficient_evidence":
         return None, "insufficient_evidence"
     if evidence.method != "pearson_correlation":
@@ -88,6 +89,7 @@ def _frequency_chart(
         return None, "insufficient_evidence"
     if (
         evidence.sample_size != evidence.paired_observations
+        or (comparison_size is not None and comparison_size >= evidence.paired_observations)
         or evidence.pattern_frequency < evidence.baseline_frequency
         or evidence.correlation == 0
         or (evidence.correlation > 0) != (evidence.direction == "positive")
@@ -103,7 +105,7 @@ def _frequency_chart(
             key="comparison_group",
             label="Comparison group",
             value=float(Decimal(str(evidence.pattern_frequency)) * 100),
-            sample_size=None,
+            sample_size=comparison_size,
         ),
         FrequencyBar(
             key="all_paired_observations",
@@ -112,6 +114,9 @@ def _frequency_chart(
             sample_size=evidence.paired_observations,
         ),
     )
+    limitations = list(insight.limitations)
+    if comparison_size is None:
+        limitations.append("The engine does not provide a structured count for the comparison group.")
     return PatternFrequencyChart(
         chart_id=f"{insight.insight_id}:pattern-frequency",
         insight_id=insight.insight_id,
@@ -128,8 +133,5 @@ def _frequency_chart(
         analysis_end=evidence.analysis_end,
         missing_observations=evidence.missing_observations,
         data_coverage=evidence.data_coverage,
-        limitations=[
-            *insight.limitations,
-            "The engine does not provide a structured count for the comparison group.",
-        ],
+        limitations=limitations,
     ), None
