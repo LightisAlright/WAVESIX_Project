@@ -36,3 +36,11 @@ def test_user_reads(tmp_path, monkeypatch):
     assert client.get("/users/U01/logs?start=2026-08-05&end=2026-08-01").status_code == 422
     assert client.get("/users/U01/logs?start=x").status_code == 422
     assert client.get("/users/unknown/logs").status_code == 404
+
+    day = "/users/U02/logs/2026-08-04"
+    assert client.patch(day, json={"measurements": {"Self: mood (1-5)": True}}).status_code == 422
+    response = client.patch(day, json={"measurements": {"Self: mood (1-5)": 5}})
+    assert response.status_code == 200
+    assert response.json()[20] == 5
+    assert client.get("/users/U02/logs").json() == [response.json()]
+    assert client.get("/users/U02/home").json()["last_log_date"] == "2026-08-04"
