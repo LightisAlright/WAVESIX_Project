@@ -39,7 +39,9 @@ def test_engine_report_generates_frequency_bars_without_changing_the_insights(
         assert charted.data_sufficiency == processed.data_sufficiency
         assert charted.limitations == processed.limitations
         assert ChartedInsights.model_validate_json(charted.model_dump_json()) == charted
-        for original, enriched in zip(processed.insights, charted.insights, strict=True):
+        for original, enriched, pattern in zip(
+            processed.insights, charted.insights, profile.patterns, strict=True
+        ):
             assert enriched.model_dump(exclude={"chart", "chart_unavailable_reason"}) == original.model_dump()
             assert InsightResponse.model_validate(enriched.to_card()).model_dump() == original.to_card()
             chart = enriched.chart
@@ -53,7 +55,9 @@ def test_engine_report_generates_frequency_bars_without_changing_the_insights(
             assert chart.x_axis.unit is None
             assert chart.sample_size == original.evidence.paired_observations
             group, baseline = chart.points
-            assert group.key == "comparison_group" and group.sample_size is None
+            assert group.key == "comparison_group"
+            assert pattern.chart.groups is not None
+            assert group.sample_size == original.evidence.comparison_group_sample_size == pattern.chart.groups[0].days
             assert group.value == pytest.approx(original.evidence.pattern_frequency * 100)
             assert baseline.key == "all_paired_observations"
             assert baseline.sample_size == chart.sample_size
@@ -61,6 +65,7 @@ def test_engine_report_generates_frequency_bars_without_changing_the_insights(
             assert chart.analysis_start is None and chart.analysis_end is None
             assert chart.missing_observations is None and chart.data_coverage is None
             assert all(item in chart.limitations for item in original.limitations)
+            assert all("structured count" not in item for item in chart.limitations)
 
 
 def test_empty_profile_preserves_insufficient_evidence(report: EngineReport) -> None:
@@ -82,6 +87,7 @@ def test_empty_profile_preserves_insufficient_evidence(report: EngineReport) -> 
         ({"sample_size": None}, "insufficient_evidence"),
         ({"estimate": None}, "insufficient_evidence"),
         ({"sample_size": 1}, "inconsistent_evidence"),
+        ({"comparison_group_sample_size": 999}, "inconsistent_evidence"),
         ({"pattern_frequency": 0.0, "baseline_frequency": 0.5}, "inconsistent_evidence"),
         ({"pattern_frequency": 0.5, "baseline_frequency": 0.5}, "no_reported_difference"),
     ],
@@ -108,6 +114,17 @@ def test_true_zero_is_preserved(processed: ProcessedInsights) -> None:
     assert chart is not None
     assert chart.points[1].value == 0.0
     assert chart.points[1].sample_size == chart.sample_size
+
+
+def test_legacy_evidence_can_still_build_a_chart_without_group_size(processed: ProcessedInsights) -> None:
+    payload = processed.model_dump()
+    payload["insights"][0]["evidence"].pop("comparison_group_sample_size")
+
+    chart = attach_insight_charts(ProcessedInsights.model_validate(payload)).insights[0].chart
+
+    assert chart is not None
+    assert chart.points[0].sample_size is None
+    assert any("structured count" in item for item in chart.limitations)
 
 
 def test_reported_window_and_coverage_are_carried_through(processed: ProcessedInsights) -> None:
@@ -141,6 +158,6 @@ def test_shared_mock_is_frontend_ready() -> None:
     chart = PatternFrequencyChart.model_validate_json(MOCK.read_bytes())
 
     assert chart.points[0].value == 75
-    assert chart.points[0].sample_size is None
+    assert chart.points[0].sample_size == 8
     assert chart.points[1].value == 42
     assert chart.points[1].sample_size == chart.sample_size == 24

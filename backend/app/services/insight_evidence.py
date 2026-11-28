@@ -26,6 +26,9 @@ class _ReportedStats(Protocol):
 class _ReportedChart(Protocol):
     threshold: int | None
 
+    @property
+    def comparison_group_sample_size(self) -> int | None: ...
+
 
 class _ReportedPattern(Protocol):
     trust_text: str
@@ -65,6 +68,7 @@ class InsightEvidence(StatisticalEvidence):
     adjusted_q_value: float = Field(ge=0, le=1)
     consistency: str
     comparison_threshold: int | None
+    comparison_group_sample_size: int | None = Field(default=None, ge=1)
     analysis_start: date | None = None
     analysis_end: date | None = None
     missing_observations: int | None = Field(default=None, ge=0)
@@ -190,13 +194,14 @@ def _process_finding(
             adjusted_q_value=stats.q_value,
             consistency=stats.consistency,
             comparison_threshold=pattern.chart.threshold,
+            comparison_group_sample_size=pattern.chart.comparison_group_sample_size,
         )
     except ValidationError:
         return None
 
     caveats = [
         *finding.limitations,
-        "The report does not give the dates or coverage of the paired observations.",
+        "The report does not give a complete analysis window or a coverage denominator.",
         "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
     ]
     if stats.consistency == "not enough to split":
