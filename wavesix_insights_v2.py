@@ -130,7 +130,9 @@ def daily_weather(X):
 def find_weather_events(X):
     """Find the hottest and coldest calendar week from the data itself."""
     w = daily_weather(X)
-    weekly = w.temp.resample("W-SUN").mean()
+    weekly = w.temp.resample("W-SUN").mean().dropna()
+    if weekly.empty:
+        return []
     events = []
     for kind, wk in (("heat wave", weekly.idxmax()), ("cold snap", weekly.idxmin())):
         start = wk - pd.Timedelta(days=6)

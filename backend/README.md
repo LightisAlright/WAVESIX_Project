@@ -44,7 +44,7 @@ python -m uvicorn app.main:app --reload
 
 In another terminal, check `curl http://127.0.0.1:8000/health`. It returns HTTP 200 and `{"status":"ok"}`. On the same server, `/docs` opens Swagger UI, `/redoc` opens ReDoc and `/openapi.json` serves the schema.
 
-Try `curl -i http://127.0.0.1:8000/users/U06/insight` for the synthetic demo card. Known profiles without a card return 204. Unknown profiles return 404. The API contract includes a browser test using the frontend's insight hook.
+After importing the workbook, try `curl -i http://127.0.0.1:8000/users/U07/insight` for a card generated from saved logs. Known profiles without a card return 204. Unknown profiles return 404. The API contract includes a browser test using the frontend's insight hook.
 
 Run `python -m pytest` from `backend/` with the virtual environment active.
 
@@ -63,6 +63,6 @@ The cloud workspace is separate from your laptop's local network. Use your lapto
 - `app/api/health.py` defines the health route and Pydantic response model. The health response is independent of the dataset and external services.
 - `app/db/` reserves space for SQLite and SQLAlchemy. `app/services/analytics.py` defines the internal analytics handoff.
 - `tests/test_health.py` verifies the health response using FastAPI's test client.
-- `app/api/insights.py` serves the fictional card and `tests/test_insights.py` checks its three response cases.
+- `app/api/insights.py` serves the first qualifying card from the current SQLite logs and `tests/test_insights.py` checks its three response cases.
 
 The supplied workbook describes its records as synthetic. It contains `README`, `Users` (20 fictional users), `Daily_Logs` (722 data rows) and the derived `Weekly_Activity` summary. The workbook field guide defines scales and distinguishes blank fields from days with no log. Stage 1 serves no workbook data. No repository checkout or separate challenge brief was supplied in the original workspace.

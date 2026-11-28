@@ -1,13 +1,13 @@
 # WAVESIX API contract
 
-Based on the standalone `wavesix-v5.html` prototype. The backend serves the health check and a synthetic insight card. The prototype exposes a JavaScript hook for displaying the card.
+Based on the standalone `wavesix-v5.html` prototype. The backend serves the health check and a card generated from stored logs. The prototype exposes a JavaScript hook for displaying the card.
 
 ## Compatibility map
 
 | Frontend functionality | Current data and behaviour | Backend coverage and first demo scope |
 | --- | --- | --- |
 | App availability | The HTML has no HTTP client or API base URL. | `GET /health` is live. Use it to verify browser connectivity before wiring a card. |
-| Home discovery and Discover's team insight card | `window.Wavesix.setInsight(userId, data)` accepts a known embedded profile ID and string `title`, `summary` and `evidence`. The hook keeps one card per user in memory. Home displays title and summary, and Discover displays all three fields. | `GET /users/{user_id}/insight` returns the hook payload directly for `U06`. The frontend developer owns the HTTP bridge. |
+| Home discovery and Discover's team insight card | `window.Wavesix.setInsight(userId, data)` accepts a known embedded profile ID and string `title`, `summary` and `evidence`. The hook keeps one card per user in memory. Home displays title and summary, and Discover displays all three fields. | `GET /users/{user_id}/insight` returns the first qualifying insight for the selected profile. The frontend developer owns the HTTP bridge. |
 | Discover filters, comparisons and charts | Browser logic reads embedded historical rows. Mood, Energy and Stress use indexes 20, 21 and 22 and render on a 1–5 scale. Lag is 0–3 calendar days. Each comparison shows two means and sample counts. | Keep the browser comparisons in the demo. The external card is independent of those controls. A typed, filterable comparison API can be scoped after the demo if needed. |
 | Profile selection and goals | 20 embedded `{id, goal}` objects. The selected profile and goal preference are stored locally. | Reuse the embedded IDs. A profile listing or preference endpoint is deferred. |
 | Calendar and historical log jump | 722 embedded 29-position rows, with IDs at indexes 0–1 and local calendar date at index 2. The calendar shows historical rows alongside local entries. | Keep the embedded history for the demo. A history reader would require an agreed named-object schema or a frontend adapter. |
@@ -20,7 +20,7 @@ Later log integration needs an explicit mapping for missing values versus zero, 
 
 ## HTTP interface
 
-For API integration, see the [B8 service contract](ANALYTICS_CONTRACT.md#b8-unified-intelligence-service). In Discover, project a selected insight through `insight.to_card()` for the existing three text fields. Person A can map `suggestions` to the proposed suggestions endpoint. Coordinate any rich evidence, chart or provenance fields with the frontend developer before exposing them. A known profile with an empty insight list can use the existing 204 response, an unknown profile can use 404, and an unavailable or invalid snapshot can use 503. Keep unexpected internal errors separate. The live routes retain their existing behavior in B8.
+For API integration, see the [B8 service contract](ANALYTICS_CONTRACT.md#b8-unified-intelligence-service). In Discover, project a selected insight through `insight.to_card()` for the existing three text fields. Person A can map `suggestions` to the proposed suggestions endpoint. Coordinate any rich evidence, chart or provenance fields with the frontend developer before exposing them. A known profile with an empty insight list can use the existing 204 response, an unknown profile can use 404, and an unavailable or invalid snapshot can use 503. Keep unexpected internal errors separate. The live routes use the B8 card projection.
 
 ### Live `GET /health`
 
@@ -34,26 +34,20 @@ The endpoint confirms that the FastAPI process can serve requests. Interactive d
 
 ### `GET /users/{user_id}/insight`
 
-Use an exact profile ID from the prototype (`U01` through `U20`). The demo supplies a single synthetic card for `U06`, independent of outcome and lag controls. Cards should name their outcome and time relationship when relevant.
+Use an exact profile ID from the imported database. The backend runs the V2
+engine on a consistent snapshot of current SQLite logs and sends the first
+published insight through the B8 card projection.
 
 | Status | Body and client behaviour |
 | --- | --- |
-| 200 | One JSON object with required, non-empty string fields `title`, `summary` and `evidence`. Pass it directly to `setInsight(userId, data)`. |
-| 204 | Empty body. The profile is known and has no card. Keep the built-in view. |
-| 404 | JSON with a string `detail`. The profile ID is unknown. Keep the built-in view. |
-| 503 (reserved) | When an external result source is added, this status can indicate that the source is unavailable. Keep the built-in view and allow retry. |
+| 200 | One JSON object with non-empty string fields `title`, `summary` and `evidence`. Pass it to `setInsight(userId, data)`. |
+| 204 | Empty body. The known profile has no qualifying insight. |
+| 404 | JSON with a string `detail`. The profile ID is unknown. |
+| 503 | The database or analytics report is unavailable. Keep the built-in view and allow retry. |
 
-Current demo payload for `U06`:
-
-```json
-{
-  "title": "Demo insight: time outdoors and same-day mood",
-  "summary": "Example comparison of mood on days with more or less time outdoors.",
-  "evidence": "Synthetic example for integration testing. No analysis was run."
-}
-```
-
-B4's structured evidence, confidence and limitations are available internally. Its card projection uses the same `title`, `summary` and `evidence` fields. The demo route still serves the payload above. See [ANALYTICS_CONTRACT.md](ANALYTICS_CONTRACT.md#b4-confidence-and-evidence) for the internal shape.
+The engine processes the imported cohort locally to retain its regional weather
+and comparison inputs. Free-text notes and wearable provenance stay in the
+database. Requests use deterministic explanations for live logs.
 
 ### B5 internal chart handoff
 
@@ -65,21 +59,10 @@ Pass the user ID used for the request as the hook's first argument. Apply a resp
 
 ### `POST /users/{user_id}/insight/refresh`
 
-Send the selected profile ID in the URL. The refresh request needs no body.
-It returns the same card shape and 200, 204, or 404 responses as GET. During
-A4 the source is the deterministic synthetic fixture, so repeated requests
-return the same result. Both routes work without an imported database.
-
-Pass a successful response to the V8 `setInsight(userId, data)` hook for the
-requested profile. Handle 204 before parsing JSON. If requests overlap,
-discard superseded responses.
-
-### Next integration changes
-
-1. With frontend approval, wire the existing hook on initial load and profile changes.
-2. Agree with the data scientist on finding selection, evidence and the no-result signal. Adapt the structured output to the existing card response.
-
-The demo route reads its fixture directly. `app/db/` and `app/services/` remain reserved for later data and analytics integration.
+Send the selected profile ID in the URL with an empty body. Refresh returns the
+same shape and statuses as GET. Both routes reuse the previous report if its
+analysis inputs match. A committed change to those inputs triggers a new
+report on the next request. The first analysis can take longer than a cached request.
 
 ## Connect the browser prototype
 
@@ -126,7 +109,7 @@ Select `U06` and run this in the same browser console to display the live card:
 | --- | --- | --- |
 | Now | Load the exact HTML over HTTP and fetch `/health` from the browser console. Repeat from the same page served at a port outside the allowlist. | Allowed browser origin reads the JSON. Unlisted origin cannot read the response. |
 | Now | Run the live card probe for `U06`. Open Home and Discover and switch profiles. | Home shows title and summary. Discover also shows evidence. Another profile does not display that card. Switching back restores it for that session. |
-| Now | Request `U06`, `U01` and `U99`. | `U06` returns 200 and displays the demo card. `U01` returns 204 with no JSON body and uses the built-in view. `U99` returns 404. |
+| Now | Request `U06`, `U01` and `U99`. | Profiles with enough evidence return a card. Profiles without enough evidence return 204 with no JSON body. Unknown profiles return 404. |
 | After the frontend bridge | Delay a response while switching profiles, then stop the API and repeat with a fresh page. | A late response never paints another profile. The existing UI works while the API is unavailable and after a retry. |
 | Before demo | Repeat on the intended browser/device. Save a local mood or check-in, open Calendar, and change Discover's outcome and lag. | Local logging and comparisons still work. The external card retains its own outcome and lag wording. Browser traffic includes the expected health or insight requests and no log writes. |
 
