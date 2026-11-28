@@ -110,3 +110,19 @@ Select `U06` and run this in the same browser console to display the live card:
 | Before demo | Repeat on the intended browser/device. Save a local mood or check-in, open Calendar, and change Discover's outcome and lag. | Local logging and comparisons still work. The external card retains its own outcome and lag wording. Browser traffic includes the expected health or insight requests and no log writes. |
 
 Use fictional profiles and fixtures for every integration check.
+
+## A2 user and timeline reads (V6)
+
+Import the workbook using the A1 instructions. Start the backend with
+`WAVESIX_DB_PATH` set to the imported SQLite file, or import to
+`wavesix.sqlite3` in the server working directory.
+
+- GET /users returns the V6 USERS list of {id, goal} objects in user ID order.
+- GET /users/{id} returns one object of that shape.
+- GET /users/{id}/logs returns the V6 LOGS row arrays in calendar order.
+  Optional ISO date query parameters start and end are inclusive. Invalid or
+  reversed bounds return 422. No matching days returns an empty list.
+- GET /users/{id}/home returns user, logged_days and last_log_date
+  (null for a known user with no history). Insight cards retain their own route.
+
+Unknown profiles return 404. An unavailable database returns 503.

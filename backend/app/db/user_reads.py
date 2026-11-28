@@ -1,0 +1,58 @@
+"""Read A1 records in the positional format used by the V6 calendar."""
+import json
+
+MEASUREMENTS = (
+    'Categories logged (of 6)',
+    'Sleep: duration',
+    'Sleep: quality',
+    'Nutrition: caffeine drinks',
+    'Nutrition: alcohol units',
+    'Nutrition: water glasses',
+    'Nutrition: gluten or dairy eaten',
+    'Nutrition: meat eaten',
+    'Movement: steps',
+    'Movement: minutes walked',
+    'Movement: exercise type',
+    'Movement: exercise minutes',
+    'Movement: exercised with',
+    'Relaxation: minutes',
+    'Relaxation: activity',
+    'Relationships: people seen face to face',
+    'Relationships: how nourishing (1-5)',
+    'Self: mood (1-5)',
+    'Self: energy (1-5)',
+    'Self: stress (1-5)',
+    'Self: pain (0-10)',
+    'Self: bloating (0-10)',
+    'Self: note',
+    'Weather: temperature (°C)',
+    'Weather: conditions',
+    'Weather: minutes spent outside',
+)
+
+
+def profile(uid, payload):
+    return {"id": uid, "goal": json.loads(payload).get("Main goal")}
+
+
+def get_profile(db, uid):
+    row = db.execute("SELECT profile FROM users WHERE user_id=?", (uid,)).fetchone()
+    if row is None:
+        return None
+    return profile(uid, row[0])
+
+
+def log_rows(db, uid, start, end):
+    sql = "SELECT log_id, date, measurements FROM daily_logs WHERE user_id=?"
+    params = [uid]
+    if start:
+        sql += " AND date>=?"
+        params.append(start.isoformat())
+    if end:
+        sql += " AND date<=?"
+        params.append(end.isoformat())
+    rows = []
+    for log_id, day, payload in db.execute(sql + " ORDER BY date", params):
+        values = json.loads(payload)
+        rows.append([log_id, uid, day, *(values.get(key) for key in MEASUREMENTS)])
+    return rows

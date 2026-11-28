@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .api.health import router as health_router
+from .api.users import router as users_router
 from .api.insights import router as insights_router
 from .config import get_cors_origins
 
@@ -19,3 +20,4 @@ if origins:
 
 app.include_router(health_router)
 app.include_router(insights_router)
+app.include_router(users_router)
