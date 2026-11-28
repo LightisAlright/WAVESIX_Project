@@ -126,3 +126,19 @@ Import the workbook using the A1 instructions. Start the backend with
   (null for a known user with no history). Insight cards retain their own route.
 
 Unknown profiles return 404. An unavailable database returns 503.
+
+## A3 save or edit a daily log
+
+`PATCH /users/{id}/logs/{day}` accepts a local ISO calendar date and a non-empty
+`measurements` object keyed by the workbook's Daily_Logs column labels. For example:
+
+```json
+{"measurements":{"Self: mood (1-5)":4,"Movement: steps":0}}
+```
+
+Omitted fields retain their values. An explicit null clears a field. The API
+computes the number of wellbeing categories with saved values. A successful
+request returns HTTP 200 with the saved V6 row, including its stable log ID.
+New dates appear in A2 history and Home summaries. Unknown users return 404,
+invalid dates or measurements return 422, and an unavailable database returns
+503. Use the same writable database file for A1, A2 and A3.

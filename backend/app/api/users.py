@@ -1,4 +1,4 @@
-"""Read-only user, timeline and Home endpoints."""
+"""User, timeline and Home endpoints."""
 import os
 import sqlite3
 from contextlib import closing
@@ -6,19 +6,45 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, ConfigDict
+
+from ..db.log_writes import save_log
 
 from ..db.user_reads import get_profile, log_rows, profile
 
 router = APIRouter(prefix="/users", tags=["users"])
 
 
-def database():
+def open_database(mode):
     path = Path(os.environ.get("WAVESIX_DB_PATH", "wavesix.sqlite3")).resolve()
     try:
-        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, check_same_thread=False)) as db:
+        with closing(sqlite3.connect(path.as_uri() + f"?mode={mode}", uri=True, check_same_thread=False)) as db:
             yield db
     except sqlite3.OperationalError as exc:
         raise HTTPException(503, "Wellbeing database unavailable") from exc
+
+
+def database():
+    yield from open_database("ro")
+
+
+def writable_database():
+    yield from open_database("rw")
+
+
+class DailyLogEdit(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    measurements: dict[str, str | int | float | None]
+
+
+@router.patch("/{user_id}/logs/{day}")
+def edit_log(user_id: str, day: date, edit: DailyLogEdit, db=Depends(writable_database)):
+    try:
+        return save_log(db, user_id, day.isoformat(), edit.measurements)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(404, "Unknown user") from exc
 
 
 @router.get("")

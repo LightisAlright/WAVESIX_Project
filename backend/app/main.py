@@ -15,7 +15,8 @@ if origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "PATCH"],
+        allow_headers=["Content-Type"],
     )
 
 app.include_router(health_router)
