@@ -5,3 +5,5 @@ pydantic>=2.10,<3
 python-dotenv>=1.0,<2
 pytest>=8.3,<10
 httpx2>=2,<3
+numpy>=1.26,<3
+pandas>=2.2,<4

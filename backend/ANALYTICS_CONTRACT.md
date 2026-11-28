@@ -1,6 +1,6 @@
 # B1 analytics handoff
 
-`app/services/analytics.py` defines the internal Python interface and the JSON shape used by the B1 fixtures. This is the proposed starting point for integrating the data scientist's engine. The established [frontend API contract](API_CONTRACT.md) still sends the three-string card with `title`, `summary` and `evidence`. The backend route continues to serve its own demo fixture.
+`app/services/analytics.py` defines the internal Python interface and the JSON shape used by the B1 fixtures. This is the proposed starting point for integrating the data scientist's engine. The established [frontend API contract](API_CONTRACT.md) still sends the three-string card with `title`, `summary` and `evidence`. The Discover routes serve a B8 card generated from current SQLite logs.
 
 See [EXPERIMENT_SUGGESTIONS.md](EXPERIMENT_SUGGESTIONS.md) for the B6 service and examples.
 
@@ -98,7 +98,7 @@ B1 covers a synchronous provider boundary and the core evidence needed by the fi
 
 The wording uses the finding's factor, outcome and calendar lag. It labels mock findings as synthetic and displays the provider's method, observation count and estimate when supplied. Missing counts and estimates are described as unavailable. The template adds a general caution about cause. Provider limitations remain in the input result for B4, which will decide how to present them and handle confidence. The service performs no statistical calculations and uses no external AI.
 
-`tests/test_insight_templates.py` exercises the B1 fixtures, the current frontend card shape, profile mismatch, provider order, lag phrasing and missing evidence. B3 precedes B2 so the team can review wording with synthetic findings while the real engine is being developed. The existing demo endpoint continues to serve its fixture.
+`tests/test_insight_templates.py` exercises the B1 fixtures, the current frontend card shape, profile mismatch, provider order, lag phrasing and missing evidence. B3 precedes B2 so the team can review wording with synthetic findings while the real engine is being developed. The Discover routes use the B8 projection.
 
 ## B4 confidence and evidence
 
@@ -146,3 +146,17 @@ The chart is `null` when the finding is unsupported, insufficient or inconsisten
 B2 retains v2 group means and the outcome timeline for consumers that need them. The timeline gives outcome values and group membership for the excerpt. It omits numeric factor values, so it cannot supply a scatter plot. B5 keeps the existing primary frequency bars and uses the exact group counts when available.
 
 See [the synthetic frequency bar fixture](tests/fixtures/chart_pattern_frequency.json) for the chart object. `tests/test_chart_data.py` checks the committed engine report, nulls, exact sample sizes, zero values, evidence validation and unchanged B4 output.
+
+## A7 SQLite input
+
+`app.db.analytics_input.load_analytics_request(db, user_id)` reads current
+SQLite logs for one profile and returns a validated B1 `AnalyticsRequest`.
+It keeps workbook measurement labels, explicit nulls, zeros and calendar
+dates. The request omits derived category counts, free-text notes and
+wearable metadata. Metric normalization belongs at the engine boundary.
+A known profile with no logs yields an empty request. An unknown profile
+raises `KeyError`.
+
+A7 exports the current SQLite analysis fields to a temporary workbook for the
+existing V2 engine. The last validated report is reused while the input rows
+match. Logs saved by the user or wearable sync appear in the next analysis.
