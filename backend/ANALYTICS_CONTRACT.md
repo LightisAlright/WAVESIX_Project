@@ -2,6 +2,8 @@
 
 `app/services/analytics.py` defines the internal Python interface and the JSON shape used by the B1 fixtures. This is the proposed starting point for integrating the data scientist's engine. The established [frontend API contract](API_CONTRACT.md) still sends the three-string card with `title`, `summary` and `evidence`. The backend route continues to serve its own demo fixture.
 
+See [EXPERIMENT_SUGGESTIONS.md](EXPERIMENT_SUGGESTIONS.md) for the B6 service and examples.
+
 ## Interface
 
 ```python

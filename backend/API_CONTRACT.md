@@ -182,6 +182,14 @@ profile can have one active experiment. Starting a different one while active,
 editing a closed experiment's check-ins, or changing its final status returns
 409. Unknown users and experiments return 404. Invalid request fields return 422.
 
+### B6 suggested experiments
+
+Proposed handoff for Person A: `GET /users/{user_id}/experiments/suggestions` returns `{user_id, suggestions}` using the [B6 service](EXPERIMENT_SUGGESTIONS.md). A suggestion has status `suggested` and an `insight_id`. It is an optional preview before the user starts tracking. See the [synthetic response](tests/fixtures/experiment_suggestions.json).
+
+When a user chooses to start, send only the suggestion's `title` and `action` to the existing start endpoint. An active experiment is an A5 record and follows the A5 lifecycle. The existing check-in form captures `did` and mood. Use existing daily logs for the suggestion's two tracked metrics. Keeping the suggestion ID on the persisted experiment and showing evaluation results are separate integration decisions.
+
+The suggestion route is proposed. Person A should register it ahead of the existing parameterised `/{experiment_id}` route and resolve the profile and the active-experiment state before calling the service. A known profile with no eligible suggestions gets an empty list. The frontend can place the suggestion alongside its source insight and use the current title/action preview.
+
 ## A6 simulated Apple Watch sync
 
 Send `POST /users/{user_id}/wearables/apple-watch/{day}/sync` with a local

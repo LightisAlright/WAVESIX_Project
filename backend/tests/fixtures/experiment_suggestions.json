@@ -1,0 +1,79 @@
+{
+  "user_id": "fixture-profile",
+  "suggestions": [
+    {
+      "suggestion_id": "mock-sleep-energy:observe",
+      "insight_id": "mock-sleep-energy",
+      "status": "suggested",
+      "title": "Observe sleep duration and energy",
+      "description": "An optional seven-day observation using your usual daily logs.",
+      "action": "For seven days, keep your usual routine and record sleep duration and energy in your daily log. Log the previous night's sleep and the daytime outcome under the same date. Skip anything you would rather leave unlogged. You can stop at any time.",
+      "category": "sleep",
+      "objective": "Explore whether sleep duration and energy show a similar pattern in new logs.",
+      "reason": "Your earlier paired logs showed an association between these measures.",
+      "hypothesis": "Check whether the two measures still tend to vary in the same direction.",
+      "duration_days": 7,
+      "tracked_metrics": [
+        {
+          "metric_id": "sleep_h",
+          "log_field": "Sleep: duration",
+          "label": "sleep duration",
+          "unit": "duration category",
+          "category": "sleep",
+          "simulated_wearable_available": true
+        },
+        {
+          "metric_id": "energy",
+          "log_field": "Self: energy (1-5)",
+          "label": "energy",
+          "unit": "rating (1–5)",
+          "category": "self",
+          "simulated_wearable_available": false
+        }
+      ],
+      "observation_frequency": "daily",
+      "completion_criteria": {
+        "period_end": "The observation period ends after seven days. Missed entries are allowed.",
+        "data_sufficiency": "Evaluation uses only correctly timed pairs with both values recorded.",
+        "outcome": "Evaluation may later describe whether the new observations were consistent with the earlier pattern."
+      },
+      "evidence": {
+        "method": "pearson_correlation",
+        "sample_size": 18,
+        "estimate": {
+          "name": "r",
+          "value": 0.52,
+          "unit": null
+        },
+        "factor": "sleep_h",
+        "outcome": "energy",
+        "lag_days": 0,
+        "direction": "positive",
+        "paired_observations": 18,
+        "correlation": 0.52,
+        "average_difference": 0.83,
+        "pattern_frequency": 0.42,
+        "baseline_frequency": 0.39,
+        "shuffle_p_value": 0.0274,
+        "adjusted_q_value": 0.2302,
+        "consistency": "holds in both halves",
+        "comparison_threshold": 7,
+        "analysis_start": null,
+        "analysis_end": null,
+        "missing_observations": null,
+        "data_coverage": null
+      },
+      "confidence": {
+        "level": "moderate",
+        "engine_label": "early hint",
+        "explanation": "The engine rated this as an early hint. More paired logs could help clarify it."
+      },
+      "limitations": [
+        "This finding does not establish cause.",
+        "The report does not give the dates or coverage of the paired observations.",
+        "Chance or other factors can still influence the result after adjustment for multiple comparisons.",
+        "A short observation can leave too few paired entries to evaluate the pattern."
+      ]
+    }
+  ]
+}
