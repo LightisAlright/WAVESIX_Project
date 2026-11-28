@@ -42,6 +42,10 @@ def get_profile(db, uid):
     return profile(uid, row[0])
 
 
+def format_log(log_id, uid, day, values):
+    return [log_id, uid, day, *(values.get(key) for key in MEASUREMENTS)]
+
+
 def log_rows(db, uid, start, end):
     sql = "SELECT log_id, date, measurements FROM daily_logs WHERE user_id=?"
     params = [uid]
@@ -54,5 +58,5 @@ def log_rows(db, uid, start, end):
     rows = []
     for log_id, day, payload in db.execute(sql + " ORDER BY date", params):
         values = json.loads(payload)
-        rows.append([log_id, uid, day, *(values.get(key) for key in MEASUREMENTS)])
+        rows.append(format_log(log_id, uid, day, values))
     return rows

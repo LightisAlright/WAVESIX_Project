@@ -175,3 +175,20 @@ Successful requests return 200 with `id`, `title`, `action`, `status` and
 profile can have one active experiment. Starting a different one while active,
 editing a closed experiment's check-ins, or changing its final status returns
 409. Unknown users and experiments return 404. Invalid request fields return 422.
+
+## A6 simulated Apple Watch sync
+
+Send `POST /users/{user_id}/wearables/apple-watch/{day}/sync` with a local
+ISO date and an empty body. The demo can fill missing steps with 8,426 and
+missing sleep duration with 462 minutes, shown as “7 to 8 hours” in the V8
+history row. Previously recorded values, sleep quality and other log fields
+stay as entered. Syncing the same day again keeps the same log ID.
+
+The response includes `log` (the standard V8 row), `steps_source`,
+`sleep_source` and `sleep_minutes`. Source values are
+`simulated_apple_watch`, `manual` or null for records without a source.
+`GET /users/{user_id}/wearables/apple-watch/{day}` reads those values back.
+Editing a synced measurement through the daily log endpoint records the manual
+source. Editing or clearing sleep duration clears the exact watch minutes.
+
+History and Home read the same daily log. The demo uses fixed sample data.

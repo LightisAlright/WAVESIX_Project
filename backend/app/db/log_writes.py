@@ -2,8 +2,13 @@
 import json
 from uuid import uuid4
 
-from .user_reads import MEASUREMENTS
+from .user_reads import MEASUREMENTS, format_log
 
+STEPS = "Movement: steps"
+SLEEP_DURATION = "Sleep: duration"
+SLEEP_MINUTES = "Sleep: minutes"
+WATCH_SOURCE = "simulated_apple_watch"
+SOURCE_FIELDS = {STEPS: "Movement: steps source", SLEEP_DURATION: "Sleep: duration source"}
 CATEGORIES = MEASUREMENTS[0]
 WRITABLE_FIELDS = frozenset(MEASUREMENTS[1:])
 FIVE_POINT = {key for key in WRITABLE_FIELDS if key.endswith("(1-5)")}
@@ -41,7 +46,21 @@ def validate_measurements(measurements):
             raise ValueError(f"Invalid value for {key}")
 
 
-def save_log(db, user_id, day, measurements):
+def _apply_measurements(values, measurements, watch_minutes):
+    for key, value in measurements.items():
+        source_field = SOURCE_FIELDS.get(key)
+        if watch_minutes is not None and values.get(key) is not None:
+            continue
+        values[key] = value
+        if source_field is None:
+            continue
+        source = WATCH_SOURCE if watch_minutes is not None else "manual"
+        values[source_field] = source if value is not None else None
+        if key == SLEEP_DURATION:
+            values[SLEEP_MINUTES] = watch_minutes
+
+
+def _save_log(db, user_id, day, measurements, *, watch_minutes=None):
     validate_measurements(measurements)
     with db:
         db.execute("BEGIN IMMEDIATE")
@@ -56,7 +75,9 @@ def save_log(db, user_id, day, measurements):
             values = json.loads(payload)
         else:
             log_id, values = f"manual-{uuid4().hex}", {}
-        values.update(measurements)
+        if watch_minutes is not None and all(values.get(key) is not None for key in measurements):
+            return log_id, values
+        _apply_measurements(values, measurements, watch_minutes)
         # Weather is supplementary to the workbook's six wellbeing categories.
         values[CATEGORIES] = len({
             key.split(":", 1)[0] for key in WRITABLE_FIELDS
@@ -67,4 +88,37 @@ def save_log(db, user_id, day, measurements):
                ON CONFLICT (user_id, date) DO UPDATE SET measurements=excluded.measurements""",
             (user_id, day, log_id, json.dumps(values, allow_nan=False, sort_keys=True)),
         )
-    return [log_id, user_id, day, *(values.get(key) for key in MEASUREMENTS)]
+    return log_id, values
+
+
+def save_log(db, user_id, day, measurements):
+    log_id, values = _save_log(db, user_id, day, measurements)
+    return format_log(log_id, user_id, day, values)
+
+
+def sync_watch(db, user_id, day):
+    """Fill missing fields with the same sample the V8 demo uses."""
+    log_id, values = _save_log(
+        db, user_id, day, {STEPS: 8426, SLEEP_DURATION: "7 to 8 hours"}, watch_minutes=462
+    )
+    return _watch_view(log_id, user_id, day, values)
+
+
+def watch_status(db, user_id, day):
+    row = db.execute(
+        "SELECT log_id, measurements FROM daily_logs WHERE user_id=? AND date=?",
+        (user_id, day),
+    ).fetchone()
+    if row is None:
+        return None
+    log_id, payload = row
+    return _watch_view(log_id, user_id, day, json.loads(payload))
+
+
+def _watch_view(log_id, user_id, day, values):
+    return {
+        "log": format_log(log_id, user_id, day, values),
+        "steps_source": values.get(SOURCE_FIELDS[STEPS]),
+        "sleep_source": values.get(SOURCE_FIELDS[SLEEP_DURATION]),
+        "sleep_minutes": values.get(SLEEP_MINUTES),
+    }
