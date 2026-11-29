@@ -68,9 +68,10 @@ Run `python -m app.demo --host 0.0.0.0`, then open
 `http://<laptop-wifi-ip>:8000/demo` on the phone. Check `/health` first if the page
 cannot connect. Use only the bundled fictional data for this demo.
 
-Select U07 for a backend insight. Save a mood check-in, reload, and verify that
-it appears in Calendar. In Insights, choose Refresh insight to analyze the
-updated logs. The first analysis or a refresh after a log change can take about
+Select U07 to load a bundled engine insight while the live SQLite logs populate
+the rest of the page. Save a mood check-in and verify it appears in Calendar.
+In Insights, choose Refresh insight to analyse the updated logs and replace the
+bundled snapshot for the rest of the page session. A live analysis after a log change can take about
 13 seconds on the development Mac. Start an experiment in Explore, save a day,
 then reload to verify its progress. Use the Apple Watch button to import
 fictional steps and sleep, and try syncing again to verify the day stays unique.
