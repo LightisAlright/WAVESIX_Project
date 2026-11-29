@@ -5,22 +5,23 @@ import os
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 import uvicorn
 
-from .db.ingestion import import_workbook
-
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
-WORKBOOK = BACKEND_ROOT.parent / "WAVESIX - Dataset.xlsx"
+BUNDLED_SEED = BACKEND_ROOT / "demo-data" / "wavesix-seed.sqlite3"
 
 
 def prepare_database(path: Path) -> tuple[int, int]:
+    if path.exists() and BUNDLED_SEED.exists() and path.samefile(BUNDLED_SEED):
+        raise ValueError("Choose a writable database path separate from the bundled seed")
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(prefix=".wavesix-seed-", dir=path.parent) as directory:
             seed = Path(directory) / "seed.sqlite3"
-            import_workbook(WORKBOOK, seed)
+            copyfile(BUNDLED_SEED, seed)
             try:
                 os.link(seed, path)
             except FileExistsError:
