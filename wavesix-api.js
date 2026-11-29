@@ -1,4 +1,4 @@
-/* API transport for V9 when served by the WAVESIX backend. */
+/* API transport for the demo when served by the WAVESIX backend. */
 if (window.location.protocol !== 'file:' && window.location.pathname === '/demo') {
     window.WavesixApi = async function request(path, {method = 'GET', body, signal} = {}) {
         const response = await fetch(path, {

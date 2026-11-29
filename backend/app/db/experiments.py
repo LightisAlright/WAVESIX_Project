@@ -29,7 +29,9 @@ def _find(db, user_id, experiment_id=None):
     if row is None:
         return None
     identifier, title, action, status, days = row
-    return {"id": identifier, "title": title, "action": action, "status": status, "days": json.loads(days)}
+    entries = json.loads(days)
+    settings = entries.pop("_settings", {})
+    return {"id": identifier, "title": title, "action": action, "status": status, "days": entries, **settings}
 
 
 def get_experiment(db, user_id, experiment_id=None):
@@ -37,7 +39,7 @@ def get_experiment(db, user_id, experiment_id=None):
     return _find(db, user_id, experiment_id)
 
 
-def start_experiment(db, user_id, title, action):
+def start_experiment(db, user_id, title, action, *, measure=None, start_date=None):
     with db:
         db.execute("BEGIN IMMEDIATE")
         require_user(db, user_id)
@@ -57,14 +59,16 @@ def start_experiment(db, user_id, title, action):
         """)
         active = _find(db, user_id)
         if active:
-            if (active["title"], active["action"]) == (title, action):
+            if (active["title"], active["action"], active.get("measure"), active.get("start_date")) == (
+                title, action, measure, start_date,
+            ):
                 return active
             raise ExperimentConflict("Finish or stop the active experiment before starting another")
         experiment_id = uuid4().hex
         db.execute("""
             INSERT INTO experiments (id, user_id, title, action, status, days)
-            VALUES (?, ?, ?, ?, 'active', '{}')
-        """, (experiment_id, user_id, title, action))
+            VALUES (?, ?, ?, ?, 'active', ?)
+        """, (experiment_id, user_id, title, action, _encode_days({}, measure, start_date)))
         return _find(db, user_id, experiment_id)
 
 
@@ -73,6 +77,12 @@ def _require_experiment(db, user_id, experiment_id):
     if result is None:
         raise KeyError(experiment_id)
     return result
+
+
+def _encode_days(days, measure, start_date):
+    settings = {key: value for key, value in {"measure": measure, "start_date": start_date}.items()
+                if value is not None}
+    return json.dumps({**days, "_settings": settings} if settings else days)
 
 
 def save_checkin(db, user_id, experiment_id, day, checkin):
@@ -84,7 +94,8 @@ def save_checkin(db, user_id, experiment_id, day, checkin):
         experiment["days"][str(day)] = checkin
         db.execute(
             "UPDATE experiments SET days=? WHERE user_id=? AND id=?",
-            (json.dumps(experiment["days"]), user_id, experiment_id),
+            (_encode_days(experiment["days"], experiment.get("measure"), experiment.get("start_date")),
+             user_id, experiment_id),
         )
         return experiment
 

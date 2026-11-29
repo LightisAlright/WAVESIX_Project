@@ -45,6 +45,26 @@ def test_user_reads(tmp_path, monkeypatch):
     assert client.get("/users/U02/logs").json() == [response.json()]
     assert client.get("/users/U02/home").json()["last_log_date"] == "2026-08-04"
 
+    original = response.json()
+    extra = {
+        "Nutrition: meal": "Sample penne",
+        "Nutrition: estimated kcal": 0,
+        "Nutrition: portion g": 150,
+        "Weather: source": "Manual",
+    }
+    updated = client.patch(day, json={"measurements": extra}).json()
+    assert updated[:3] == original[:3]
+    assert updated[4:29] == original[4:29]
+    assert updated[20] == 5
+    assert updated[29:34] == ["Sample penne", 0, None, None, 150]
+    assert updated[37] == "Manual"
+    assert client.get("/users/U02/logs").json() == [updated]
+    for field, value in [("Nutrition: estimated kcal", 10001), ("Nutrition: portion g", 0),
+                         ("Nutrition: meal", "x" * 101)]:
+        assert client.patch(day, json={"measurements": {field: value}}).status_code == 422
+    cleared = client.patch(day, json={"measurements": dict.fromkeys(extra)}).json()
+    assert cleared == original
+
     watch = "/users/U02/wearables/apple-watch/2026-08-05"
     assert client.get(watch).status_code == 404
     synced = client.post(f"{watch}/sync")

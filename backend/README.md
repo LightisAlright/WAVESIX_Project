@@ -48,7 +48,7 @@ After importing the workbook, try `curl -i http://127.0.0.1:8000/users/U07/insig
 
 Run `python -m pytest` from `backend/` with the virtual environment active.
 
-## Run the integrated V9 demo
+## Run the integrated V12 demo
 
 From `backend/` with the virtual environment active, launch the demo:
 
@@ -61,7 +61,8 @@ Open [the demo](http://127.0.0.1:8000/demo). The Git checkout includes a verifie
 On first run the launcher copies the seed to `backend/wavesix.sqlite3` without
 importing the workbook. Later runs reuse the local database so check-ins persist. To use a different database, set
 `WAVESIX_DB_PATH` before launching. The same server serves the UI and its API.
-The original standalone HTML keeps its browser-local demo and data. Browser-local
+The V12 page uses the SQLite backend at `/demo`. If you open the HTML separately
+with its two JavaScript files alongside it, it uses browser-local storage. Browser-local
 check-ins do not transfer to the server.
 
 For the demonstration phone, connect both devices to the same trusted Wi-Fi.
@@ -76,6 +77,13 @@ bundled snapshot for the rest of the page session. A live analysis after a log c
 13 seconds on the development Mac. Start an experiment in Explore, save a day,
 then reload to verify its progress. Use the Apple Watch button to import
 fictional steps and sleep, and try syncing again to verify the day stays unique.
+Use a second browser or private window on the same server and select U07 to
+verify the saved log and experiment. Reload to see changes made in another session.
+
+Manual meal entry and the sample scan work offline. Built-in photo AI requires a
+supported browser. Live dish and nutrition lookups and weather import need internet
+access. Geolocation requires a secure context, such as localhost or HTTPS.
+The separate server vision service is disabled in this demo.
 
 ## Structure and data notes
 
