@@ -69,13 +69,17 @@ Run `python -m app.demo --host 0.0.0.0`, then open
 `http://<laptop-wifi-ip>:8000/demo` on the phone. Check `/health` first if the page
 cannot connect. Use only the bundled fictional data for this demo.
 
-Select U07 to load a bundled engine insight while the live SQLite logs populate
-the rest of the page. Save a mood check-in and verify it appears in Calendar.
-In Insights, choose Refresh insight to analyse the updated logs and replace the
-bundled snapshot for the rest of the page session. A live analysis after a log change can take about
-13 seconds on the development Mac. Start an experiment in Explore, save a day,
-then reload to verify its progress. Use the Apple Watch button to import
-fictional steps and sleep, and try syncing again to verify the day stays unique.
+Select U07 to load the bundled V2 insights. On Log, use **Quick** for mood,
+energy or stress, **Focused** for measures related to the selected goal, or
+**Detailed** for all categories. Blank answers leave saved measurements alone.
+Change the goal under Profile to reorder relevant Home and Insights cards.
+General wellbeing also offers an optional focus area. Preferences are saved by browser and profile.
+
+On Insights, expand **Evidence and confidence** for the statistical details.
+Use **Refresh insight** to analyse the latest saved entries. An eligible card
+can offer an optional seven-day observation using measures in the daily log.
+The tracker records whether both measures were logged and reports counts.
+Users can dismiss suggestions, skip any day, or stop an observation in Explore.
 
 ## Structure and data notes
 

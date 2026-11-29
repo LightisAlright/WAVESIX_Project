@@ -198,13 +198,24 @@ source. Editing or clearing sleep duration clears the exact watch minutes.
 
 History and Home read the same daily log. The demo uses fixed sample data.
 
-## A8 integrated V9 demo
+## Integrated V9 demo
 
-Open `/demo` on the backend's origin. V9 loads profiles, Home summaries,
-calendar history and active experiments from the API. Check-ins and simulated
-watch sync write to the same SQLite history used by Discover. The UI uses the
-three-text-field insight card and retains its browser-based exploratory
-calculations for the other Discover views. Active experiments and check-ins
-persist across reloads. Profile goal preferences remain browser-local.
+Open `/demo` on the backend’s origin. Check-ins, simulated Watch sync and
+experiments use the seeded SQLite database. Quick and focused forms send one
+PATCH per saved date, containing only the chosen measurements. Detailed forms
+also omit blank answers. The API still accepts explicit nulls to clear fields.
+
+The demo requests `include_suggestions=true` on both structured report routes.
+That adds a `suggestions` array with the existing B6 output, empty when
+ineligible or an experiment is active. Goals reorder cards on the client,
+using only the finding’s factor and outcome IDs. Evidence, uncertainty and
+comparison groups use the engine’s original values. Goal preferences and
+dismissed suggestions are scoped to the browser and profile.
+
+Experiment creation accepts optional `observation_only: true` for B6
+observations. Its check-ins send only `did` (whether both measurements were
+recorded). Existing activity experiments still require `mood`. The observation
+flag is stored with existing experiment data, without a table migration. The
+tracker reports self-recorded counts and does not calculate experimental outcomes.
 
 See [the demo startup and device check](README.md#run-the-integrated-v9-demo).
