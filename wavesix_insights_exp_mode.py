@@ -15,7 +15,8 @@ Usage:
 
 The second form answers a "what if?" question for one user: how their mood,
 energy and stress have tended to be on days with that much relaxation,
-movement and time outside (sleep=7 can be added too).
+movement, time outside or sleep. Give any one or more of relax=, movement=,
+outside= and sleep=; anything left out stays at the user's usual.
 
 Needs: pandas, numpy, openpyxl. No large model involved: plain statistics
 and wording templates, so it is cheap enough to run nightly or on-device.
@@ -705,8 +706,8 @@ def explore_model(rng, g, pool):
 
 
 def explore_answer(model, inputs):
-    """inputs: e.g. {"relax_min": 20, "movement_min": 30, "outside_min": 60}.
-    Anything left out stays at the user's usual. Returns plain-language
+    """inputs: any one or more of relax_min, movement_min, outside_min and
+    sleep_h, e.g. {"relax_min": 20}. Anything left out stays at the user's usual. Returns plain-language
     answers plus the numbers behind them."""
     if not model:
         return {"answers": [], "notes": ["Not enough days logged yet to explore. Keep logging "
@@ -755,12 +756,14 @@ def explore_answer(model, inputs):
             f, usual_k = model["features"][top], m["means"][top]
             more = used[top] > usual_k
             usual_txt = f"{usual_k:.0f}" if f["unit"] == "minutes" else f"{usual_k:.1f}"
-            text += (f" Mainly because {used[top]:g} {f['unit']} of {f['label']} is "
-                     f"{'more' if more else 'less'} than your usual {usual_txt}.")
+            what = (f"{used[top]:g} minutes outside" if top == "outside_min"
+                    else f"{used[top]:g} {f['unit']} of {f['label']}")
+            text += f" Mainly because {what} is {'more' if more else 'less'} than your usual {usual_txt}."
         answers.append({"outcome": out, "verdict": verdict, "estimate": round(est, 2),
                         "usual": m["usual"], "change": round(change, 2),
                         "likely_range": [round(m["usual"] + lo, 2), round(m["usual"] + hi, 2)],
-                        "biggest_factor": model["features"][top]["label"] if contrib[top] > 0.02 else None,
+                        "biggest_factor": (model["features"][top]["label"]
+                                           if contrib[top] > 0.02 and len(used) > 1 else None),
                         "based_on_days": m["days"], "text": text})
     notes.append("An estimate from your own past days, not a promise or medical advice. "
                  "Trying it for a few days is the best way to find out.")
@@ -778,6 +781,8 @@ def explore_cli(xlsx, uid, pairs):
         if k not in names or not v:
             sys.exit(f"Don't understand '{p}'. Use relax=, movement=, outside= or sleep=.")
         inputs[names[k]] = float(v)
+    if not inputs:
+        sys.exit("Give at least one of relax=, movement=, outside= or sleep=.")
     X, _ = load(xlsx)
     if uid not in set(X.user):
         sys.exit(f"No user {uid} in the dataset.")
