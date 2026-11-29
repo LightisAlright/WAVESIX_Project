@@ -31,3 +31,14 @@ def test_experiment_routes(tmp_path, monkeypatch):
         assert client.patch(path, json={"status": "stopped"}).json()["status"] == "stopped"
         assert client.get(f"{prefix}/active").status_code == 204
         assert client.put(day, json={"did": "No", "mood": 3}).status_code == 409
+
+        settings = {"measure": 21, "start_date": "2026-08-05"}
+        form = {"title": "Try something new", "action": "Walk for 10 minutes", **settings}
+        created = client.post(prefix, json=form).json()
+        assert {key: created[key] for key in settings} == settings
+        assert client.post(prefix, json=form).json() == created
+        day = f"{prefix}/{created['id']}/check-ins/0"
+        saved = client.put(day, json={"did": "Yes", "mood": 4}).json()
+        assert client.get(f"{prefix}/active").json() == saved
+        assert {key: saved[key] for key in settings} == settings
+        assert saved["days"] == {"0": {"did": "Yes", "mood": 4}}

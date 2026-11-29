@@ -30,6 +30,14 @@ MEASUREMENTS = (
     'Weather: minutes spent outside',
 )
 
+V12_MEASUREMENTS = (
+    "Nutrition: meal", "Nutrition: estimated kcal", "Nutrition: food items",
+    "Nutrition: photo uncertainty", "Nutrition: portion g", "Nutrition: meal source",
+    "Nutrition: calorie source", "Nutrition: note", "Weather: source", "Weather: note",
+    "Movement: intensity", "Self: pain location", "Self: pain type",
+    "Self: bloating timing", "Self: bloating discomfort",
+)
+
 
 def profile(uid, payload):
     return {"id": uid, "goal": json.loads(payload).get("Main goal")}
@@ -43,7 +51,11 @@ def get_profile(db, uid):
 
 
 def format_log(log_id, uid, day, values):
-    return [log_id, uid, day, *(values.get(key) for key in MEASUREMENTS)]
+    row = [log_id, uid, day, *(values.get(key) for key in MEASUREMENTS)]
+    extra = [values.get(key) for key in V12_MEASUREMENTS]
+    if any(value is not None for value in extra):
+        row.extend(extra)
+    return row
 
 
 def log_rows(db, uid, start, end):

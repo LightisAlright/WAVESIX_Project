@@ -2,7 +2,7 @@
 import json
 from uuid import uuid4
 
-from .user_reads import MEASUREMENTS, format_log
+from .user_reads import MEASUREMENTS, V12_MEASUREMENTS, format_log
 
 STEPS = "Movement: steps"
 SLEEP_DURATION = "Sleep: duration"
@@ -10,7 +10,10 @@ SLEEP_MINUTES = "Sleep: minutes"
 WATCH_SOURCE = "simulated_apple_watch"
 SOURCE_FIELDS = {STEPS: "Movement: steps source", SLEEP_DURATION: "Sleep: duration source"}
 CATEGORIES = MEASUREMENTS[0]
-WRITABLE_FIELDS = frozenset(MEASUREMENTS[1:])
+WRITABLE_FIELDS = frozenset((*MEASUREMENTS[1:], *V12_MEASUREMENTS))
+V12_INTEGERS = {"Nutrition: estimated kcal": (0, 10000), "Nutrition: portion g": (1, 10000)}
+V12_TEXT_LIMITS = {"Nutrition: meal": 100, "Nutrition: food items": 500,
+                   "Nutrition: photo uncertainty": 250}
 FIVE_POINT = {key for key in WRITABLE_FIELDS if key.endswith("(1-5)")}
 TEN_POINT = {key for key in WRITABLE_FIELDS if key.endswith("(0-10)")}
 COUNTS = {
@@ -28,7 +31,10 @@ def validate_measurements(measurements):
             raise ValueError(f"Unknown or read-only measurement: {key}")
         if value is None:
             continue
-        if key in FIVE_POINT:
+        if key in V12_INTEGERS:
+            minimum, maximum = V12_INTEGERS[key]
+            valid = type(value) is int and minimum <= value <= maximum
+        elif key in FIVE_POINT:
             valid = type(value) is int and 1 <= value <= 5
         elif key in TEN_POINT:
             valid = type(value) is int and 0 <= value <= 10
@@ -41,7 +47,8 @@ def validate_measurements(measurements):
         elif key in {"Nutrition: gluten or dairy eaten", "Nutrition: meat eaten"}:
             valid = value in ("Yes", "No")
         else:
-            valid = isinstance(value, str) and bool(value.strip()) and len(value) <= 1000
+            valid = (isinstance(value, str) and bool(value.strip())
+                     and len(value) <= V12_TEXT_LIMITS.get(key, 1000))
         if not valid:
             raise ValueError(f"Invalid value for {key}")
 

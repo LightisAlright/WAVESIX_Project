@@ -1,4 +1,4 @@
-"""Seed the local fictional database and serve the integrated V9 demo."""
+"""Seed the local fictional database and serve the integrated V12 demo."""
 
 import argparse
 import os

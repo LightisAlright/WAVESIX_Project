@@ -20,7 +20,7 @@ Later log integration needs an explicit mapping for missing values versus zero, 
 
 ## HTTP interface
 
-### V9 structured insight report
+### Structured insight report
 
 Use `GET /users/{user_id}/insight-report` for the cached bundled snapshot and `POST /users/{user_id}/insight-report/refresh` to analyse the latest committed SQLite logs. The GET does not run the engine. Both return 200 with `user_id`, `source` (`snapshot` or `live`), `report_generated_at`, `data_sufficiency`, `insights` and `limitations`. An empty `insights` array represents insufficient evidence. 404 means an unknown profile and 503 means an unavailable database or report. These endpoints return data for one profile. The existing three-string routes remain available.
 
@@ -198,13 +198,24 @@ source. Editing or clearing sleep duration clears the exact watch minutes.
 
 History and Home read the same daily log. The demo uses fixed sample data.
 
-## A8 integrated V9 demo
+## Integrated V12 demo
 
-Open `/demo` on the backend's origin. V9 loads profiles, Home summaries,
-calendar history and active experiments from the API. Check-ins and simulated
-watch sync write to the same SQLite history used by Discover. The UI uses the
-three-text-field insight card and retains its browser-based exploratory
-calculations for the other Discover views. Active experiments and check-ins
-persist across reloads. Profile goal preferences remain browser-local.
+Open `/demo` on the backend’s origin. V12 uses the same profile, SQLite log,
+experiment, simulated Watch and structured insight endpoints. The V2 report remains
+the source for the primary Home and Insights cards. V12’s similar-days view and
+What If comparisons run in the browser on the selected profile’s saved logs.
 
-See [the demo startup and device check](README.md#run-the-integrated-v9-demo).
+V12 log rows retain indices 0–28. When any extra value exists, indices 29–43
+append meal name, estimated kcal, food items, photo uncertainty, portion grams,
+meal source, calorie source, nutrition note, weather source, weather note,
+movement intensity, pain location, pain type, bloating timing and bloating
+discomfort, in that order. Missing values are null. These fields use the existing
+measurement payload and are excluded from V2 inputs. A PATCH with a null value
+clears a field.
+
+Experiment creation accepts optional `measure` (20 for mood, 21 for energy, 22 for
+stress) and `start_date` (ISO local date). When supplied, these values are returned
+with the experiment, including after check-ins. The existing numeric check-in
+wire field remains `mood` for compatibility. Profile goal preferences stay in the browser.
+
+See [the demo startup and device check](README.md#run-the-integrated-v12-demo).
