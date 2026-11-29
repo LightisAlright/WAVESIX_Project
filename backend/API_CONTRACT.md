@@ -20,6 +20,12 @@ Later log integration needs an explicit mapping for missing values versus zero, 
 
 ## HTTP interface
 
+### V9 structured insight report
+
+Use `GET /users/{user_id}/insight-report` for the cached bundled snapshot and `POST /users/{user_id}/insight-report/refresh` to analyse the latest committed SQLite logs. The GET does not run the engine. Both return 200 with `user_id`, `source` (`snapshot` or `live`), `report_generated_at`, `data_sufficiency`, `insights` and `limitations`. An empty `insights` array represents insufficient evidence. 404 means an unknown profile and 503 means an unavailable database or report. These endpoints return data for one profile. The existing three-string routes remain available.
+
+Each insight includes the B8 text, evidence, confidence and chart fields. Use `evidence_text` for the short evidence paragraph, `chart.points` for frequency bars, and `engine_metadata.chart` for the original v2 chart metadata. The frontend shows the first card on Home and all supported cards in Discover. A saved log marks the displayed result as stale until a successful Refresh. Live results stay in the active page session, while a full reload starts with the bundled snapshot. Restart the backend after replacing the bundled report.
+
 For API integration, see the [B8 service contract](ANALYTICS_CONTRACT.md#b8-unified-intelligence-service). In Discover, project a selected insight through `insight.to_card()` for the existing three text fields. Person A can map `suggestions` to the proposed suggestions endpoint. Coordinate any rich evidence, chart or provenance fields with the frontend developer before exposing them. A known profile with an empty insight list can use the existing 204 response, an unknown profile can use 404, and an unavailable or invalid snapshot can use 503. Keep unexpected internal errors separate. The live routes use the B8 card projection.
 
 ### Live `GET /health`

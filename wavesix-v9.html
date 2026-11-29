@@ -12,7 +12,7 @@ function sleepForm(prior){let imported=prior?.['Sleep source']==='Simulated Appl
 function importWatch(){if(api)return saveServerChange('/wearables/apple-watch/'+today+'/sync','POST',undefined,result=>{
     serverWatch=result;acceptLog(result.log);
 },true);let data=own();data[today]??={};let day=data[today];let mv={...day.Movement,Steps:String(watchSample.steps),'Step source':'Simulated Apple Watch via Apple Health'};delete mv['Minutes walked'];day.Movement=mv;day.Sleep={...day.Sleep,Duration:'7 to 8 hours','Sleep minutes':String(watchSample.sleepMinutes),'Sleep source':'Simulated Apple Watch via Apple Health'};save(key('logs'),data);delete external[uid];timeDate=today;save(key('watch'),{time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})});render();}
-function home(){let p=pattern(),e=external[uid],ex=activeExperiment();return `<div class="intro"><div class="eyebrow">${dateText(today)}</div><h1>Good to see you.</h1><p>Your wellbeing, one day at a time.</p></div><div class="grid homegrid"><article class="card hero"><div class="eyebrow">Your personal discovery</div><h2>${esc(e?.title|| (p?p.name+' & '+outcomes[outcome].toLowerCase():'Every day tells a story.'))}</h2><p>${esc(e?.summary||(p?ptext(p):'More check-ins can help uncover patterns in your days.'))}</p><button class="light" data-go="discover">Explore your insights →</button><svg class="shape" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="white"/><path d="M50 4 97 90H3z" fill="#a5c3b6"/></svg></article><article class="card"><div class="eyebrow">Quick check-in</div><h2>How are you feeling?</h2><p class="muted">Whatever today feels like, it's okay.</p>${moods()}<p class="status">${own()[today]?.Feelings?.Mood?'Today’s mood saved.':'Choose what feels closest.'}</p></article></div>${watchPanel()}<section class="section"><div class="row"><h2>Quick log</h2><button class="link" data-go="log">All categories →</button></div><input type="search" id="search" placeholder="Search sleep, walking, mood…" aria-label="Search categories" style="margin-top:10px"><div class="tiles" id="tiles">${tiles()}</div></section><section class="section grid"><article class="card experiment"><div class="eyebrow">What-if & experiments</div><h2>${ex?esc(ex.title):'Discover what works for you.'}</h2><p style="margin:8px 0">${ex?Object.keys(ex.days).length+' of 7 check-ins recorded.':'Small, optional changes to explore at your own pace.'}</p><button class="primary" data-go="experiments">${ex?'Continue':'Explore what if'} →</button></article><article class="card"><div class="eyebrow">Your timeline</div><h2>See your days together.</h2><p style="margin:8px 0">Explore your logged days without having to interpret a crowded table.</p><button class="link" data-go="calendar">Open calendar →</button></article></section>`}
+function home(){let p=api?null:pattern(),e=api?serverReports.get(uid)?.insights[0]:external[uid],ex=activeExperiment();return `<div class="intro"><div class="eyebrow">${dateText(today)}</div><h1>Good to see you.</h1><p>Your wellbeing, one day at a time.</p></div><div class="grid homegrid"><article class="card hero"><div class="eyebrow">Your personal discovery</div><h2>${esc(e?.title|| (p?p.name+' & '+outcomes[outcome].toLowerCase():'Every day tells a story.'))}</h2><p>${esc(e?.summary||(p?ptext(p):'More check-ins can help uncover patterns in your days.'))}</p>${api ? `<small class="fresh">${esc(reportSource() || insightMessages.get(uid))}</small>` : ''}<button class="light" data-go="discover">Explore your insights →</button><svg class="shape" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="white"/><path d="M50 4 97 90H3z" fill="#a5c3b6"/></svg></article><article class="card"><div class="eyebrow">Quick check-in</div><h2>How are you feeling?</h2><p class="muted">Whatever today feels like, it's okay.</p>${moods()}<p class="status">${own()[today]?.Feelings?.Mood?'Today’s mood saved.':'Choose what feels closest.'}</p></article></div>${watchPanel()}<section class="section"><div class="row"><h2>Quick log</h2><button class="link" data-go="log">All categories →</button></div><input type="search" id="search" placeholder="Search sleep, walking, mood…" aria-label="Search categories" style="margin-top:10px"><div class="tiles" id="tiles">${tiles()}</div></section><section class="section grid"><article class="card experiment"><div class="eyebrow">What-if & experiments</div><h2>${ex?esc(ex.title):'Discover what works for you.'}</h2><p style="margin:8px 0">${ex?Object.keys(ex.days).length+' of 7 check-ins recorded.':'Small, optional changes to explore at your own pace.'}</p><button class="primary" data-go="experiments">${ex?'Continue':'Explore what if'} →</button></article><article class="card"><div class="eyebrow">Your timeline</div><h2>See your days together.</h2><p style="margin:8px 0">Explore your logged days without having to interpret a crowded table.</p><button class="link" data-go="calendar">Open calendar →</button></article></section>`}
 function field(f,prior){let [n,t]=f,v=prior?.[n]??'',name=esc(n);if(Array.isArray(t)||t==='scale'||t==='scale10'){let options=Array.isArray(t)?(v!==''&&!t.includes(v)?[...t,v]:t):Array.from({length:t==='scale'?5:11},(_,i)=>t==='scale'?i+1:i);return `<label>${name}<select name="${name}"><option value="">Not logged</option>${options.map(o=>`<option value="${esc(o)}" ${String(o)===String(v)?'selected':''}>${esc(o)}${t==='scale10'?(+o===0?' — None':+o===10?' — Very severe':''):t==='scale'?(+o===1?' — '+(n==='Stress'?'Very low':'Very low'):+o===5?' — Very high':''):''}</option>`).join('')}</select></label>`}return `<label>${name}<input name="${name}" type="number" min="${t==='temp'?-30:0}" max="${t==='temp'?60:100000}" step="${n==='Alcohol units'?'0.5':'1'}" value="${esc(v)}" placeholder="Optional"></label>`}function movementForm(prior){let mode=prior?.['Minutes walked']!=null?'minutes':'steps';return `${watchPanel()}<label>How would you like to record activity?<select id="movementMode"><option value="steps" ${mode==='steps'?'selected':''}>Steps</option><option value="minutes" ${mode==='minutes'?'selected':''}>Walking minutes instead</option></select></label><div id="stepField" ${mode==='minutes'?'hidden':''}><label>Daily steps<input type="number" name="Steps" min="0" max="100000" step="1" value="${esc(prior?.Steps)}" ${mode==='minutes'?'disabled':''} placeholder="Enter or import steps"></label><input type="hidden" name="Step source" id="stepSource" value="${esc(prior?.['Step source']||'Manual')}" ${mode==='minutes'?'disabled':''}><small id="syncStatus" role="status">${esc(prior?.['Step source']==='Simulated Apple Watch via Apple Health'?'Apple Watch example steps imported.':'No live connection. Manual entry available.')}</small></div><div id="walkField" ${mode==='steps'?'hidden':''}><label>Walking minutes<input type="number" name="Minutes walked" min="0" max="1440" value="${esc(prior?.['Minutes walked'])}" ${mode==='steps'?'disabled':''} placeholder="Optional"></label></div><details ${prior?.['Exercise type']?'open':''}><summary>Additional exercise (optional)</summary><p style="font-size:13px">Only add workouts not already recorded. Walking is already covered above. Workout minutes are not added to step totals.</p><div class="fields">${field(['Exercise type',['None','Running','Cycling','Swimming','Gym','Yoga','Other']],prior)}${field(['Exercise minutes','num'],prior)}${field(['Exercised with',['Alone','In a group or class','Partner or friend']],prior)}${api?'':field(['Intensity',['Low','Medium','High']],prior)+`<label>Note<textarea name="Note">${esc(prior?.Note)}</textarea></label>`}</div></details>`}
 function movementMode(mode){let steps=mode==='steps';$('#stepField').hidden=!steps;$('#walkField').hidden=steps;$('#stepField').querySelectorAll('input').forEach(x=>x.disabled=!steps);$('#walkField').querySelector('input').disabled=steps;}
 function log(){let prior=cat?priorFor(date,cat):null;return `<div class="intro"><div class="eyebrow">Your check-in</div><h1>Log your day.</h1><p>Choose only what feels useful to you.</p></div><article class="card"><label>Log date<input id="logdate" type="date" value="${date}" max="${today}"></label>${cat?`<div class="row" style="margin-top:18px"><h2>${icon(cat)} ${cat}</h2><button class="link" data-cat="">Change category</button></div><form id="logform" class="form">${cat==='Self'?'<p class="muted">Physical symptoms only. Mood, energy and stress belong in Feelings. Leave anything you do not want to record blank.</p>':cat==='Feelings'?'<p class="muted">Your emotional check-in. No need to repeat these ratings in Self.</p>':cat==='Relaxation'?'<p class="muted">Record what you actually did, including doomscrolling. Not every activity is necessarily restorative.</p>':''}${cat==='Movement'?movementForm(prior):cat==='Sleep'?sleepForm(prior):`<div class="fields">${categories[cat][1].map(f=>field(f,prior)).join('')}</div><details><summary>Optional details</summary><div class="fields" style="margin-top:12px">${categories[cat][2].map(f=>field(f,prior)).join('')}${(!api||cat==='Self')?`<label>Note<textarea name="Note">${esc(prior?.Note)}</textarea></label>`:''}</div></details>`}<button class="primary">Save check-in</button><p class="status" id="logstatus" role="status"></p></form>`:`<input type="search" id="search" placeholder="Find a category" style="margin-top:14px"><div class="tiles" id="tiles">${tiles()}</div>`}</article>${own()[date]?`<section class="section card"><h2>Saved for this day</h2>${Object.entries(own()[date]).map(([k,v])=>`<div class="entry row"><div><b>${esc(k)}</b><br><small>${esc(Object.entries(v).filter(([a])=>!a.startsWith('_')).map(([a,b])=>a+': '+b).join(' · '))}</small></div><button class="link" data-cat="${esc(k)}">Edit</button></div>`).join('')}</section>`:''}`}
@@ -28,7 +28,7 @@ function outcomePicker(){return `<label>Wellbeing measure<select id="outcome">${
 function fingerprint(){let ps=compute(),colors=['#e0ac56','#80a99c','#c98a77','#91a9c3','#a3aa70'];return `<article class="card featurecard"><div class="fingerhead"><svg viewBox="0 0 140 140" role="img" aria-label="Decorative fingerprint motif">${Array.from({length:8},(_,i)=>`<path d="M${14+i*7} 110 C${-2+i*8} ${20+i*5},${126-i*7} ${-2+i*8},${126-i*6} 104" fill="none" stroke="${colors[i%5]}" stroke-width="4" stroke-linecap="round"/>`).join('')}</svg><div><div class="eyebrow">Unique to your history</div><h2>Your wellbeing fingerprint</h2><p>See which recorded habits have the largest observed differences in your wellbeing.</p></div></div><div class="fields section">${outcomePicker()}<label>Timing<select id="lag">${[0,1,2,3].map(x=>`<option value="${x}" ${x===lag?'selected':''}>${x===0?'Same day':x+' day(s) later'}</option>`).join('')}</select></label></div><div class="section"><div class="row"><small>Lower ${outcomes[outcome].toLowerCase()}</small><small>Higher ${outcomes[outcome].toLowerCase()}</small></div>${ps.length?ps.map((p,i)=>`<div class="fingerrow"><div class="row"><b>${esc(p.name)}</b><b>${p.delta>=0?'+':''}${p.delta.toFixed(2)} / 5</b></div><div class="signedbar"><span style="left:${p.delta<0?50-Math.abs(p.delta)*12.5:50}%;width:${Math.min(50,Math.abs(p.delta)*12.5)}%;background:${colors[i%5]}"></span></div><small>${esc(p.hi)}: ${p.a.toFixed(2)} (n=${p.na}) · ${esc(p.lo)}: ${p.b.toFixed(2)} (n=${p.nb})</small><p><small>${esc(evidence(p))}</small></p></div>`).join(''):'<p class="notice">Not enough comparable observations for this measure and time window.</p>'}</div><p class="notice">Differences in average ratings, not percentages or causal effects. A positive stress difference means higher recorded stress, not better wellbeing. Missing records are excluded; several comparisons are explored, so apparent patterns may occur by chance. Exploratory comparisons run in your browser.</p></article>`}
 function shiftDate(d,n){let t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return iso(t)}
 function timeMachine(){let rows=hist().filter(r=>typeof r[outcome]==='number').sort((a,b)=>b[2].localeCompare(a[2])),map=new Map(hist().map(r=>[r[2],r]));if(!rows.some(r=>r[2]===timeDate))timeDate=rows[0]?.[2]||'';let r=map.get(timeDate),metric=outcomes[outcome];let metrics=[['Sleep quality',5,''],['Relaxation',16,' min'],['Exercise',14,' min'],['Time outdoors',28,' min'],['Social connection',19,'/5'],['Steps',11,''],['Mood',20,'/5'],['Energy',21,'/5'],['Stress',22,'/5']];const label=(v)=>outcome===22?['Very low','Low','Moderate','High','Very high'][v-1]:moodLabels[v-1];function dayCard(d,n){let v=map.get(d);let known=metrics.filter(([name,k])=>v?.[k]!=null&&v[k]!=='');let first=known.slice(0,3),rest=known.slice(3);return `<div class="simpleday"><small>${n===0?'That day':n===1?'The day before':n+' days before'} · ${dateText(d)}</small>${v?`<p>${first.length?first.map(([name,k,u])=>`<span class="daypill">${name}: <b>${esc(v[k])}${u}</b></span>`).join(''):'No relevant measures logged.'}</p>${rest.length?`<details><summary>More details (${rest.length})</summary><p>${rest.map(([name,k,u])=>`<span class="daypill">${name}: <b>${esc(v[k])}${u}</b></span>`).join('')}</p></details>`:''}`:'<p class="muted">Nothing logged that day.</p>'}</div>`}return `<article class="card featurecard"><h2>Look back at a day</h2><p>Pick a day to see what was going on around it.</p>${rows.length?`<label>Choose a day<select id="timeDate">${rows.map(x=>`<option value="${x[2]}" ${x[2]===timeDate?'selected':''}>${dateText(x[2])} · ${metric} ${x[outcome]}/5</option>`).join('')}</select></label><div class="simplehero section"><small>${dateText(timeDate)}</small><h2>${metric}: ${label(r[outcome])} (${r[outcome]}/5)</h2><p>Here's what you recorded that day and the day before.</p></div>${dayCard(timeDate,0)}${dayCard(shiftDate(timeDate,-1),1)}<details class="section"><summary>Look back two more days</summary>${dayCard(shiftDate(timeDate,-2),2)}${dayCard(shiftDate(timeDate,-3),3)}</details><p class="muted section">These are your recorded activities, not an explanation of what caused how you felt.</p>`:'<p class="notice">Log a feeling first to explore a day.</p>'}</article>`}
-function discover(){let p=pattern(),e=external[uid];return `<div class="intro"><div class="eyebrow">Your personal insights</div><h1>Understand your days.</h1><p>One discovery at a time, with evidence you can explore.</p><p class="fresh" id="freshData">${esc(freshLabel())}</p></div><article class="card"><div class="row"><span class="tag">${e?'Backend insight':'Updated from your logs'}</span>${api?'<button class="link" id="refreshBackend">Refresh insight</button>':''}</div><h2 style="margin:12px 0">${esc(e?.title||(p?p.name+' & '+outcomes[outcome].toLowerCase():'Not enough comparable data yet'))}</h2><p>${esc(e?.summary||(p?ptext(p):'Try a different measure or log more observations.'))}</p>${e?`<p class="notice">${esc(e.evidence)}</p>`:p?`<div class="detgrid section">${[[p.hi,p.a,p.na],[p.lo,p.b,p.nb]].map(([n,v,c])=>`<div class="detgroup"><small>${esc(n)}</small><strong>${v.toFixed(2)}/5</strong><small>${c} paired observations</small></div>`).join('')}</div><details class="section"><summary>How much can I trust this?</summary><p>${p.na+p.nb} usable pairs. ${esc(evidence(p))}. Missing data, other factors and chance may explain the difference. This is an association, not a cause.</p></details>${['Relaxation','Movement','Time outdoors'].includes(p.name)?`<button class="primary section" data-expfactor="${factors.findIndex(f=>f.name===p.name)}">Explore this pattern →</button>`:''}`:''}</article><section class="section"><h2>Go a little deeper</h2><p>Optional views of your historical data.</p><div class="deepchoices">${[['fingerprint','Your wellbeing fingerprint','See which habits stand out.'],['time','Look back at a day','See a simple summary of that day and the day before.'],['detective','Compare similar days','See one clear comparison.'],['patterns','More patterns','Browse other observations.']].map(([k,t,d])=>`<button data-insighttab="${k}" class="deepchoice ${insightTab===k?'selected':''}" aria-expanded="${insightTab===k}"><b>${t}</b><small>${d}</small><span>${insightTab===k?'−':'+'}</span></button>`).join('')}</div>${insightTab?`<div class="section" id="insightdetail">${insightTab==='fingerprint'?fingerprint():insightTab==='time'?timeMachine():insightTab==='detective'?detective():originalDiscover()}</div>`:''}</section>`}
+function discover(){let p=api?null:pattern(),e=api?null:external[uid];return `<div class="intro"><div class="eyebrow">Your personal insights</div><h1>Understand your days.</h1><p>One discovery at a time, with evidence you can explore.</p><p class="fresh" id="freshData">${esc(freshLabel())}</p></div>${api ? serverInsightCards() : `<article class="card"><div class="row"><span class="tag">${e?'Backend insight':'Updated from your logs'}</span>${api?'<button class="link" id="refreshBackend">Refresh insight</button>':''}</div><h2 style="margin:12px 0">${esc(e?.title||(p?p.name+' & '+outcomes[outcome].toLowerCase():'Not enough comparable data yet'))}</h2><p>${esc(e?.summary||(p?ptext(p):'Try a different measure or log more observations.'))}</p>${e?`<p class="notice">${esc(e.evidence)}</p>`:p?`<div class="detgrid section">${[[p.hi,p.a,p.na],[p.lo,p.b,p.nb]].map(([n,v,c])=>`<div class="detgroup"><small>${esc(n)}</small><strong>${v.toFixed(2)}/5</strong><small>${c} paired observations</small></div>`).join('')}</div><details class="section"><summary>How much can I trust this?</summary><p>${p.na+p.nb} usable pairs. ${esc(evidence(p))}. Missing data, other factors and chance may explain the difference. This is an association, not a cause.</p></details>${['Relaxation','Movement','Time outdoors'].includes(p.name)?`<button class="primary section" data-expfactor="${factors.findIndex(f=>f.name===p.name)}">Explore this pattern →</button>`:''}`:''}</article>`}<section class="section"><h2>Go a little deeper</h2><p>Optional views of your historical data.</p><div class="deepchoices">${[['fingerprint','Your wellbeing fingerprint','See which habits stand out.'],['time','Look back at a day','See a simple summary of that day and the day before.'],['detective','Compare similar days','See one clear comparison.'],['patterns','More patterns','Browse other observations.']].map(([k,t,d])=>`<button data-insighttab="${k}" class="deepchoice ${insightTab===k?'selected':''}" aria-expanded="${insightTab===k}"><b>${t}</b><small>${d}</small><span>${insightTab===k?'−':'+'}</span></button>`).join('')}</div>${insightTab?`<div class="section" id="insightdetail">${insightTab==='fingerprint'?fingerprint():insightTab==='time'?timeMachine():insightTab==='detective'?detective():originalDiscover()}</div>`:''}</section>`}
 document.addEventListener('click',e=>{let t=e.target.closest('[data-insighttab]');if(t){insightTab=insightTab===t.dataset.insighttab?'':t.dataset.insighttab;render();if(insightTab)document.getElementById('insightdetail')?.scrollIntoView({block:'start',behavior:'smooth'})}});document.addEventListener('change',e=>{if(e.target.id==='timeDate'){timeDate=e.target.value;render()}else if(e.target.id==='timeWindow'){timeWindow=+e.target.value;render()}});
 
 let detectiveContext='poorSleep', detectiveFactor='auto';
@@ -46,6 +46,53 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)ret
 const api = window.WavesixApi;
 let serverProfiles, serverLogs = [], serverHome, serverExperiment, serverWatch;
 let profileRequest, insightRequest, writePending = false;
+const serverReports = new Map();
+const staleReports = new Set();
+const insightMessages = new Map();
+
+function reportSource() {
+    const report = serverReports.get(uid);
+    if (!report) return '';
+    const source = report.source === 'live' ? 'Live analysis' : 'Bundled snapshot';
+    const generated = new Date(report.report_generated_at);
+    const timestamp = Number.isNaN(generated.getTime()) ? '' : ' · ' + generated.toLocaleString('en-GB');
+    return source + timestamp + (staleReports.has(uid) ? ' · Saved logs have changed. Refresh insight to update.' : '');
+}
+
+function reportChart(chart) {
+    if (!chart) return '';
+    return `<section class="section"><h3>${esc(chart.title)}</h3>
+        <p class="muted">${esc(chart.description)}</p>
+        ${chart.points.map(point => `<div class="section">
+            <div class="row"><span>${esc(point.label)}</span><b>${esc(point.value)}${esc(chart.y_axis.unit)}</b></div>
+            <div class="bar" aria-hidden="true"><div style="width:${Number(point.value)}%"></div></div>
+            ${point.sample_size == null ? '' : `<small>${esc(point.sample_size)} paired observations</small>`}
+        </div>`).join('')}
+        ${chart.limitations.map(text => `<p class="muted">${esc(text)}</p>`).join('')}
+    </section>`;
+}
+
+function serverInsightCards() {
+    const report = serverReports.get(uid);
+    const message = insightMessages.get(uid);
+    return `<section aria-label="Engine insights">
+        <div class="row"><p class="fresh" id="reportSource">${esc(reportSource())}</p>
+        <button class="link" id="refreshBackend" ${insightRequest ? 'disabled' : ''}>Refresh insight</button></div>
+        <p class="status" id="insightStatus" role="status">${esc(message || '')}</p>
+        ${report && !report.insights.length ? `<article class="card"><h2>Not enough evidence yet</h2>
+            ${report.limitations.map(text => `<p>${esc(text)}</p>`).join('')}</article>` : ''}
+        ${report?.insights.map(insight => `<article class="card section">
+            <h2>${esc(insight.title)}</h2><p>${esc(insight.summary)}</p>
+            <p class="notice">${esc(insight.evidence_text)}</p>
+            <details><summary>Evidence and confidence</summary>
+                <p><b>${esc(insight.confidence.level)} confidence</b> · ${esc(insight.confidence.explanation)}</p>
+                <p>${esc(insight.evidence.paired_observations)} paired observations</p>
+                <ul>${insight.limitations.map(text => `<li>${esc(text)}</li>`).join('')}</ul>
+            </details>
+            ${reportChart(insight.chart)}
+        </article>`).join('') || ''}
+    </section>`;
+}
 
 function userPath(userId = uid) {
     return '/users/' + encodeURIComponent(userId);
@@ -84,9 +131,16 @@ function activeExperiment() {
     return api ? serverExperiment : read(key('experiment'), null);
 }
 
+function cancelInsightRequest() {
+    if (!insightRequest) return;
+    insightRequest.controller.abort();
+    insightMessages.delete(insightRequest.userId);
+    insightRequest = null;
+}
+
 async function loadProfile() {
     profileRequest?.abort();
-    insightRequest?.abort();
+    cancelInsightRequest();
     const controller = new AbortController();
     profileRequest = controller;
     const options = {signal: controller.signal};
@@ -114,34 +168,39 @@ async function loadProfile() {
         }
         connectionStatus('');
         render();
-        if (page === 'home' || page === 'discover') void refreshInsight();
+        void refreshInsight();
     } catch (error) {
         if (!controller.signal.aborted) connectionStatus(error.message + ' Reload to retry.');
     }
 }
 
 async function refreshInsight(force = false) {
-    if (!api || !serverHome) return;
-    insightRequest?.abort();
+    if (!api || !serverHome || insightRequest || (force && writePending)) return;
+    if (!force && serverReports.has(uid)) return;
     const controller = new AbortController();
-    insightRequest = controller;
     const userId = uid;
-    const path = userPath(userId) + '/insight';
-    connectionStatus('Refreshing insight…');
+    const request = {controller, userId};
+    insightRequest = request;
+    const path = userPath(userId) + '/insight-report';
+    insightMessages.set(userId, force ? 'Refreshing insight…' : 'Loading bundled insights…');
+    if (page === 'home' || page === 'discover') render();
     try {
-        const card = await api(path + (force ? '/refresh' : ''), {
+        const report = await api(path + (force ? '/refresh' : ''), {
             method: force ? 'POST' : 'GET', signal: controller.signal,
         });
         if (controller.signal.aborted || uid !== userId) return;
-        if (card) external[userId] = card;
-        else delete external[userId];
-        connectionStatus(card ? '' : 'No backend insight for this profile yet.');
-        if (page === 'home' || page === 'discover') render();
+        if (report.user_id !== userId) throw new Error('Insight profile mismatch');
+        serverReports.set(userId, report);
+        if (force) staleReports.delete(userId);
+        insightMessages.delete(userId);
     } catch (error) {
         if (!controller.signal.aborted && uid === userId) {
-            delete external[userId];
+            insightMessages.set(userId, 'Insights unavailable. Try refreshing again.');
+        }
+    } finally {
+        if (insightRequest === request) {
+            insightRequest = null;
             if (page === 'home' || page === 'discover') render();
-            connectionStatus('Insight unavailable. Try refreshing again.');
         }
     }
 }
@@ -149,7 +208,7 @@ async function refreshInsight(force = false) {
 async function saveServerChange(pathSuffix, method, body, onSaved, refresh = false) {
     if (!serverHome || writePending) return;
     writePending = true;
-    insightRequest?.abort();
+    if (refresh) cancelInsightRequest();
     const userId = uid;
     connectionStatus('Saving…');
     try {
@@ -158,11 +217,11 @@ async function saveServerChange(pathSuffix, method, body, onSaved, refresh = fal
         onSaved(result);
         connectionStatus('Saved.');
         render();
-        if (refresh && (page === 'home' || page === 'discover')) void refreshInsight();
     } catch (error) {
         if (uid === userId) connectionStatus('Could not save. ' + error.message);
     } finally {
         writePending = false;
+        if (refresh && uid === userId && !serverReports.has(userId)) void refreshInsight();
     }
 }
 
@@ -172,7 +231,7 @@ function acceptLog(row) {
     serverLogs.sort((a, b) => a[2].localeCompare(b[2]));
     serverHome.logged_days = serverLogs.length;
     serverHome.last_log_date = serverLogs.at(-1)[2];
-    delete external[uid];
+    staleReports.add(uid);
 }
 
 const measurementHeaders = [

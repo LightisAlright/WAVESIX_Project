@@ -50,28 +50,28 @@ Run `python -m pytest` from `backend/` with the virtual environment active.
 
 ## Run the integrated V9 demo
 
-From `backend/` with the virtual environment active, import the bundled fictional
-workbook into a new database, then start the server:
+From `backend/` with the virtual environment active, launch the demo:
 
 ```sh
-python -m app.db.ingestion "../WAVESIX - Dataset.xlsx" wavesix.sqlite3
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m app.demo
 ```
 
-Open [the demo](http://127.0.0.1:8000/demo). On later starts, reuse the database
-and run only Uvicorn. To use a different database, set `WAVESIX_DB_PATH` to its
-path before starting the server. The same URL serves the UI and its API.
+Open [the demo](http://127.0.0.1:8000/demo). The launcher imports the bundled
+fictional workbook into `backend/wavesix.sqlite3` on first run and reuses that
+file on later runs so check-ins persist. To use a different database, set
+`WAVESIX_DB_PATH` before launching. The same server serves the UI and its API.
 The original standalone HTML keeps its browser-local demo and data. Browser-local
 check-ins do not transfer to the server.
 
 For the demonstration phone, connect both devices to the same trusted Wi-Fi.
-Start Uvicorn with `--host 0.0.0.0` in place of `--host 127.0.0.1`, then open
+Run `python -m app.demo --host 0.0.0.0`, then open
 `http://<laptop-wifi-ip>:8000/demo` on the phone. Check `/health` first if the page
 cannot connect. Use only the bundled fictional data for this demo.
 
-Select U07 for a backend insight. Save a mood check-in, reload, and verify that
-it appears in Calendar. In Insights, choose Refresh insight to analyze the
-updated logs. The first analysis or a refresh after a log change can take about
+Select U07 to load a bundled engine insight while the live SQLite logs populate
+the rest of the page. Save a mood check-in and verify it appears in Calendar.
+In Insights, choose Refresh insight to analyse the updated logs and replace the
+bundled snapshot for the rest of the page session. A live analysis after a log change can take about
 13 seconds on the development Mac. Start an experiment in Explore, save a day,
 then reload to verify its progress. Use the Apple Watch button to import
 fictional steps and sleep, and try syncing again to verify the day stays unique.
