@@ -56,9 +56,10 @@ From `backend/` with the virtual environment active, launch the demo:
 python -m app.demo
 ```
 
-Open [the demo](http://127.0.0.1:8000/demo). The launcher imports the bundled
-fictional workbook into `backend/wavesix.sqlite3` on first run and reuses that
-file on later runs so check-ins persist. To use a different database, set
+Open [the demo](http://127.0.0.1:8000/demo). The Git checkout includes a verified SQLite seed at
+`backend/demo-data/wavesix-seed.sqlite3` with 20 fictional profiles and 722 historical logs.
+On first run the launcher copies the seed to `backend/wavesix.sqlite3` without
+importing the workbook. Later runs reuse the local database so check-ins persist. To use a different database, set
 `WAVESIX_DB_PATH` before launching. The same server serves the UI and its API.
 The original standalone HTML keeps its browser-local demo and data. Browser-local
 check-ins do not transfer to the server.

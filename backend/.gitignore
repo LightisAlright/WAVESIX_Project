@@ -10,5 +10,6 @@ htmlcov/
 /data/
 *.xlsx
 *.sqlite*
+!/demo-data/wavesix-seed.sqlite3
 *.db
 *.db-*
