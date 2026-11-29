@@ -48,14 +48,33 @@ After importing the workbook, try `curl -i http://127.0.0.1:8000/users/U07/insig
 
 Run `python -m pytest` from `backend/` with the virtual environment active.
 
-## Connect a physical iOS or Android device
+## Run the integrated V9 demo
 
-1. Put your laptop and phone on the same trusted Wi-Fi and run the backend on the laptop with `python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000`.
-2. Find your laptop's Wi-Fi IPv4 address in network settings. You can also use `ip -4 addr` on Linux or `ipconfig` on Windows.
-3. In the phone's browser, open `http://192.168.1.42:8000/health`, replacing the example IP with your laptop's IP. Use the same laptop IP and port as the mobile app's development API base URL.
-4. If the phone's browser cannot connect, check the laptop firewall and whether the Wi-Fi allows devices to communicate. If the browser works but the app cannot connect, check iOS Local Network permission and App Transport Security, or Android cleartext HTTP policy. Use HTTPS or a narrowly scoped debug-only exception as required. For a browser-based preview, add its page origin to the CORS list. An HTTPS preview may also need an HTTPS API URL.
+From `backend/` with the virtual environment active, import the bundled fictional
+workbook into a new database, then start the server:
 
-The cloud workspace is separate from your laptop's local network. Use your laptop for this physical-device workflow.
+```sh
+python -m app.db.ingestion "../WAVESIX - Dataset.xlsx" wavesix.sqlite3
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [the demo](http://127.0.0.1:8000/demo). On later starts, reuse the database
+and run only Uvicorn. To use a different database, set `WAVESIX_DB_PATH` to its
+path before starting the server. The same URL serves the UI and its API.
+The original standalone HTML keeps its browser-local demo and data. Browser-local
+check-ins do not transfer to the server.
+
+For the demonstration phone, connect both devices to the same trusted Wi-Fi.
+Start Uvicorn with `--host 0.0.0.0` in place of `--host 127.0.0.1`, then open
+`http://<laptop-wifi-ip>:8000/demo` on the phone. Check `/health` first if the page
+cannot connect. Use only the bundled fictional data for this demo.
+
+Select U07 for a backend insight. Save a mood check-in, reload, and verify that
+it appears in Calendar. In Insights, choose Refresh insight to analyze the
+updated logs. The first analysis or a refresh after a log change can take about
+13 seconds on the development Mac. Start an experiment in Explore, save a day,
+then reload to verify its progress. Use the Apple Watch button to import
+fictional steps and sleep, and try syncing again to verify the day stays unique.
 
 ## Structure and data notes
 
