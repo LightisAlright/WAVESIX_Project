@@ -6,17 +6,17 @@ for every user:
   - profile             who they are and how much they logged
   - first_week          short-term cards for new users (day 1 onwards)
   - patterns            personal patterns with a trust level (needs 10+ days)
-  - explore             a small what-if model (see explore_answer)
+  - explore             activity ranges for Explore mode (see explore_split)
 plus community-level insights shared by all users.
 
 Usage:
     python wavesix_insights.py WAVESIX_-_Dataset.xlsx [output.json]
-    python wavesix_insights.py WAVESIX_-_Dataset.xlsx --explore U08 relax=20 movement=30 outside=60
+    python wavesix_insights.py WAVESIX_-_Dataset.xlsx --explore U08 relax=20
 
-The second form answers a "what if?" question for one user: how their mood,
-energy and stress have tended to be on days with that much relaxation,
-movement, time outside or sleep. Give any one or more of relax=, movement=,
-outside= and sleep=; anything left out stays at the user's usual.
+The second form is Explore: give one user and ONE activity in minutes
+(relax=, movement= or outside=). It returns two ratings each for mood, energy
+and stress: the user's average on days below that many minutes, and on days
+at or above it.
 
 Needs: pandas, numpy, openpyxl. No large model involved: plain statistics
 and wording templates, so it is cheap enough to run nightly or on-device.
@@ -119,6 +119,10 @@ def load(path):
     X["temp"] = d["Weather: temperature (°C)"]
     cond = d["Weather: conditions"]
     X["sunny"] = cond.isin(["Sunny", "Partly sunny"]).astype(float).where(cond.notna())
+    walk = X.walk_min.where(X.walk_min.notna(), X.steps / 100)   # ~100 steps a minute
+    X["movement_min"] = (X.exercise_min.fillna(0) + walk.fillna(0)).where(
+        X.exercise_min.notna() | walk.notna())
+    X["outside_min"] = X["outside"]
     X["mood"] = d["Self: mood (1-5)"]
     X["energy"] = d["Self: energy (1-5)"]
     X["stress"] = d["Self: stress (1-5)"]
@@ -408,8 +412,8 @@ def good_day_recipe(g):
 def daily_series(g, patterns, recipe):
     """One compact row per logged day (in order), for experiment results and
     weekly summaries in the app. Only the items this user's cards refer to."""
-    keep = ["mood", "energy", "stress", "pain", "bloating"]
-    keep += sorted({c["chart"]["input"] for c in patterns} |
+    keep = ["mood", "energy", "stress", "pain", "bloating", "relax_min", "movement_min", "outside_min"]
+    keep += sorted(({c["chart"]["input"] for c in patterns} - set(keep)) |
                    ({i["input"] for i in recipe["ingredients"]} if recipe else set()))
     rows = []
     for _, r in g.sort_values("date").iterrows():
@@ -588,213 +592,113 @@ def first_week(g, join, goal, links, events):
 
 
 
-# ------------------------------------------------------- explore (what if?)
-# A small personal model per user answers "if I did this much relaxation,
-# movement and time outside, how would my mood, energy and stress tend to be?"
-# It is a ridge regression on the user's own days, pulled towards what is
-# typical across all users when the user has few days (so it doesn't
-# over-react), with a bootstrap for the likely range and a held-out check of
-# whether it predicts better than simply using the user's average.
-EXPLORE_FEATURES = {
-    "relax_min":    {"label": "relaxation", "unit": "minutes"},
-    "movement_min": {"label": "movement", "unit": "minutes"},
-    "outside_min":  {"label": "time outside", "unit": "minutes"},
-    "sleep_h":      {"label": "sleep", "unit": "hours"},
-}
-EXPLORE_OUTCOMES = {"mood": True, "energy": True, "stress": False}  # higher is better?
-EXPLORE_MIN_DAYS = 15     # days with the outcome logged before a user gets a model
-EXPLORE_MIN_FEATURE = 8   # days a feature must be logged before we answer about it
-EXPLORE_PRIOR = 15.0      # strength of the pull towards all users (in days)
-EXPLORE_BOOT = 300        # bootstrap resamples for the likely range
+# ---------------------------------------------------------- explore mode
+# The user picks ONE activity and a number of minutes. We split their logged
+# days into "less than that" and "that much or more" and give their average
+# mood, energy and stress on each side: two ratings per outcome. A shuffle
+# test says whether the gap is clear or could be chance.
+EXPLORE_ACTIVITIES = {"relax_min": "relaxation", "movement_min": "movement",
+                      "outside_min": "time outside"}
+EXPLORE_OUTCOMES = ["mood", "energy", "stress"]
+EXPLORE_MIN_SIDE = 3      # days needed on each side to compare at all
+EXPLORE_FEW_DAYS = 6      # below this on a side, say "only a few days"
+EXPLORE_SHUFFLES = 2000
 
 
-def explore_frame(g):
-    """Per-day features. Movement = exercise + walking minutes; for users
-    with a step counter, walking minutes are estimated as steps / 100."""
-    walk = g.walk_min.where(g.walk_min.notna(), g.steps / 100)
-    both_missing = g.exercise_min.isna() & walk.isna()
-    move = (g.exercise_min.fillna(0) + walk.fillna(0)).where(~both_missing)
-    return pd.DataFrame({"relax_min": g.relax_min.values, "movement_min": move.values,
-                         "outside_min": g.outside.values, "sleep_h": g.sleep_h.values,
-                         "mood": g.mood.values, "energy": g.energy.values,
-                         "stress": g.stress.values})
+def explore_summary(g):
+    """What the app needs to set up Explore for one user: for each activity,
+    how many days it was logged and its usual range (for slider limits)."""
+    out = {}
+    for k, label in EXPLORE_ACTIVITIES.items():
+        v = g[k].dropna()
+        out[k] = {"label": label, "days_logged": int(len(v)),
+                  "usual": round(float(v.median()), 0) if len(v) else None,
+                  "low": round(float(v.quantile(0.1)), 0) if len(v) else None,
+                  "high": round(float(v.quantile(0.9)), 0) if len(v) else None}
+    return out
 
 
-def _design(F, means, sds):
-    """Standardise around the user's own averages; a missing value becomes 0,
-    i.e. 'a typical day for you', so it adds nothing either way."""
-    Z = np.zeros((len(F), len(EXPLORE_FEATURES)))
-    for j, k in enumerate(EXPLORE_FEATURES):
-        Z[:, j] = ((F[k] - means[k]) / sds[k]).fillna(0).values
-    return Z
+def _phrase(activity, minutes, more):
+    m = f"{minutes:g}"
+    if activity == "outside_min":
+        return f"{m}+ minutes outside" if more else f"under {m} minutes outside"
+    return (f"{m}+ minutes of {EXPLORE_ACTIVITIES[activity]}" if more
+            else f"under {m} minutes of {EXPLORE_ACTIVITIES[activity]}")
 
 
-def _ridge(Z, y, prior, lam):
-    A = Z.T @ Z + lam * np.eye(Z.shape[1])
-    return np.linalg.solve(A, Z.T @ y + lam * prior)
-
-
-def explore_pool(X):
-    """Typical slopes across all users (each user centred on themselves)."""
-    frames = [explore_frame(g.sort_values("date")) for _, g in X.groupby("user")]
-    allF = pd.concat(frames)
-    sds = {k: float(allF[k].std()) or 1.0 for k in EXPLORE_FEATURES}
-    pool = {"sds": sds, "slopes": {}}
+def explore_split(g, activity, minutes, rng=None):
+    """Average mood, energy and stress on days below vs at-or-above `minutes`
+    of one activity, for one user's logs (a DataFrame from load())."""
+    if activity not in EXPLORE_ACTIVITIES:
+        raise ValueError(f"activity must be one of {list(EXPLORE_ACTIVITIES)}")
+    rng = rng or np.random.default_rng(SEED)
+    results = []
     for out in EXPLORE_OUTCOMES:
-        Zs, ys = [], []
-        for F in frames:
-            F = F[F[out].notna()]
-            if len(F) < 5:
-                continue
-            means = {k: F[k].mean() for k in EXPLORE_FEATURES}
-            Zs.append(_design(F, means, sds))
-            ys.append((F[out] - F[out].mean()).values)
-        Z, y = np.vstack(Zs), np.concatenate(ys)
-        pool["slopes"][out] = _ridge(Z, y, np.zeros(Z.shape[1]), 5.0)
-    return pool
-
-
-def explore_model(rng, g, pool):
-    rng = np.random.default_rng(SEED)  # same answer every run, from the script or the JSON
-    F = explore_frame(g.sort_values("date"))
-    sds = pool["sds"]
-    feats = {}
-    for k, meta in EXPLORE_FEATURES.items():
-        v = F[k].dropna()
-        feats[k] = {**meta, "days_logged": int(len(v)),
-                    "usual": round(float(v.mean()), 1) if len(v) else None,
-                    "low": round(float(v.quantile(0.05)), 1) if len(v) else None,
-                    "high": round(float(v.quantile(0.95)), 1) if len(v) else None}
-    outcomes = {}
-    for out in EXPLORE_OUTCOMES:
-        D = F[F[out].notna()].reset_index(drop=True)
-        if len(D) < EXPLORE_MIN_DAYS:
+        m = g[activity].notna() & g[out].notna()
+        x, y = g.loc[m, activity].values, g.loc[m, out].values.astype(float)
+        above = x >= minutes
+        na, nb = int(above.sum()), int((~above).sum())
+        res = {"outcome": out,
+               "below": {"label": _phrase(activity, minutes, False), "days": nb,
+                         "rating": round(float(y[~above].mean()), 1) if nb else None},
+               "above": {"label": _phrase(activity, minutes, True), "days": na,
+                         "rating": round(float(y[above].mean()), 1) if na else None}}
+        if na < EXPLORE_MIN_SIDE or nb < EXPLORE_MIN_SIDE:
+            if na < EXPLORE_MIN_SIDE and nb < EXPLORE_MIN_SIDE:
+                side = "on either side"
+            else:
+                side = (f"with {minutes:g}+ minutes" if na < EXPLORE_MIN_SIDE
+                        else f"with under {minutes:g} minutes")
+            days = lambda n: f"{n} day{'' if n == 1 else 's'}"
+            res.update(difference=None, check="not enough days",
+                       text=(f"Your {out}: not enough days {side} to compare yet "
+                             f"({days(na)} at {minutes:g}+ minutes, {days(nb)} under)."))
+            results.append(res)
             continue
-        means = {k: (D[k].mean() if D[k].notna().any() else 0.0) for k in EXPLORE_FEATURES}
-        Z = _design(D, means, sds)
-        y = D[out].values.astype(float)
-        base = y.mean()
-        prior = pool["slopes"][out]
-        b = _ridge(Z, y - base, prior, EXPLORE_PRIOR)
-        boots = []
-        for _ in range(EXPLORE_BOOT):
-            i = rng.integers(0, len(D), len(D))
-            boots.append(_ridge(Z[i], y[i] - y[i].mean(), prior, EXPLORE_PRIOR))
-        cov = np.cov(np.array(boots).T)
-        # held-out check: does the model beat "your usual" on days it hasn't seen?
-        folds = np.arange(len(D)) % 5
-        rng.shuffle(folds)
-        err_m, err_b = [], []
-        for f in range(5):
-            tr, te = folds != f, folds == f
-            if te.sum() == 0 or tr.sum() < 8:
-                continue
-            bt = _ridge(Z[tr], y[tr] - y[tr].mean(), prior, EXPLORE_PRIOR)
-            err_m.extend(np.abs(y[te] - (y[tr].mean() + Z[te] @ bt)))
-            err_b.extend(np.abs(y[te] - y[tr].mean()))
-        gain = 1 - np.mean(err_m) / np.mean(err_b)
-        outcomes[out] = {"usual": round(float(base), 2), "days": int(len(D)),
-                         "means": {k: round(float(means[k]), 2) for k in EXPLORE_FEATURES},
-                         "slopes": [round(float(v), 4) for v in b],
-                         "cov": [[round(float(v), 6) for v in row] for row in cov],
-                         "accuracy_gain": round(float(gain), 3),
-                         "reliable": bool(gain > 0.02)}
-    if not outcomes:
-        return None
-    return {"features": feats, "sds": {k: round(v, 3) for k, v in sds.items()},
-            "outcomes": outcomes}
-
-
-def explore_answer(model, inputs):
-    """inputs: any one or more of relax_min, movement_min, outside_min and
-    sleep_h, e.g. {"relax_min": 20}. Anything left out stays at the user's usual. Returns plain-language
-    answers plus the numbers behind them."""
-    if not model:
-        return {"answers": [], "notes": ["Not enough days logged yet to explore. Keep logging "
-                                         "mood, energy and stress and this will open up."]}
-    notes, used = [], {}
-    for k, v in inputs.items():
-        f = model["features"].get(k)
-        if f is None:
-            continue
-        if f["days_logged"] < EXPLORE_MIN_FEATURE:
-            notes.append(f"You haven't logged {f['label']} on enough days yet, so it's left at your usual.")
-            continue
-        if v < f["low"] or v > f["high"]:
-            clamped = min(max(v, f["low"]), f["high"])
-            notes.append(f"You usually log {f['label']} between {f['low']:g} and {f['high']:g} {f['unit']}, "
-                         f"so we've used {clamped:g}: we can't say much about days unlike any you've had.")
-            v = clamped
-        used[k] = v
-    answers = []
-    for out, m in model["outcomes"].items():
-        z = np.array([(used.get(k, m["means"][k]) - m["means"][k]) / model["sds"][k]
-                      for k in EXPLORE_FEATURES])
-        change = float(z @ np.array(m["slopes"]))
-        sd = float(np.sqrt(max(z @ np.array(m["cov"]) @ z, 0)))
-        lo, hi = change - 1.28 * sd, change + 1.28 * sd     # ~80% likely range
-        est = min(max(m["usual"] + change, 1), 5)
-        good = EXPLORE_OUTCOMES[out]
-        if not m["reliable"]:
-            verdict, text = "unclear", (f"Your {out}: hard to predict from these yet. On your past days, "
-                                        f"it didn't follow these activities closely enough to say.")
-        elif lo > 0 or hi < 0:
-            better = (change > 0) == good
-            verdict = "better" if better else "worse"
-            word = "higher" if change > 0 else "lower"
-            text = (f"Your {out}: on days like this, it has tended to be {word}, around "
-                    f"{est:.1f} out of 5 compared with your usual {m['usual']:.1f} "
-                    f"(likely between {min(max(m['usual'] + lo, 1), 5):.1f} and "
-                    f"{min(max(m['usual'] + hi, 1), 5):.1f}).")
-        else:
-            verdict, text = "no clear change", (f"Your {out}: no clear difference expected. Around "
-                                                f"{est:.1f} out of 5, close to your usual {m['usual']:.1f}.")
-        # which single activity matters most for this outcome?
-        contrib = {k: abs(z[j] * m["slopes"][j]) for j, k in enumerate(EXPLORE_FEATURES)}
-        top = max(contrib, key=contrib.get)
-        if verdict in ("better", "worse") and top in used and contrib[top] > 0.02:
-            f, usual_k = model["features"][top], m["means"][top]
-            more = used[top] > usual_k
-            usual_txt = f"{usual_k:.0f}" if f["unit"] == "minutes" else f"{usual_k:.1f}"
-            what = (f"{used[top]:g} minutes outside" if top == "outside_min"
-                    else f"{used[top]:g} {f['unit']} of {f['label']}")
-            text += f" Mainly because {what} is {'more' if more else 'less'} than your usual {usual_txt}."
-        answers.append({"outcome": out, "verdict": verdict, "estimate": round(est, 2),
-                        "usual": m["usual"], "change": round(change, 2),
-                        "likely_range": [round(m["usual"] + lo, 2), round(m["usual"] + hi, 2)],
-                        "biggest_factor": (model["features"][top]["label"]
-                                           if contrib[top] > 0.02 and len(used) > 1 else None),
-                        "based_on_days": m["days"], "text": text})
-    notes.append("An estimate from your own past days, not a promise or medical advice. "
-                 "Trying it for a few days is the best way to find out.")
-    return {"inputs_used": used, "answers": answers, "notes": notes}
+        diff = float(y[above].mean() - y[~above].mean())
+        perms = np.array([rng.permutation(above) for _ in range(EXPLORE_SHUFFLES)])
+        null = (perms * y).sum(1) / na - ((~perms) * y).sum(1) / nb
+        p = (np.sum(np.abs(null) >= abs(diff) - 1e-12) + 1) / (EXPLORE_SHUFFLES + 1)
+        check = "clear difference" if p < 0.05 and abs(diff) >= 0.2 else "could be chance"
+        word = "higher" if diff > 0 else "lower"
+        text = (f"Your {out}: {res['above']['rating']:.1f} out of 5 on days with "
+                f"{res['above']['label']} ({na} days), and {res['below']['rating']:.1f} on days "
+                f"with {res['below']['label']} ({nb} days). ")
+        text += (f"A clear difference: {word} on the days with more."
+                 if check == "clear difference" else
+                 "The gap is small enough that it could be chance.")
+        if min(na, nb) < EXPLORE_FEW_DAYS:
+            text += " Based on only a few days, so treat it as a first look."
+        res.update(difference=round(diff, 2), shuffle_p=round(float(p), 4), check=check, text=text)
+        results.append(res)
+    return {"activity": activity, "minutes": minutes, "results": results,
+            "notes": ["Averages from your own logged days, not a prediction or medical advice. "
+                      "Days with more of an activity may differ in other ways too."]}
 
 
 def explore_cli(xlsx, uid, pairs):
-    """python wavesix_insights.py DATA.xlsx --explore U08 relax=20 movement=30 outside=60 [sleep=7]"""
+    """python wavesix_insights.py DATA.xlsx --explore U08 relax=20
+    (exactly one of relax=, movement= or outside=, in minutes)"""
     names = {"relax": "relax_min", "relaxation": "relax_min", "movement": "movement_min",
-             "move": "movement_min", "outside": "outside_min", "outdoors": "outside_min",
-             "sleep": "sleep_h"}
-    inputs = {}
-    for p in pairs:
-        k, _, v = p.partition("=")
-        if k not in names or not v:
-            sys.exit(f"Don't understand '{p}'. Use relax=, movement=, outside= or sleep=.")
-        inputs[names[k]] = float(v)
-    if not inputs:
-        sys.exit("Give at least one of relax=, movement=, outside= or sleep=.")
+             "move": "movement_min", "outside": "outside_min", "outdoors": "outside_min"}
+    if len(pairs) != 1:
+        sys.exit("Give exactly one activity, e.g. relax=20, movement=45 or outside=60.")
+    k, _, v = pairs[0].partition("=")
+    if k not in names or not v:
+        sys.exit(f"Don't understand '{pairs[0]}'. Use relax=, movement= or outside= (minutes).")
+    try:
+        minutes = float(v)
+    except ValueError:
+        sys.exit(f"'{v}' isn't a number of minutes.")
     X, _ = load(xlsx)
     if uid not in set(X.user):
         sys.exit(f"No user {uid} in the dataset.")
-    model = explore_model(np.random.default_rng(SEED), X[X.user == uid], explore_pool(X))
-    res = explore_answer(model, inputs)
-    print(f"What if {uid} did: " + ", ".join(f"{EXPLORE_FEATURES[k]['label']} {v:g} "
-                                              f"{EXPLORE_FEATURES[k]['unit']}"
-                                              for k, v in res.get("inputs_used", {}).items()))
-    for a in res["answers"]:
-        extra = (f" Biggest factor: {a['biggest_factor']}." if a["biggest_factor"]
-                 and a["verdict"] == "no clear change" else "")
-        print(" -", a["text"] + extra)
+    res = explore_split(X[X.user == uid], names[k], minutes)
+    what = (f"{minutes:g} minutes outside" if names[k] == "outside_min"
+            else f"{minutes:g} minutes of {EXPLORE_ACTIVITIES[names[k]]}")
+    print(f"{uid}: days with less than vs at least {what}")
+    for r in res["results"]:
+        print(" -", r["text"])
     for n in res["notes"]:
         print(" *", n)
 
@@ -805,7 +709,6 @@ def build(xlsx):
     X, users = load(xlsx)
     events = find_weather_events(X)
     links, ev_out = community(X, events)
-    pool = explore_pool(X)
     out_users = []
     for _, u in users.iterrows():
         uid = u["User ID"]
@@ -815,7 +718,7 @@ def build(xlsx):
         patterns, n_tests = user_patterns(rng, g, events)
         recipe = good_day_recipe(g)
         daily = daily_series(g, patterns, recipe)
-        explore = explore_model(rng, g, pool)
+        explore = explore_summary(g)
         coverage = {k: int(g[k].notna().sum()) for k in
                     ("sleep_h", "caffeine", "exercise_min", "relax_min", "people",
                      "mood", "energy", "stress", "pain", "bloating")}
@@ -854,10 +757,9 @@ def build(xlsx):
                 "early_hint": f"{MIN_DAYS_SHOW}+ paired days, shuffle p < 0.05, q < 0.25, "
                               "not contradicted over time, beats the user's usual rate",
                 "weather": "weather patterns are re-checked without the heat-wave and cold-snap weeks",
-                "explore": "per-user ridge regression on relaxation, movement, time outside and sleep, "
-                           "pulled towards all users' typical effects; bootstrap 80% likely range; "
-                           "5-fold held-out check against the user's average; answers only within "
-                           "the range of days the user has logged",
+                "explore": "one activity and a number of minutes: average mood, energy and stress on "
+                           "the user's days below vs at-or-above it, with day counts and a "
+                           "2,000-shuffle check for whether the gap is clear",
             },
         },
         "community": {"top_links": links[:15], "weather_events": ev_out},
