@@ -29,7 +29,12 @@ def _find(db, user_id, experiment_id=None):
     if row is None:
         return None
     identifier, title, action, status, days = row
-    return {"id": identifier, "title": title, "action": action, "status": status, "days": json.loads(days)}
+    entries = json.loads(days)
+    observation_only = entries.pop("_observation_only", False)
+    result = {"id": identifier, "title": title, "action": action, "status": status, "days": entries}
+    if observation_only:
+        result["observation_only"] = True
+    return result
 
 
 def get_experiment(db, user_id, experiment_id=None):
@@ -37,7 +42,7 @@ def get_experiment(db, user_id, experiment_id=None):
     return _find(db, user_id, experiment_id)
 
 
-def start_experiment(db, user_id, title, action):
+def start_experiment(db, user_id, title, action, observation_only=False):
     with db:
         db.execute("BEGIN IMMEDIATE")
         require_user(db, user_id)
@@ -57,14 +62,17 @@ def start_experiment(db, user_id, title, action):
         """)
         active = _find(db, user_id)
         if active:
-            if (active["title"], active["action"]) == (title, action):
+            if (active["title"], active["action"], active.get("observation_only", False)) == (
+                title, action, observation_only,
+            ):
                 return active
             raise ExperimentConflict("Finish or stop the active experiment before starting another")
         experiment_id = uuid4().hex
         db.execute("""
             INSERT INTO experiments (id, user_id, title, action, status, days)
-            VALUES (?, ?, ?, ?, 'active', '{}')
-        """, (experiment_id, user_id, title, action))
+            VALUES (?, ?, ?, ?, 'active', ?)
+        """, (experiment_id, user_id, title, action,
+              json.dumps({"_observation_only": True} if observation_only else {})))
         return _find(db, user_id, experiment_id)
 
 
@@ -81,10 +89,18 @@ def save_checkin(db, user_id, experiment_id, day, checkin):
         experiment = _require_experiment(db, user_id, experiment_id)
         if experiment["status"] != "active":
             raise ExperimentConflict("Check-ins can only change on an active experiment")
+        observation_only = experiment.get("observation_only", False)
+        if observation_only and checkin.get("mood") is not None:
+            raise ValueError("Observation check-ins record only whether the measures were logged")
+        if not observation_only and checkin.get("mood") is None:
+            raise ValueError("Activity check-ins require a mood rating")
         experiment["days"][str(day)] = checkin
+        entries = dict(experiment["days"])
+        if observation_only:
+            entries["_observation_only"] = True
         db.execute(
             "UPDATE experiments SET days=? WHERE user_id=? AND id=?",
-            (json.dumps(experiment["days"]), user_id, experiment_id),
+            (json.dumps(entries), user_id, experiment_id),
         )
         return experiment
 

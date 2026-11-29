@@ -81,3 +81,30 @@ def test_report_endpoints_surface_unavailable_sources(client, monkeypatch):
     monkeypatch.setattr(insights, "live_report", missing)
     assert client.get("/users/U07/insight-report").status_code == 503
     assert client.post("/users/U07/insight-report/refresh").status_code == 503
+
+
+def test_opt_in_suggestions_reuse_report_evidence_and_hide_during_experiment(client):
+    path = "/users/U07/insight-report"
+    plain = client.get(path).json()
+    enriched = client.get(path, params={"include_suggestions": True}).json()
+    suggestions = enriched.pop("suggestions")
+    assert enriched == plain
+    assert suggestions
+    by_id = {insight["insight_id"]: insight for insight in enriched["insights"]}
+    for suggestion in suggestions:
+        insight = by_id[suggestion["insight_id"]]
+        assert suggestion["evidence"] == insight["evidence"]
+        assert suggestion["confidence"] == insight["confidence"]
+
+    started = client.post("/users/U07/experiments", json={
+        "title": suggestions[0]["title"], "action": suggestions[0]["action"], "observation_only": True,
+    })
+    assert started.status_code == 200
+    experiment = started.json()
+    assert experiment["observation_only"] is True
+    assert client.get(path, params={"include_suggestions": True}).json()["suggestions"] == []
+    check_in = f"/users/U07/experiments/{experiment['id']}/check-ins/0"
+    assert client.put(check_in, json={"did": "Yes", "mood": 4}).status_code == 422
+    saved = client.put(check_in, json={"did": "No"}).json()
+    assert saved["days"] == {"0": {"did": "No"}}
+    assert client.get("/users/U07/experiments/active").json() == saved
